@@ -3,9 +3,9 @@
 
 **Rafaela da Silveira Lima, rafaeladasilveiralima@gmail.com**
 
-**Nome completo do Aluno 2, email do aluno 2**
+**Guilherme Costa Faglioni, email do aluno 2**
 
-**Nome completo do Aluno 3, email do aluno 3**
+**Pedro Axer Freitas Borges email do aluno 3**
 
 **Nome completo do Aluno 4, email do aluno 4**
 
@@ -17,9 +17,9 @@
 
 Professores:
 
-** Prof. Nome do Prof 1 **
+** Eveline Alonso Veloso**
 
-** Prof. Nome do Prof 2 **
+** Juliana Amaral Baroni de Carvalho **
 
 ** Prof. Nome do Prof 3 **
 
@@ -56,7 +56,7 @@ O objetivo geral do trabalho é desenvolver um sistema de gerenciamento de cowor
 
 #### 1.3.1 Objetivos específicos
 
-Implementar uma ferramenta de cadastro detalhado de salas e recursos adicionais (projetores, café, internet) a ser usada pelos donos de espaços.
+Implementar uma ferramenta de cadastro de usuários, salas e recursos adicionais (projetores, café, internet).
 
 Fornecer ao dono da sala uma ferramenta que permita a realização do checkout do cliente, apresentando dados do que foi consumido a mais pelo cliente durante a estadia.
 
@@ -94,7 +94,7 @@ As principais oportunidades de melhoria residem na inteligência operacional e n
 
 ### 3.3. Modelagem dos processos
 
-[PROCESSO 1 - Nome do Processo](processo-1-nome-do-processo.md "Detalhamento do Processo 1.")
+[PROCESSO 1 - Gerenciamento de Usuários](processo-1-nome-do-processo.md "Detalhamento do Processo 1.")
 
 [PROCESSO 2 - Nome do Processo](processo-2-nome-do-processo.md "Detalhamento do Processo 2.")
 
