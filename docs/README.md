@@ -3,9 +3,9 @@
 
 **Rafaela da Silveira Lima, rafaeladasilveiralima@gmail.com**
 
-**Guilherme Costa Faglioni, email do aluno 2**
+**Guilherme Costa Barbosa Faglioni, guilhermefaglioni@outlook.com**
 
-**Pedro Axer Freitas Borges email do aluno 3**
+**Pedro Axer Freitas Borges, pedroax2.0@gmail.com**
 
 **Nome completo do Aluno 4, email do aluno 4**
 
