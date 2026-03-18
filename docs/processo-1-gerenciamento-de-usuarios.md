@@ -43,23 +43,22 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 
 ****
+**Preencher formulário de cadastro**
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| **Campo**       | **Tipo**         | **Restrições**         | **Valor default** |
+| ---             | ---              | ---                    | ---               |
+| Nome Completo   | Caixa de Texto   |                        | ---               |
+| email           | Caixa de Texto   | formato de e-mail      | ---               |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres | ---               |
+| confirmar senha | Caixa de Texto   | igual a senha inserida | ---               |
+| cadastrar como  | Seleção Única    | required               | ---               |
 
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
+| **Comandos**         |  **Destino**                      | **Tipo** |
+| Cadastrar            | Envio da solicitação ao sistema   | default  | 
+| Fazer Login          | Redireciona para página de Login  | default  |
 
 
-**Nome da atividade 2**
+**Confirmar ativação da conta**
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
