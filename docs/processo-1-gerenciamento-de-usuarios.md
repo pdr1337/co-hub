@@ -54,7 +54,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | cadastrar como  | Seleção Única    | required               | ---               |
 
 | **Comandos**         |  **Destino**                      | **Tipo** |
-| ---                  | ---                               | ---
+| ---                  | ---                               | ---      |
 | Cadastrar            | Envio da solicitação ao sistema   | default  | 
 | Fazer Login          | Redireciona para página de Login  | default  |
 
