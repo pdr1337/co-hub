@@ -1,9 +1,8 @@
-### 3.3.1 Processo 1 – NOME DO PROCESSO
+### 3.3.1 Processo 1 – Gerenciamento de Usuários
 
-_Apresente aqui o nome e as oportunidades de melhoria para o processo 1. 
-Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN._
+O processo de cadastro na plataforma pode ser melhorado através da apresentação de um tour das funcionalidades. Por exemplo: se o usuário for um Dono de Sala, o sistema o redireciona para a página de cadastro de salas; se for um Cliente, ele é redirecionado para a busca de espaços.
 
-![Exemplo de um Modelo BPMN do PROCESSO 1](images/process.png "Modelo BPMN do Processo 1.")
+![BPMN do PROCESSO 1](images/processo1.png "Modelo BPMN do Processo 1.")
 
 #### Detalhamento das atividades
 
@@ -37,7 +36,7 @@ _* **Link** - campo que armazena uma URL_
 _* **Tabela** - campo formado por uma matriz de valores_
 
 
-**Nome da atividade 1**
+****
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
