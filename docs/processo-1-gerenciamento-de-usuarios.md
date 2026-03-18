@@ -6,8 +6,14 @@ O processo de cadastro na plataforma pode ser melhorado através da apresentaç�
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 1. 
-Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+**Preencher formulário de cadastro:** Através da interface do sistema, o usuário preenche o formulário de cadastro com suas informações e solicita o cadastro na plataforma.
+**Validar dados:** Através de um processo automatizado do sistema, os dados cadastrados do usuário são analisados.
+**Exibir mensagem de erro:** Se os dados inseridos pelo usuário são inválidos, uma mensagem de erro é exibida e ele é redirecionado para o preenchimento do formulário.
+**Enviar e-mail de ativação de conta:** Se os dados inseridos pelo usuário são válidos, um e-mail é enviado para o usuário pedindo a ativação da conta através de um processo automatizado do sistema.
+**Receber e-mail de ativação de conta:** O usuário recebe no seu e-mail um link para ativar sua conta.
+**Confirmar ativação de conta:** Através da interface do sistema, o usuário confirma a ativação de sua conta.
+**Cadastrar como cliente:** O usuário é cadastrado no sistema como um cliente comum através de um processo automatizado.
+**Cadastrar como Dono de salas:** O usuário é cadastrado no sistema como dono de sala através de um processo automatizado.
 
 _Os tipos de dados a serem utilizados são:_
 
