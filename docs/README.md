@@ -7,7 +7,7 @@
 
 **Pedro Axer Freitas Borges, pedroax2.0@gmail.com**
 
-**Nome completo do Aluno 4, email do aluno 4**
+**Antonio Augusta Vilela Campos, antonio.campos.1525614@sga.pucminas.br**
 
 **Nome completo do Aluno 5, email do aluno 5**
 
@@ -94,7 +94,7 @@ As principais oportunidades de melhoria residem na inteligência operacional e n
 
 ### 3.3. Modelagem dos processos
 
-[PROCESSO 1 - Gerenciamento de Usuários](processo-1-nome-do-processo.md "Detalhamento do Processo 1.")
+[PROCESSO 1 - Gerenciamento de Usuários](processo-1-gerenciamento-de-usuarios.md "Detalhamento do Processo 1.")
 
 [PROCESSO 2 - Nome do Processo](processo-2-nome-do-processo.md "Detalhamento do Processo 2.")
 

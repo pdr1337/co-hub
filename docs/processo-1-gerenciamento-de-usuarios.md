@@ -6,8 +6,14 @@ O processo de cadastro na plataforma pode ser melhorado através da apresentaç�
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 1. 
-Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+* **Preencher formulário de cadastro:** Através da interface do sistema, o usuário preenche o formulário de cadastro com suas informações e solicita o cadastro na plataforma.
+* **Validar dados:** Através de um processo automatizado do sistema, os dados cadastrados do usuário são analisados.
+* **Exibir mensagem de erro:** Se os dados inseridos pelo usuário são inválidos, uma mensagem de erro é exibida e ele é redirecionado para o preenchimento do formulário.
+* **Enviar e-mail de ativação de conta:** Se os dados inseridos pelo usuário são válidos, um e-mail é enviado para o usuário pedindo a ativação da conta através de um processo automatizado do sistema.
+* **Receber e-mail de ativação de conta:** O usuário recebe no seu e-mail um link para ativar sua conta.
+* **Confirmar ativação de conta:** Através da interface do sistema, o usuário confirma a ativação de sua conta.
+* **Cadastrar como cliente:** O usuário é cadastrado no sistema como um cliente comum através de um processo automatizado.
+* **Cadastrar como Dono de salas:** O usuário é cadastrado no sistema como dono de sala através de um processo automatizado.
 
 _Os tipos de dados a serem utilizados são:_
 
@@ -37,23 +43,23 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 
 ****
+**Preencher formulário de cadastro**
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| **Campo**       | **Tipo**         | **Restrições**         | **Valor default** |
+| ---             | ---              | ---                    | ---               |
+| Nome Completo   | Caixa de Texto   |                        | ---               |
+| email           | Caixa de Texto   | formato de e-mail      | ---               |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres | ---               |
+| confirmar senha | Caixa de Texto   | igual a senha inserida | ---               |
+| cadastrar como  | Seleção Única    | required               | ---               |
 
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
+| **Comandos**         |  **Destino**                      | **Tipo** |
+| ---                  | ---                               | ---      |
+| Cadastrar            | Envio da solicitação ao sistema   | default  | 
+| Fazer Login          | Redireciona para página de Login  | default  |
 
 
-**Nome da atividade 2**
+**Confirmar ativação da conta**
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
