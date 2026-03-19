@@ -9,10 +9,6 @@
 
 **Antonio Augusta Vilela Campos, antonio.campos.1525614@sga.pucminas.br**
 
-**Nome completo do Aluno 5, email do aluno 5**
-
-**Nome completo do Aluno 6, email do aluno 6**
-
 ---
 
 Professores:
@@ -20,8 +16,6 @@ Professores:
 ** Eveline Alonso Veloso**
 
 ** Juliana Amaral Baroni de Carvalho **
-
-** Prof. Nome do Prof 3 **
 
 ---
 
