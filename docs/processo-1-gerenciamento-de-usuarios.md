@@ -6,14 +6,18 @@ O processo de cadastro na plataforma pode ser melhorado através da apresentaç�
 
 #### Detalhamento das atividades
 
+* **Solicitação de Login:** Através da interface do sistema, o usuário solicita o Login.
+* **Preencher informações de Login:** Caso o usuário seja cadastrado, ele preenche o formulário de login com suas informações.
+* **Validação do usuário:** Através de um processo automatizado do sistema, os dados de login do usuário são analisados para serem validados.
+* **Exibir mensagem de erro:** Caso o usuário insira informações inválidas, uma mensagem de erro é exibida e ele é redirecionado para preencher seus dados novamente.
 * **Preencher formulário de cadastro:** Através da interface do sistema, o usuário preenche o formulário de cadastro com suas informações e solicita o cadastro na plataforma.
-* **Validar dados:** Através de um processo automatizado do sistema, os dados cadastrados do usuário são analisados.
+* **Validar dados:** Através de um processo automatizado do sistema, os dados cadastrados do usuário são analisados para serem validados.
 * **Exibir mensagem de erro:** Se os dados inseridos pelo usuário são inválidos, uma mensagem de erro é exibida e ele é redirecionado para o preenchimento do formulário.
 * **Enviar e-mail de ativação de conta:** Se os dados inseridos pelo usuário são válidos, um e-mail é enviado para o usuário pedindo a ativação da conta através de um processo automatizado do sistema.
 * **Receber e-mail de ativação de conta:** O usuário recebe no seu e-mail um link para ativar sua conta.
 * **Confirmar ativação de conta:** Através da interface do sistema, o usuário confirma a ativação de sua conta.
 * **Cadastrar como cliente:** O usuário é cadastrado no sistema como um cliente comum através de um processo automatizado.
-* **Cadastrar como Dono de salas:** O usuário é cadastrado no sistema como dono de sala através de um processo automatizado.
+* **Cadastrar como Dono de salas:** O usuário é cadastrado no sistema como dono de sala atravSoliés de um processo automatizado.
 
 _Os tipos de dados a serem utilizados são:_
 
@@ -43,6 +47,19 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 
 ****
+
+**Solicitação de Login**
+
+| **Campo**       | **Tipo**         | **Restrições**        | **Valor default** |
+| ---             | ---              | ---                   | ---               |
+| email           | Caixa de Texto   | formato de e-mail     | ---               |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres| ---               |
+
+| **Comandos**         |  **Destino**                    | **Tipo** |
+| ---                  | ---                             | ---      |
+| Fazer Login          | Envio da solicitação ao sistema | default  |
+
+
 **Preencher formulário de cadastro**
 
 | **Campo**       | **Tipo**         | **Restrições**         | **Valor default** |
@@ -56,17 +73,11 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | **Comandos**         |  **Destino**                      | **Tipo** |
 | ---                  | ---                               | ---      |
 | Cadastrar            | Envio da solicitação ao sistema   | default  | 
-| Fazer Login          | Redireciona para página de Login  | default  |
 
 
-**Confirmar ativação da conta**
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+
+
+
+                                                                 
