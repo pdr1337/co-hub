@@ -2,22 +2,15 @@
 
 O processo de cadastro na plataforma pode ser melhorado através da apresentação de um tour das funcionalidades. Por exemplo: se o usuário for um Dono de Sala, o sistema o redireciona para a página de cadastro de salas; se for um Cliente, ele é redirecionado para a busca de espaços.
 
-![BPMN do PROCESSO 1](images/processo1.png "Modelo BPMN do Processo 1.")
+![BPMN do PROCESSO 1](images/processoum.png "Modelo BPMN do Processo 1.")
 
 #### Detalhamento das atividades
 
-* **Solicitação de Login:** Através da interface do sistema, o usuário solicita o Login.
+* **Consultar Usuário:** Através da interface, o usuário consulta sua própria conta. 
 * **Preencher informações de Login:** Caso o usuário seja cadastrado, ele preenche o formulário de login com suas informações.
-* **Validação do usuário:** Através de um processo automatizado do sistema, os dados de login do usuário são analisados para serem validados.
-* **Exibir mensagem de erro:** Caso o usuário insira informações inválidas, uma mensagem de erro é exibida e ele é redirecionado para preencher seus dados novamente.
 * **Preencher formulário de cadastro:** Através da interface do sistema, o usuário preenche o formulário de cadastro com suas informações e solicita o cadastro na plataforma.
-* **Validar dados:** Através de um processo automatizado do sistema, os dados cadastrados do usuário são analisados para serem validados.
-* **Exibir mensagem de erro:** Se os dados inseridos pelo usuário são inválidos, uma mensagem de erro é exibida e ele é redirecionado para o preenchimento do formulário.
-* **Enviar e-mail de ativação de conta:** Se os dados inseridos pelo usuário são válidos, um e-mail é enviado para o usuário pedindo a ativação da conta através de um processo automatizado do sistema.
-* **Receber e-mail de ativação de conta:** O usuário recebe no seu e-mail um link para ativar sua conta.
-* **Confirmar ativação de conta:** Através da interface do sistema, o usuário confirma a ativação de sua conta.
-* **Cadastrar como cliente:** O usuário é cadastrado no sistema como um cliente comum através de um processo automatizado.
-* **Cadastrar como Dono de salas:** O usuário é cadastrado no sistema como dono de sala atravSoliés de um processo automatizado.
+* **Editar Usuário:** Através da interface, o usuário é capaz de alterar seus dados cadastrados. 
+* **Excluir Usuário** Através da interface, o usuário pode deletar sua conta.
 
 _Os tipos de dados a serem utilizados são:_
 
@@ -48,6 +41,16 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ****
 
+**Consultar Usuário**
+
+| **Comandos**         |  **Destino**                                          | **Tipo** |
+| ---                  | ---                                                   | ---      |
+| Cadastrar Usuário    | Redireciona para a página de Login                    | default  |
+| Editar Usuário       | Redireciona para a página de edição de usuário        | default  |
+| Excluir Usuário      | Envia solicitação de exclusão de conta para o sistema | default  |
+
+![Wireframe Consultar Usuário](images/wireframeconsultar.png "Wireframe Consultar Usuário.")
+
 **Solicitação de Login**
 
 | **Campo**       | **Tipo**         | **Restrições**        | **Valor default** |
@@ -59,25 +62,49 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                             | ---      |
 | Fazer Login          | Envio da solicitação ao sistema | default  |
 
+![Wireframe Login](images/wireframelogin.png "Wireframe Login.")
 
 **Preencher formulário de cadastro**
 
-| **Campo**       | **Tipo**         | **Restrições**         | **Valor default** |
-| ---             | ---              | ---                    | ---               |
-| Nome Completo   | Caixa de Texto   |                        | ---               |
-| email           | Caixa de Texto   | formato de e-mail      | ---               |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres | ---               |
-| confirmar senha | Caixa de Texto   | igual a senha inserida | ---               |
-| cadastrar como  | Seleção Única    | required               | ---               |
+| **Campo**          | **Tipo**         | **Restrições**               | **Valor default** |
+| ---                | ---              | ---                          | ---               |
+| Nome Completo      | Caixa de Texto   |                              | ---               |
+| email              | Caixa de Texto   | formato de e-mail            | ---               |
+| senha              | Caixa de Texto   | mínimo de 8 caracteres       | ---               |
+| número de telefone | Caixa de Texto   | formato de número telefônico | ---               |
+| cadastrar como     | Seleção Única    | required                     | ---               |
+| CPF/CNPJ           | Caixa de Texto   | formato de cpf/cnpj          | ---               |
 
-| **Comandos**         |  **Destino**                      | **Tipo** |
-| ---                  | ---                               | ---      |
-| Cadastrar            | Envio da solicitação ao sistema   | default  | 
+| **Comandos**   |  **Destino**                      | **Tipo** |
+| ---            | ---                               | ---      |
+| Fazer Cadastro | Envio da solicitação ao sistema   | default  | 
+
+![Wireframe Cadastro](images/wireframecadastro.png "Wireframe Cadastro.")
+
+**Editar Usuário**
+
+| **Campo**          | **Tipo**         | **Restrições**               | **Valor default** |
+| ---                | ---              | ---                          | ---               |
+| Nome Completo      | Caixa de Texto   |                              | ---               |
+| email              | Caixa de Texto   | formato de e-mail            | ---               |
+| senha              | Caixa de Texto   | mínimo de 8 caracteres       | ---               |
+| número de telefone | Caixa de Texto   | formato de número telefônico | ---               |
+| CPF/CNPJ           | Caixa de Texto   | formato de cpf/cnpj          | ---               |
+
+| **Comandos**        |  **Destino**                                                     | **Tipo** |
+| ---                 | ---                                                              | ---      |
+| Confirmar Alteração | Envio da solicitação ao sistema de alteração de dados ao sistema | default  | 
+
+![Wireframe Editar Usuário](images/wireframeedicao.png "Wireframe Edicao.")
 
 
+**Excluir Usuário**
+
+| **Comandos**        |  **Destino**                                                     | **Tipo** |
+| ---                 | ---                                                              | ---      |
+| Confirmar Exclusão  | Envio da solicitação ao sistema de exclusão de conta ao sistema  | default  | 
+| Cancelar            | Redireciona o usuário para a página principal                    | default  |
 
 
-
-
-
+![Wireframe Excluir Usuário](images/wireframexcluir.png "Wireframe Excluir Usuário.")
                                                                  
