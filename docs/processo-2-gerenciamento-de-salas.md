@@ -1,15 +1,31 @@
-### 3.3.2 Processo 2 – NOME DO PROCESSO
+### 3.3.2 Processo 2 – Gerenciamento de salas
 
-_Apresente aqui o nome e as oportunidades de melhoria para o processo 2. 
-Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN._
+O processo de gerenciamento de salas permite ao usuário do tipo dono de coworking cadastrar, visualizar, editar e excluir salas disponíveis no sistema. Esse processo possibilita o controle completo das salas, incluindo suas características, recursos associados e disponibilidade, garantindo maior organização e eficiência na gestão do ambiente.
 
-![Exemplo de um Modelo BPMN do PROCESSO 2](images/process.png "Modelo BPMN do Processo 2.")
+![Exemplo de um Modelo BPMN do PROCESSO 2](images/processodois.jpeg "Modelo BPMN do Processo 2.")
 
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 2. 
-Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+_* **Visualizar salas cadastradas:** Através da interface do sistema, o usuário visualiza a lista de salas cadastradas no coworking.
+
+_* **Selecionar ação:** O usuário escolhe entre cadastrar, editar ou excluir uma sala.
+
+_* **Cadastrar sala:** O usuário preenche os dados da sala e confirma o cadastro.
+
+_* **Adicionar recursos:** O usuário pode adicionar recursos à sala informando nome, quantidade e valor.
+
+_* **Editar sala:** O usuário altera os dados de uma sala existente e salva as alterações.
+
+_* **Editar recursos:** O usuário atualiza os recursos vinculados à sala.
+
+_* **Excluir sala:** O usuário solicita a exclusão de uma sala.
+
+_* **Confirmar exclusão:** O sistema solicita confirmação antes de excluir a sala.
+
+_* **Cancelar operação:** O usuário pode cancelar qualquer ação e retornar à listagem.
+
+_* **Atualizar listagem:** O sistema atualiza a lista após qualquer operação.
 
 _Os tipos de dados a serem utilizados são:_
 
@@ -37,31 +53,94 @@ _* **Link** - campo que armazena uma URL_
 
 _* **Tabela** - campo formado por uma matriz de valores_
 
-**Nome da atividade 1**
+
+**Consultar Recursos**
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| pesquisa        | caixa de texto   | opicioal       | vazio             |
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
+| ---                  | ---                            | ---      |
+| cadastrar nova sala  | Cadastrar sala                 | default  |
+| editar               | Editar sala                    | default  |
+| excluir              | Confirmar exclusão             | default  |
+| visualizar           | Visualizar detalhes            | default  |
+
+![Wireframe Consultar Recursos](images/wireframe-consultar-recursos-processo02.jpeg "Wireframe Consultar Usuário.")
 
 
-**Nome da atividade 2**
+**Cadastrar sala**
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| **Campo**       | **Tipo**         | **Restrições**                  | **Valor default** |
+| ---             | ---              | ---                             | ---               |
+|nome da sala     | Caixa de texto   | obrigatório                     | vazio             |
+| capacidade      | Número           | obrigatório, maior que 0        | vazio             |
+| tipo de sala    | Seleção única    | obrigatório                     | vazio             |
+| rua/complemento | Caixa de texto   | opcional                        | vazio             |
+| bairro          | Caixa de texto   | opcional                        | vazio             |
+| cidade          | Caixa de texto   | opcional                        | vazio             |
+| valor           | Número           | obrigatório, maior ou igual a 0 | 0                 |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| adicionar recursos   | Cadastrar recurso adicional    | default           |
+| cadastrar            | Visualizar salas               | default           |
+| cancelar             | Visualizar salas               | cancel            |
+
+![Wireframe Consultar Usuário](images/wireframe-cadastrar-sala-processo02.jpeg "Wireframe Consultar Usuário.")
+
+
+**Cadastrar recurso adicional**
+
+| **Campo**       | **Tipo**         | **Restrições**                  | **Valor default** |
+| ---             | ---              | ---                             | ---               |
+| nome do recurso | Caixa de texto   | obrigatório                     | vazio             |
+| quantidade      | Número           | obrigatório, maior que 0        | 1                 |
+| valor           | Número           | obrigatório, maior ou igual a 0 | 0                 |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| cadastrar            | Cadastrar sala                 | default           |
+| cancelar             | Cadastrar sala                 | cancel            |
+
+![Wireframe Consultar Usuário](images/wireframe-cadastrar-recurso-adicional-processo02.jpeg "Wireframe Consultar Usuário.")
+
+
+**Editar sala**
+
+| **Campo**          | **Tipo**         | **Restrições** | **Valor default** |
+| ---                | ---              | ---            | ---               |
+| nome da sala       | Caixa de texto   | obrigatório    | valor existente   |
+| capacidade         | Número           | obrigatório    | valor existente   |
+| tipo de sala       | Seleção única    | obrigatório    | valor existente   |
+| rua/complemento    | Caixa de texto   | opcional       | valor existente   |
+| bairro             | Caixa de texto   | opcional       | valor existente   |
+| cidade             | Caixa de texto   | opcional       | valor existente   |
+| valor              | Número           | obrigatório    | valor existente   |
+| recursos           | Seleção múltipla | opcional       | valor existente   |
+| valor recursos     | Número           | obrigatório    | valor existente   |
+| quantidade recursos| Número           | obrigatório    | valor existente   |
+
+| **Comandos**           |  **Destino**                   | **Tipo**          |
+| ---                    | ---                            | ---               |
+| editar recursos        | Editar recursos                | default           | 
+| adicionar novo recurso | Editar sala e recursos         | default           | 
+| confirmar              | Visualizar salas               | default           | 
+| cancelar               | Visualizar salas               | cancel            |
+
+![Wireframe Consultar Usuário](images/wireframe-editar-sala-processo02.jpeg "Wireframe Consultar Usuário.")
+ 
+
+ **Confirmar exlusão**
+
+| **Campo**       | **Tipo**         | **Restrições**             | **Valor default**  |
+| ---             | ---              | ---                        | ---                |
+| mensagem        | Área de texto    | somente leitura            | "Você tem certeza que deseja excluir a sala? |
+
+| **Comandos**           |  **Destino**                   | **Tipo**          |
+| ---                    | ---                            | ---               |
+| confirmar              | Visualizar salas               | default           |
+| cancelar               | Visualizar salas               | cancel            |
+
+![Wireframe Consultar Usuário](images/wireframe-confirmar-exclusao-sala-processo02.jpeg "Wireframe Consultar Usuário.")
