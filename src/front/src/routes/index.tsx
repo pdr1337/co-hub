@@ -3,6 +3,7 @@ import Login from "../pages/login";
 import Register from "../pages/register";
 import Profile from "../pages/profile";
 import EditProfile from "../pages/edit-profile";
+import DeleteProfile from "../pages/delete-profile";
 
 export function AppRoutes() {
     return (
@@ -12,6 +13,7 @@ export function AppRoutes() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/profile/edit" element={<EditProfile />} />
+                <Route path="/profile/delete" element={<DeleteProfile />} />
             </Routes>
         </BrowserRouter>
     )

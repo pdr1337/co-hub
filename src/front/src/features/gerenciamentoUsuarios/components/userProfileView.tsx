@@ -8,6 +8,9 @@ const UserProfileView = () => {
     const handleEdit = () => {
         navigate("/profile/edit")
     }
+    const handleDelete = () => {
+        navigate("/profile/delete")
+    }
     return (
         <div>
             <Card className="flex flex-col gap-6 p-10 items-center w-full max-w-2xl">
@@ -46,7 +49,7 @@ const UserProfileView = () => {
 
                 <div className="flex flex-row w-full gap-3 mt-4">
                     <Button
-                        text={"Excluir"} className="bg-gray-400 hover:bg-gray-500 flex-1"
+                        text={"Excluir"} className="bg-gray-400 hover:bg-gray-500 flex-1" onClick={handleDelete}
                     />
                     <Button
                         text={"Editar"} className="flex-1" onClick={handleEdit}
