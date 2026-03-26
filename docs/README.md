@@ -90,7 +90,7 @@ As principais oportunidades de melhoria residem na inteligência operacional e n
 
 [PROCESSO 1 - Gerenciamento de Usuários](processo-1-gerenciamento-de-usuarios.md "Detalhamento do Processo 1.")
 
-[PROCESSO 2 - Nome do Processo](processo-2-gerenciamente-de-salas.md "Detalhamento do Processo 2.")
+[PROCESSO 2 - Gerenciamento de Salas](processo-2-gerenciamento-de-salas.md "Detalhamento do Processo 2.")
 
 [PROCESSO 3 - Nome do Processo](processo-3-nome-do-processo.md "Detalhamento do Processo 3.")
 
