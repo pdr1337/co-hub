@@ -49,7 +49,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Editar Usuário       | Redireciona para a página de edição de usuário        | default  |
 | Excluir Usuário      | Envia solicitação de exclusão de conta para o sistema | default  |
 
-![Wireframe Consultar Usuário](images/wireframeconsultar.png "Wireframe Consultar Usuário.")
+![Wireframe Consultar Usuário](images/wireframeconsultarusuario.png "Wireframe Consultar Usuário.")
 
 **Solicitação de Login**
 
