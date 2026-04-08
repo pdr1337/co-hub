@@ -34,3 +34,15 @@ export const maskCPFCNPJ = (value: string) => {
 export const clearMask = (value: string) => {
   return value.replace(/\D/g, "");
 };
+
+export const maskCurrency = (value: string) => {
+  const digits = value.replace(/\D/g, "");
+  if (!digits) return "";
+  
+  const amount = (parseFloat(digits) / 100).toFixed(2);
+  const [integer, decimal] = amount.split(".");
+  
+  const formattedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  
+  return `R$ ${formattedInteger},${decimal}`;
+};
