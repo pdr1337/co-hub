@@ -87,7 +87,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---            | ---                               | ---      |
 | Fazer Cadastro | Envio da solicitação ao sistema   | default  | 
 
-![Wireframe Cadastro](images/wireframe-cadastro-processo01.png "Wireframe Cadastro.")
+![Wireframe Cadastro](images/wireframe-cadastro-usuario-processo01.png "Wireframe Cadastro.")
 
 **Editar Usuário**
 
