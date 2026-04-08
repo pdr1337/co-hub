@@ -5,6 +5,7 @@ import Profile from "../pages/profile";
 import EditProfile from "../pages/edit-profile";
 import DeleteProfile from "../pages/delete-profile";
 import Resources from "../pages/resources";
+import EditRoom from "../pages/edit-room";
 
 export function AppRoutes() {
     return (
@@ -16,6 +17,7 @@ export function AppRoutes() {
                 <Route path="/profile/edit" element={<EditProfile />} />
                 <Route path="/profile/delete" element={<DeleteProfile />} />
                 <Route path="/resources" element={<Resources />} />
+                <Route path="/resources/edit/:id" element={<EditRoom />} />
             </Routes>
         </BrowserRouter>
     )

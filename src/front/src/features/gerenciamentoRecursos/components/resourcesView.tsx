@@ -13,7 +13,7 @@ const ResourcesView = () => {
     }
 
     const handleEdit = (id: number) => {
-
+        navigate(`/resources/edit/${id}`)
     }
 
     const handleDelete = (id: number) => {
