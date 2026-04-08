@@ -2,13 +2,13 @@
 
 O processo de cadastro na plataforma pode ser melhorado através da apresentação de um tour das funcionalidades. Por exemplo: se o usuário for um Dono de Sala, o sistema o redireciona para a página de cadastro de salas; se for um Cliente, ele é redirecionado para a busca de espaços.
 
-![BPMN do PROCESSO 1](images/processoum.png "Modelo BPMN do Processo 1.")
+![BPMN do PROCESSO 1](images/bpmn-processo01.png "Modelo BPMN do Processo 1.")
 
 #### Detalhamento das atividades
 
-* **Consultar Usuário:** Através da interface, o usuário consulta sua própria conta. 
 * **Preencher informações de Login:** Caso o usuário seja cadastrado, ele preenche o formulário de login com suas informações.
-* **Preencher formulário de cadastro:** Através da interface do sistema, o usuário preenche o formulário de cadastro com suas informações e solicita o cadastro na plataforma.
+* **Preencher solicitação de cadastro:** Através da interface do sistema, o usuário preenche o formulário de cadastro com suas informações e solicita o cadastro na plataforma.
+* **Consultar Usuário:** Através da interface, o usuário consulta sua própria conta. 
 * **Editar Usuário:** Através da interface, o usuário é capaz de alterar seus dados cadastrados. 
 * **Excluir Usuário** Através da interface, o usuário pode deletar sua conta.
 
@@ -43,13 +43,21 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Consultar Usuário**
 
+| **Campo**       | **Tipo**         | **Restrições**        | **Valor default** |
+| ---             | ---              | ---                   | ---               |
+| nome            | Caixa de Texto   | ---                   | ---               |
+| email           | Caixa de Texto   | formato de e-mail     | ---               |
+| telefone        | Caixa de Texto   | formato de telefone   | ---               |
+| tipo de usuario | Seleção Única    |                       | ---               |
+| documento       | Caixa de Texto   | cpf ou cnpj           | ---               |
+
 | **Comandos**         |  **Destino**                                          | **Tipo** |
 | ---                  | ---                                                   | ---      |
 | Cadastrar Usuário    | Redireciona para a página de Login                    | default  |
 | Editar Usuário       | Redireciona para a página de edição de usuário        | default  |
 | Excluir Usuário      | Envia solicitação de exclusão de conta para o sistema | default  |
 
-![Wireframe Consultar Usuário](images/wireframeconsultarusuario.png "Wireframe Consultar Usuário.")
+![Wireframe Consultar Usuário](images/wireframe-consultar-usuario-processo01.png "Wireframe Consultar Usuário.")
 
 **Solicitação de Login**
 
@@ -62,7 +70,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                             | ---      |
 | Fazer Login          | Envio da solicitação ao sistema | default  |
 
-![Wireframe Login](images/wireframelogin.png "Wireframe Login.")
+![Wireframe Login](images/wireframe-login-usuario-processo01.png "Wireframe Login.")
 
 **Preencher formulário de cadastro**
 
@@ -79,7 +87,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---            | ---                               | ---      |
 | Fazer Cadastro | Envio da solicitação ao sistema   | default  | 
 
-![Wireframe Cadastro](images/wireframecadastro.png "Wireframe Cadastro.")
+![Wireframe Cadastro](images/wireframe-cadastro-usuario-processo01.png "Wireframe Cadastro.")
 
 **Editar Usuário**
 
@@ -95,7 +103,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                 | ---                                                              | ---      |
 | Confirmar Alteração | Envio da solicitação ao sistema de alteração de dados ao sistema | default  | 
 
-![Wireframe Editar Usuário](images/wireframeedicao.png "Wireframe Edicao.")
+![Wireframe Editar Usuário](images/wireframe-editar-usuario-processo01.png "Wireframe Edicao.")
 
 
 **Excluir Usuário**
@@ -106,5 +114,5 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Cancelar            | Redireciona o usuário para a página principal                    | default  |
 
 
-![Wireframe Excluir Usuário](images/wireframexcluir.png "Wireframe Excluir Usuário.")
+![Wireframe Excluir Usuário](images/wirefram-excluir-usuario-processo01.png "Wireframe Excluir Usuário.")
                                                                  
