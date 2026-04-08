@@ -2,7 +2,7 @@
 
 O processo pode ser melhorado com a implementação de filtros e busca de salas, permitindo localizar por critérios como capacidade, preço e recursos, tornando a gestão mais rápida e eficiente. No modelo BPMN, o fluxo inicia com o dono acessando o sistema, escolhendo a ação (cadastrar, visualizar, editar ou excluir), executando a operação correspondente (preenchendo, alterando ou removendo dados) e finalizando com a exibição das salas, agora com possibilidade de filtragem e busca.
 
-![Exemplo de um Modelo BPMN do PROCESSO 2](images/processodois.jpeg "Modelo BPMN do Processo 2.")
+![Exemplo de um Modelo BPMN do PROCESSO 2](images/bpmn-processo2.png "Modelo BPMN do Processo 2.")
 
 
 #### Detalhamento das atividades
