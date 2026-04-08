@@ -12,6 +12,7 @@ const EditUserForm = () => {
         { key: "dono", value: "Dono de Coworking" }
     ]
     const handleSave = () => {
+        console.log("Dados salvos e enviados:", formData)
         navigate("/profile")
     }
     const handleCancel = () => {
@@ -31,28 +32,56 @@ const EditUserForm = () => {
 
                     <div className="flex flex-col gap-4 text-[#333333] flex-1">
                         <Input
-                            label="Nome" type="text" placeholder="Digite seu nome" value={nome} onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
+                            label="Nome"
+                            type="text"
+                            placeholder="Digite seu nome"
+                            value={nome}
+                            onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                         />
+
                         <Input
-                            label="Email" type="email" placeholder="Digite seu email" value={email} onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            label="Email"
+                            type="email"
+                            placeholder="Digite seu email"
+                            value={email}
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         />
+
                         <Input
-                            label="Telefone" type="tel" placeholder="Digite seu telefone" value={telefone} onChange={(e) => setFormData({ ...formData, telefone: e.target.value })}
+                            label="Telefone"
+                            type="tel"
+                            placeholder="Digite seu telefone"
+                            value={telefone}
+                            onChange={(e) => setFormData({ ...formData, telefone: e.target.value })}
                         />
+
                         <Select
-                            label="Tipo de usuário" options={opcoesTipo} value={tipo} onChange={(value) => setFormData({ ...formData, tipo: value })}
+                            label="Tipo de usuário"
+                            options={opcoesTipo}
+                            value={tipo}
+                            onChange={(value) => setFormData({ ...formData, tipo: value })}
                         />
+
                         <Input
-                            label="Documento" type="text" placeholder="Digite seu CPF/CNPJ" value={doc} onChange={(e) => setFormData({ ...formData, doc: (e.target.value) })}
+                            label="Documento"
+                            type="text"
+                            placeholder="Digite seu CPF/CNPJ"
+                            value={doc}
+                            onChange={(e) => setFormData({ ...formData, doc: (e.target.value) })}
                         />
                     </div>
                 </div>
+
                 <div className="flex flex-row w-full gap-3 mt-4">
                     <Button
-                        text={"Cancelar"} className="bg-gray-400 hover:bg-gray-500 flex-1" onClick={handleCancel}
+                        text={"Cancelar"}
+                        className="bg-red-500 hover:bg-red-600 flex-1"
+                        onClick={handleCancel}
                     />
                     <Button
-                        text={"Salvar"} className="flex-1" onClick={handleSave}
+                        text={"Salvar"}
+                        className="flex-1"
+                        onClick={handleSave}
                     />
                 </div>
             </Card>
