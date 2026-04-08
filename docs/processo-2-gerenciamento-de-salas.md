@@ -7,25 +7,16 @@ O processo pode ser melhorado com a implementação de filtros e busca de salas,
 
 #### Detalhamento das atividades
 
-_* **Visualizar salas cadastradas:** Através da interface do sistema, o usuário visualiza a lista de salas cadastradas no coworking.
-
-_* **Selecionar ação:** O usuário escolhe entre cadastrar, editar ou excluir uma sala.
-
-_* **Cadastrar sala:** O usuário preenche os dados da sala e confirma o cadastro.
-
-_* **Adicionar recursos:** O usuário pode adicionar recursos à sala informando nome, quantidade e valor.
+_* **Consultar Recursos:** Através da interface do sistema, o usuário visualiza a lista de salas cadastradas no coworking.
 
 _* **Editar sala:** O usuário altera os dados de uma sala existente e salva as alterações.
 
-_* **Editar recursos:** O usuário atualiza os recursos vinculados à sala.
-
 _* **Excluir sala:** O usuário solicita a exclusão de uma sala.
 
-_* **Confirmar exclusão:** O sistema solicita confirmação antes de excluir a sala.
+_* **Cadastrar sala:** O usuário preenche os dados da sala e confirma o cadastro.
 
-_* **Cancelar operação:** O usuário pode cancelar qualquer ação e retornar à listagem.
+_* **Cadastrar recurso adicional:** O usuário pode adicionar recursos à sala informando nome, quantidade e valor.
 
-_* **Atualizar listagem:** O sistema atualiza a lista após qualquer operação.
 
 _Os tipos de dados a serem utilizados são:_
 
@@ -58,7 +49,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| pesquisa        | caixa de texto   | opicioal       | vazio             |
+| pesquisa        | caixa de texto   | opicional      | vazio             |
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---      |
