@@ -9,7 +9,7 @@ const ResourcesView = () => {
     const [searchTerm, setSearchTerm] = useState("")
 
     const handleCreateRoom = () => {
-
+        navigate("/create-room")
     }
 
     const handleEdit = (id: number) => {

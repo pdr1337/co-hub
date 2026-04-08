@@ -6,7 +6,7 @@ import EditProfile from "../pages/edit-profile";
 import DeleteProfile from "../pages/delete-profile";
 import Resources from "../pages/resources";
 import EditRoom from "../pages/edit-room";
-import CreateRoom from "../pages/create-room";
+import CreateRoom from "../features/gerenciamentoRecursos/components/create-room";
 
 export function AppRoutes() {
     return (
