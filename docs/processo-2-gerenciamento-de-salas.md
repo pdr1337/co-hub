@@ -2,30 +2,21 @@
 
 O processo pode ser melhorado com a implementação de filtros e busca de salas, permitindo localizar por critérios como capacidade, preço e recursos, tornando a gestão mais rápida e eficiente. No modelo BPMN, o fluxo inicia com o dono acessando o sistema, escolhendo a ação (cadastrar, visualizar, editar ou excluir), executando a operação correspondente (preenchendo, alterando ou removendo dados) e finalizando com a exibição das salas, agora com possibilidade de filtragem e busca.
 
-![Exemplo de um Modelo BPMN do PROCESSO 2](images/processodois.jpeg "Modelo BPMN do Processo 2.")
+![Exemplo de um Modelo BPMN do PROCESSO 2](images/bpmn-processo2.png "Modelo BPMN do Processo 2.")
 
 
 #### Detalhamento das atividades
 
-_* **Visualizar salas cadastradas:** Através da interface do sistema, o usuário visualiza a lista de salas cadastradas no coworking.
-
-_* **Selecionar ação:** O usuário escolhe entre cadastrar, editar ou excluir uma sala.
-
-_* **Cadastrar sala:** O usuário preenche os dados da sala e confirma o cadastro.
-
-_* **Adicionar recursos:** O usuário pode adicionar recursos à sala informando nome, quantidade e valor.
+_* **Consultar Recursos:** Através da interface do sistema, o usuário visualiza a lista de salas cadastradas no coworking.
 
 _* **Editar sala:** O usuário altera os dados de uma sala existente e salva as alterações.
 
-_* **Editar recursos:** O usuário atualiza os recursos vinculados à sala.
-
 _* **Excluir sala:** O usuário solicita a exclusão de uma sala.
 
-_* **Confirmar exclusão:** O sistema solicita confirmação antes de excluir a sala.
+_* **Cadastrar sala:** O usuário preenche os dados da sala e confirma o cadastro.
 
-_* **Cancelar operação:** O usuário pode cancelar qualquer ação e retornar à listagem.
+_* **Cadastrar recurso adicional:** O usuário pode adicionar recursos à sala informando nome, quantidade e valor.
 
-_* **Atualizar listagem:** O sistema atualiza a lista após qualquer operação.
 
 _Os tipos de dados a serem utilizados são:_
 
@@ -58,7 +49,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| pesquisa        | caixa de texto   | opicioal       | vazio             |
+| pesquisa        | caixa de texto   | opicional      | vazio             |
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---      |

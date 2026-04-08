@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nome": "Sala 01", "tipo": "Sala Individual" },
+  { "id": 2, "nome": "Sala 02", "tipo": "Sala Compartilhada" },
+  { "id": 3, "nome": "Sala 03", "tipo": "Sala de Reunião" }
+]
