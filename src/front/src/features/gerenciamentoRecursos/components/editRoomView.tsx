@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Button, Card, Input, Checkbox } from "../../../components"
 import { useNavigate, useParams } from "react-router-dom"
 import { clearMask, maskCurrency } from "../../../utils/masks"
+import testRooms from "../data/testResources.json"
 
 interface Resource {
     nome: string;
@@ -15,6 +16,17 @@ const EditRoomView = () => {
     const { id } = useParams()
     const [showResources, setShowResources] = useState(false)
     const [showAddForm, setShowAddForm] = useState(false)
+
+    const roomFromData = testRooms.find(r => r.id === Number(id))
+    const [roomData, setRoomData] = useState({
+        nome: roomFromData?.nome || "",
+        capacidade: roomFromData?.capacidade || "",
+        tipo: roomFromData?.tipo || "",
+        rua: roomFromData?.rua || "",
+        bairro: roomFromData?.bairro || "",
+        cidade: roomFromData?.cidade || "",
+        valor: roomFromData?.valor || ""
+    })
 
     const [resources, setResources] = useState<Resource[]>([
         { nome: 'Projetor', valor: 'R$ 50,00', quantidade: '1', enabled: true },
@@ -31,7 +43,7 @@ const EditRoomView = () => {
         valor: ""
     })
 
-    const roomName = id || "01-4003"
+    const roomName = roomData.nome || id || "01-4003"
 
     const handleConfirm = () => {
         navigate('/resources')
@@ -74,18 +86,18 @@ const EditRoomView = () => {
                     <h2 className="text-2xl font-bold text-center text-black mb-2">Editar Sala {roomName}</h2>
 
                     <div className="flex flex-col gap-3 w-full">
-                        <Input label="Nome da sala:" id="nome" className="py-2 px-4 shadow-inner" />
-                        <Input label="Capacidade:" id="capacidade" className="py-2 px-4 shadow-inner" />
-                        <Input label="Tipo de sala:" id="tipo" className="py-2 px-4 shadow-inner" />
+                        <Input label="Nome da sala:" id="nome" value={roomData.nome} onChange={(e) => setRoomData({...roomData, nome: e.target.value})} className="py-2 px-4 shadow-inner" />
+                        <Input label="Capacidade:" id="capacidade" value={roomData.capacidade} onChange={(e) => setRoomData({...roomData, capacidade: e.target.value})} className="py-2 px-4 shadow-inner" />
+                        <Input label="Tipo de sala:" id="tipo" value={roomData.tipo} onChange={(e) => setRoomData({...roomData, tipo: e.target.value})} className="py-2 px-4 shadow-inner" />
 
                         <div className="flex gap-4">
-                            <Input label="Rua/Complemento:" id="rua" containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
-                            <Input label="Bairro:" id="bairro" containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
+                            <Input label="Rua/Complemento:" id="rua" value={roomData.rua} onChange={(e) => setRoomData({...roomData, rua: e.target.value})} containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
+                            <Input label="Bairro:" id="bairro" value={roomData.bairro} onChange={(e) => setRoomData({...roomData, bairro: e.target.value})} containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
                         </div>
 
                         <div className="flex gap-4">
-                            <Input label="Cidade:" id="cidade" containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
-                            <Input label="Valor:" id="valor" containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
+                            <Input label="Cidade:" id="cidade" value={roomData.cidade} onChange={(e) => setRoomData({...roomData, cidade: e.target.value})} containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
+                            <Input label="Valor:" id="valor" value={roomData.valor} onChange={(e) => setRoomData({...roomData, valor: e.target.value})} containerClassName="flex-1" className="py-2 px-4 shadow-inner" />
                         </div>
                     </div>
 
