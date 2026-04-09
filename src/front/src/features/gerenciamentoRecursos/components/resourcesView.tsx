@@ -7,6 +7,8 @@ import testRooms from "../data/testResources.json"
 const ResourcesView = () => {
     const navigate = useNavigate()
     const [searchTerm, setSearchTerm] = useState("")
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+    const [roomToDelete, setRoomToDelete] = useState<{id: number, nome: string} | null>(null)
 
     const handleCreateRoom = () => {
         navigate("/create-room")
@@ -16,8 +18,20 @@ const ResourcesView = () => {
         navigate(`/resources/edit/${id}`)
     }
 
-    const handleDelete = (id: number) => {
+    const handleDelete = (id: number, nome: string) => {
+        setRoomToDelete({ id, nome })
+        setIsDeleteModalOpen(true)
+    }
 
+    const confirmDelete = () => {
+        // Implementação real da exclusão iria aqui
+        setIsDeleteModalOpen(false)
+        setRoomToDelete(null)
+    }
+
+    const cancelDelete = () => {
+        setIsDeleteModalOpen(false)
+        setRoomToDelete(null)
     }
 
 
@@ -73,7 +87,7 @@ const ResourcesView = () => {
                                                     <button onClick={() => handleEdit(room.id)} className="hover:opacity-70 transition-opacity" title="Editar">
                                                         <Pencil size={24} strokeWidth={2.5} />
                                                     </button>
-                                                    <button onClick={() => handleDelete(room.id)} className="hover:opacity-70 transition-opacity" title="Excluir">
+                                                    <button onClick={() => handleDelete(room.id, room.nome)} className="hover:opacity-70 transition-opacity" title="Excluir">
                                                         <Trash2 size={24} strokeWidth={2.5} />
                                                     </button>
                                                 </div>
@@ -101,6 +115,20 @@ const ResourcesView = () => {
                     />
                 </div>
             </Card>
+            {isDeleteModalOpen && roomToDelete && (
+                <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 px-4">
+                    <Card className="flex flex-col gap-6 p-10 w-full max-w-[500px]" bgColor="bg-[#EAEAEA]" shadow="shadow-2xl">
+                        <h2 className="text-[26px] font-bold text-center text-black">Confirmação de Exclusão</h2>
+                        <p className="text-black text-center mt-2 px-2 text-[15px]">
+                            Você tem certeza de que deseja excluir a {roomToDelete.nome}?<br/>Essa ação é irreversível.
+                        </p>
+                        <div className="flex justify-center gap-6 mt-4">
+                            <Button text="Confirmar" width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#D38E6B]" onClick={confirmDelete} />
+                            <Button text="Cancelar" width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#C17A5D]" onClick={cancelDelete} />
+                        </div>
+                    </Card>
+                </div>
+            )}
         </div>
     )
 }
