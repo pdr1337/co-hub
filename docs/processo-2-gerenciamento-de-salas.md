@@ -109,8 +109,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | bairro             | Caixa de texto   | opcional       | valor existente   |
 | cidade             | Caixa de texto   | opcional       | valor existente   |
 | valor              | Número           | obrigatório    | valor existente   |
-| recursos           | Seleção múltipla | opcional       | valor existente   |
-| valor recursos     | Número           | obrigatório    | valor existente   |
+| nome do recursos   | Seleção múltipla | opcional       | valor existente   |
+| valor do recurso   | Número           | obrigatório    | valor existente   |
 | quantidade recursos| Número           | obrigatório    | valor existente   |
 
 | **Comandos**           |  **Destino**                   | **Tipo**          |
@@ -127,7 +127,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições**             | **Valor default**  |
 | ---             | ---              | ---                        | ---                |
-| mensagem        | Área de texto    | somente leitura            | "Você tem certeza que deseja excluir a sala? |
+| nome da sala    | Área de texto    | ---                        | default            |
 
 | **Comandos**           |  **Destino**                   | **Tipo**          |
 | ---                    | ---                            | ---               |
