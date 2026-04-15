@@ -114,5 +114,5 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Cancelar            | Redireciona o usuário para a página principal                    | default  |
 
 
-![Wireframe Excluir Usuário](images/wirefram-excluir-usuario-processo01.png "Wireframe Excluir Usuário.")
+![Wireframe Excluir Usuário](images/wireframe-excluir-usuario-processo01.png "Wireframe Excluir Usuário.")
                                                                  
