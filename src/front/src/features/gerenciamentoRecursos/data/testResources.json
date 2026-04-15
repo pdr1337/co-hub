@@ -17,7 +17,7 @@
     "rua": "Av. Afonso Pena, 3000",
     "bairro": "Centro",
     "cidade": "Belo Horizonte",
-    "valor": "R$ 200,00"
+    "valor": "R$ 100,00"
   },
   {
     "id": 3,
@@ -27,6 +27,6 @@
     "rua": "Rua da Bahia, 500",
     "bairro": "Lourdes",
     "cidade": "Belo Horizonte",
-    "valor": "R$ 500,00"
+    "valor": "R$ 300,00"
   }
 ]

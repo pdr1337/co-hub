@@ -7,6 +7,7 @@ import DeleteProfile from "../pages/delete-profile";
 import Resources from "../pages/resources";
 import EditRoom from "../pages/edit-room";
 import CreateRoom from "../features/gerenciamentoRecursos/components/create-room";
+import Room from "../pages/room";
 
 export function AppRoutes() {
     return (
@@ -20,6 +21,7 @@ export function AppRoutes() {
                 <Route path="/resources" element={<Resources />} />
                 <Route path="/resources/edit/:id" element={<EditRoom />} />
                 <Route path="/create-room" element={<CreateRoom />} />
+                <Route path="/room/:id" element={<Room />} />
             </Routes>
         </BrowserRouter>
     )
