@@ -80,19 +80,19 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Pagar com cartão**
 
-| **Campo**            | **Tipo**         | **Restrições** | **Valor default** |
-| ---                  | ---              | obrigatorio            | ---       |
-| nome                 | Caixa de Texto   | obrigatorio            | ---       |
-| número do cartão     | Número           | obrigatorio            | ---       |
-| validade do cartão   | Data             | obrigatorio            | ---       |
-| código de segurança  | Número           | MM/AA e obrigatorio    | ---       |
-| país                 | seleção única    | obrigatorio            | ---       |
-| endereço             | Caixa de Texto   | obrigatorio            | ---       |
-| complemento          | Caixa de Texto   | obrigatorio            | ---       |
-| cidade               | Caixa de Texto   | obrigatorio            | ---       |
-| estado               | Caixa de Texto   | obrigatorio            | ---       |
-| CEP                  | Número           | obrigatorio            | ---       |
-| Email                | Caixa de Texto   | obrigatorio            | ---       |
+| **Campo**            | **Tipo**         | **Restrições**         | **Valor default** |
+| ---                  | ---              | ---                    | ---               |
+| nome                 | Caixa de Texto   | obrigatorio            | ---               |
+| número do cartão     | Número           | obrigatorio            | ---               |
+| validade do cartão   | Data             | obrigatorio            | ---               |
+| código de segurança  | Número           | MM/AA e obrigatorio    | ---               |
+| país                 | seleção única    | obrigatorio            | ---               |
+| endereço             | Caixa de Texto   | obrigatorio            | ---               |
+| complemento          | Caixa de Texto   | obrigatorio            | ---               |
+| cidade               | Caixa de Texto   | obrigatorio            | ---               |
+| estado               | Caixa de Texto   | obrigatorio            | ---               |
+| CEP                  | Número           | obrigatorio            | ---               |
+| Email                | Caixa de Texto   | obrigatorio            | ---               |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
