@@ -15,6 +15,7 @@ import {
 } from "date-fns";
 import { ptBR, enUS } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import SelectResourcesModal from "./SelectResourcesModal";
 
 interface ViewRoomProps {
     room: {
@@ -28,8 +29,17 @@ interface ViewRoomProps {
 export default function ViewRoom({ room }: ViewRoomProps) {
     const [currentDate, setCurrentDate] = useState(new Date(2025, 8)); // September 2025
     const [selectedDates, setSelectedDates] = useState<Date[]>([]);
-    const [isCalendarVisible, setIsCalendarVisible] = useState(false);
+    const [isCalendarVisible, setIsCalendarVisible] = useState(true);
     const [isUnavailableModalOpen, setIsUnavailableModalOpen] = useState(false);
+    const [isResourceModalOpen, setIsResourceModalOpen] = useState(false);
+
+    // Mock de recursos para demonstração
+    const mockResources = [
+        { id: '1', nome: 'Sessão de Café Premium', valor: 'R$ 25,00', unidade: 'pessoa' },
+        { id: '2', nome: 'Projetor 4K', valor: 'R$ 60,00', unidade: 'uso' },
+        { id: '3', nome: 'Kit Escrita (Quadro)', valor: 'R$ 10,00', unidade: 'un' },
+        { id: '4', nome: 'Ar Condicionado Extra', valor: 'R$ 15,00', unidade: 'hora' }
+    ];
 
     const isDateAvailable = (date: Date) => {
         return mockData.availableDays.includes(date.getDate());
@@ -49,6 +59,7 @@ export default function ViewRoom({ room }: ViewRoomProps) {
             setSelectedDates(selectedDates.filter(selectedDay => !isSameDay(selectedDay, day)));
         } else {
             setSelectedDates([...selectedDates, day]);
+            setIsResourceModalOpen(true); // Abre o modal ao selecionar uma data válida
         }
     };
 
@@ -235,6 +246,18 @@ export default function ViewRoom({ room }: ViewRoomProps) {
                     </Card>
                 </div>
             )}
+
+            <SelectResourcesModal
+                isOpen={isResourceModalOpen}
+                onClose={() => setIsResourceModalOpen(false)}
+                resources={mockResources}
+                roomName={room.nome}
+                roomPrice={room.valor}
+                onConfirm={(selected) => {
+                    console.log("Recursos selecionados para a reserva:", selected);
+                    setIsResourceModalOpen(false);
+                }}
+            />
         </div>
     );
 }
