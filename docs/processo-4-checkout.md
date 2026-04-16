@@ -99,7 +99,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | pagar                | página inicial                 | default           |
 
 
-![Wireframe Pagar com Cartão](images/wireframe-pagar-cartão-processo04.png "Wireframe Pagar com Cartão.")
+![Wireframe Pagar com Cartão](images/wireframe-pagar-cartao-processo04.png "Wireframe Pagar com Cartão.")
 
 
 
