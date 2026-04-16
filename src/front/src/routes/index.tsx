@@ -8,6 +8,7 @@ import Resources from "../pages/resources";
 import EditRoom from "../pages/edit-room";
 import CreateRoom from "../features/gerenciamentoRecursos/components/create-room";
 import Room from "../pages/room";
+import SelectRoom from "../pages/select-room";
 
 export function AppRoutes() {
     return (
@@ -21,6 +22,7 @@ export function AppRoutes() {
                 <Route path="/resources" element={<Resources />} />
                 <Route path="/resources/edit/:id" element={<EditRoom />} />
                 <Route path="/create-room" element={<CreateRoom />} />
+                <Route path="/select-room" element={<SelectRoom />} />
                 <Route path="/room/:id" element={<Room />} />
             </Routes>
         </BrowserRouter>
