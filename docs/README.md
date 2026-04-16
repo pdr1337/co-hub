@@ -92,9 +92,9 @@ As principais oportunidades de melhoria residem na inteligência operacional e n
 
 [PROCESSO 2 - Gerenciamento de Salas](processo-2-gerenciamento-de-salas.md "Detalhamento do Processo 2.")
 
-[PROCESSO 3 - Nome do Processo](processo-3-nome-do-processo.md "Detalhamento do Processo 3.")
+[PROCESSO 3 - Agendamento de Salas](processo-3-agendamento-de-salas.md "Detalhamento do Processo 3.")
 
-[PROCESSO 4 - Nome do Processo](processo-4-nome-do-processo.md "Detalhamento do Processo 4.")
+[PROCESSO 4 - Checkout](processo-4-checkout.md "Detalhamento do Processo 4.")
 
 ## 4. Projeto da solução
 
