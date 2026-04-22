@@ -61,6 +61,22 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![Wireframe Encerramento da Estadia](images/wireframe-encerramento-estadia-processo04.png "Wireframe Encerrar Estadia.")
 
+**Registrar Pendência**
+
+| **Campo**            | **Tipo**         | **Restrições** | **Valor default** |
+| ---                  | ---              | ---            | ---               |
+| cliente              | Caixa de Texto   | ---            | ---               |
+| descreva a pendência | Área de Texto   | ---             | ---               |
+| serviços contratados | Caixa de Texto   | ---            | ---               |
+| valor adicional      | Número           | valor em real  | ---               |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| registrar pendência  | página inicial                 | default           |
+
+![Wireframe Registrar Pendência](images/wireframe-registrar-pendencia-processo04.png "Wireframe Registrar Pendência.")
+
+
 
 **Finalizar Pagamento**
 
@@ -119,19 +135,5 @@ _* **Tabela** - campo formado por uma matriz de valores_
 ![Wireframe Pagar com Pix](images/wireframe-pagar-pix-processo04.png "Wireframe Pagar com Pix.")
 
 
-**Registrar Pendência**
-
-| **Campo**            | **Tipo**         | **Restrições** | **Valor default** |
-| ---                  | ---              | ---            | ---               |
-| cliente              | Caixa de Texto   | ---            | ---               |
-| descreva a pendência | Área de Texto   | ---             | ---               |
-| serviços contratados | Caixa de Texto   | ---            | ---               |
-| valor adicional      | Número           | valor em real  | ---               |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| registrar pendência  | página inicial                 | default           |
-
-![Wireframe Registrar Pendência](images/wireframe-registrar-pendencia-processo04.png "Wireframe Registrar Pendência.")
 
 
