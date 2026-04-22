@@ -9,6 +9,7 @@ import EditRoom from "../pages/edit-room";
 import CreateRoom from "../features/gerenciamentoRecursos/components/create-room";
 import Room from "../pages/room";
 import SelectRoom from "../pages/select-room";
+import EndStay from "../pages/end-stay";
 
 export function AppRoutes() {
     return (
@@ -24,6 +25,7 @@ export function AppRoutes() {
                 <Route path="/create-room" element={<CreateRoom />} />
                 <Route path="/select-room" element={<SelectRoom />} />
                 <Route path="/room/:id" element={<Room />} />
+                <Route path="/end-stay" element={<EndStay />} />
             </Routes>
         </BrowserRouter>
     )
