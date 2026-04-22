@@ -68,6 +68,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---              | ---            | ---               |
 | duração              | Caixa de Texto   | ---            | ---               |
 | valor da estadia     | Número           | valor em real  | ---               |
+| taxa extra           | Número           | valor em real  | ---               |
 | serviços contratados | Caixa de Texto   | ---            | ---               |
 | total a pagar        | Número           | valor em real  | ---               |
 
