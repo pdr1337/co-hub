@@ -44,13 +44,16 @@ Os tipos de dados a serem utilizados são:
 
 | Campo            | Tipo            | Restrições                          | Valor default |
 |------------------|-----------------|-------------------------------------|---------------|
-| pesquisa         | Caixa de texto  | opcional                            | vazio         |
-| sala             | Seleção única   | obrigatório para prosseguir         | vazio         |
+| pesquisa         | Caixa de texto  | opcional                            | ---           |
+| imagem da sala   | Imagem          | obrigatorio                         | ---           |
+| nome da sala     | Caixa de texto  | obrigatório                         | ---           |
+| valor da sala    | Caixa de Texto  | obrigatorio                         | ---           |
 
 | Comandos         | Destino                                | Tipo    |
 |------------------|----------------------------------------|---------|
 | pesquisar        | Selecionar a sala desejada             | default |
 | selecionar sala  | Consultar disponibilidade da sala      | default |
+
 
 ![Exemplo de um Modelo BPMN do PROCESSO 2](images/wireframe-selecionar-sala-processo03.png "Wireframe selecionar sala.")
 
