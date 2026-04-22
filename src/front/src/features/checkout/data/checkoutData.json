@@ -1,0 +1,10 @@
+{
+  "duration": "6 horas",
+  "stayValue": 180.00,
+  "extraFee": 0.00,
+  "services": [
+    { "name": "Máquina de café", "price": 30.00 },
+    { "name": "Projetor", "price": 20.00 }
+  ],
+  "total": 230.00
+}
