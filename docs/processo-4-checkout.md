@@ -9,12 +9,13 @@ O processo quatro se refere ao Checkout do cliente: encerrar sua estadia, finali
 
 * **Solicitar encerramento da estadia:** O cliente informa na plataforma que sua estadia encerrou, seja porque ele saiu mais cedo, ou o seu tempo de aluguel terminou.
 * **Desocupar a sala:** O cliente retira seus pertences e desocupa a sala.
+* * **Verificar o estado da sala:** O Dono do Coworking ou seus funcionários, faz uma vistoria da sala após a estadia do cliente, verificando se há prejuízos ou pertences esquecidos.
+* **Registrar pendência:** Caso haja alguma pendência, o Dono do Coworking informa a situação para o cliente através da plataforma.
 * **Finalizar pagamento:** O cliente, através da plataforma, verifica o valor final de sua estadia e finaliza o pagamento.
 * **Pagar com Cartão:** Através da interface, o cliente insere as informações de cartão e finaliza o pagamento.
 * **Pagar com Pix:** Através da interface, o cliente finaliza o pagamento pelo Pix.
-* **Verificar o estado da sala:** O Dono do Coworking ou seus funcionários, faz uma vistoria da sala após a estadia do cliente, verificando se há prejuízos ou pertences esquecidos.
-* **Registrar pendência:** Caso haja alguma pendência, o Dono do Coworking informa a situação para o cliente através da plataforma.
-* **Realizar pagamento de pendências:** O cliente realiza o pagamento do prejuízo causado, caso haja um.
+
+
 
 _Descreva aqui cada uma das propriedades das atividades do processo 4. 
 Devem estar relacionadas com o modelo de processo apresentado anteriormente._
@@ -55,7 +56,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | **Comandos**           |  **Destino**                   | **Tipo** |
 | ---                    | ---                            | ---      |
 | solicitar encerramento | finalizar pagamento            | default  |
-| cadastrar              | Início do proceso de cadastro  |          |
+
 
 
 ![Wireframe Encerramento da Estadia](images/wireframe-encerramento-estadia-processo04.png "Wireframe Encerrar Estadia.")
@@ -72,8 +73,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| pague com cartao     | ---                            | default           |
-| pague com pix        | ---                            | default           |
+| pague com cartao     | pagar com cartão               | default           |
+| pague com pix        | pagar com pix                  | default           |
 
 ![Wireframe Finalizar Pagamento](images/wireframe-finalizar-pagamento-processo04.png "Wireframe Finalizar Pagamento.")
 
@@ -122,7 +123,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | **Campo**            | **Tipo**         | **Restrições** | **Valor default** |
 | ---                  | ---              | ---            | ---               |
 | cliente              | Caixa de Texto   | ---            | ---               |
-| descreva a pendência | Área de Texto   | ---            | ---               |
+| descreva a pendência | Área de Texto   | ---             | ---               |
 | serviços contratados | Caixa de Texto   | ---            | ---               |
 | valor adicional      | Número           | valor em real  | ---               |
 
@@ -133,17 +134,3 @@ _* **Tabela** - campo formado por uma matriz de valores_
 ![Wireframe Registrar Pendência](images/wireframe-registrar-pendencia-processo04.png "Wireframe Registrar Pendência.")
 
 
-**Realizar pagamento de pendências**
-
-| **Campo**            | **Tipo**         | **Restrições** | **Valor default** |
-| ---                  | ---              | ---            | ---               |
-| notificação          | Área de texto    | ---            | ---               |
-| pendência            | Caixa de texto   | ---            | ---               |
-| valor                | Número           | valor em real  | ---               |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| pague com cartao     | ---                            | default           |
-| pague com pix        | ---                            | default           |
-
-![Wireframe Pagar Pendência](images/wireframe-pagar-pendencia-processo04.png "Wireframe Pagar Pendência.")
