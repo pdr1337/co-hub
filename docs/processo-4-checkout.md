@@ -1,6 +1,6 @@
 ### 3.3.4 Processo 4 – CHECKOUT
 
-O processo quatro se refere ao Checkout do cliente: encerrar sua estadia, finalizar o pagamento e a verificação do estado da sala, com eventual cobrança de taxa extra, se necessário. Entre as oportunidades de melhoria para esse processo estão: a possibilidade de salvar formas de pagamento para compras futuras, mplementar um aviso no dashboard do Dono do Coworking assim que o cliente encerrar sua estadia, agilizando a ida até a sala para a verificação, e ao registrar pendência tornar obrigatório o envio de foto para comprovar eventuais danos à sala.
+O processo quatro se refere ao Checkout do cliente: encerrar sua estadia, finalizar o pagamento e a verificação do estado da sala, com eventual cobrança de taxa extra, se necessário. Entre as oportunidades de melhoria para esse processo estão: a possibilidade de salvar formas de pagamento para compras futuras, implementar um aviso no dashboard do Dono do Coworking assim que o cliente encerrar sua estadia, agilizando a ida até a sala para a verificação, e ao registrar pendência tornar obrigatório o envio de foto para comprovar eventuais danos à sala.
 
 ![Modelo BPMN do PROCESSO 4](images/bpmn-processo4.png "Modelo BPMN do Processo 4.")
 
