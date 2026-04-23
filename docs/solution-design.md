@@ -11,10 +11,14 @@ _Apresente o modelo de dados por meio de um modelo relacional que contemple todo
 
 _Descreva qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços Web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas._
 
-| **Dimensão**   | **Tecnologia**  |
-| ---            | ---             |
-| SGBD           | MySQL           |
-| Front end      | HTML+CSS+JS     |
-| Back end       | Java SpringBoot |
-| Deploy         | Github Pages    |
+| **Dimensão** | **Tecnologia** |
+| :--- | :--- |
+| **SGBD** | MariaDB, SQL |
+| **Wireframes** | Figma |
+| **BPMN's** | Camunda |
+| **Front end** | HTML, CSS, TypeScript, React, Vite, <br> Redux Toolkit, React Router Dom, <br> Axios, TanStack React Query, <br> MUI, LucideReact, Tailwind CSS |
+| **Back end** | Java Spring Boot |
+| **Deploy** | GitHub Pages (Front-end) |
+| **IDEs** | VS Code |
+
 

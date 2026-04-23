@@ -49,7 +49,9 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| pesquisa        | caixa de texto   | opicional      | vazio             |
+| pesquisa        | caixa de texto   | opicional      | ---               |
+| nome da sala    | caixa de texto   | ---            | ---               |
+| tipo            | caixa de texto   | ---            | ---               |
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---      |
@@ -109,9 +111,9 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | bairro             | Caixa de texto   | opcional       | valor existente   |
 | cidade             | Caixa de texto   | opcional       | valor existente   |
 | valor              | Número           | obrigatório    | valor existente   |
-| nome do recursos   | Seleção múltipla | opcional       | valor existente   |
+| nome do recurso    | Seleção múltipla | opcional       | valor existente   |
 | valor do recurso   | Número           | obrigatório    | valor existente   |
-| quantidade recursos| Número           | obrigatório    | valor existente   |
+| quantidade recurso | Número           | obrigatório    | valor existente   |
 
 | **Comandos**           |  **Destino**                   | **Tipo**          |
 | ---                    | ---                            | ---               |
