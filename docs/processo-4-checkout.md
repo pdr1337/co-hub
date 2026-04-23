@@ -9,7 +9,7 @@ O processo quatro se refere ao Checkout do cliente: encerrar sua estadia, finali
 
 * **Solicitar encerramento da estadia:** O cliente informa na plataforma que sua estadia encerrou, seja porque ele saiu mais cedo, ou o seu tempo de aluguel terminou.
 * **Desocupar a sala:** O cliente retira seus pertences e desocupa a sala.
-* * **Verificar o estado da sala:** O Dono do Coworking ou seus funcionários, faz uma vistoria da sala após a estadia do cliente, verificando se há prejuízos ou pertences esquecidos.
+* **Verificar o estado da sala:** O Dono do Coworking ou seus funcionários, faz uma vistoria da sala após a estadia do cliente, verificando se há prejuízos ou pertences esquecidos.
 * **Registrar pendência:** Caso haja alguma pendência, o Dono do Coworking informa a situação para o cliente através da plataforma.
 * **Finalizar pagamento:** O cliente, através da plataforma, verifica o valor final de sua estadia e finaliza o pagamento.
 * **Pagar com Cartão:** Através da interface, o cliente insere as informações de cartão e finaliza o pagamento.
