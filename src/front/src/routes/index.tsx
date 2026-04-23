@@ -11,6 +11,8 @@ import Room from "../pages/room";
 import SelectRoom from "../pages/select-room";
 import EndStay from "../pages/end-stay";
 import Checkout from "../pages/checkout";
+import PayCard from "../pages/pay-card";
+import PayPix from "../pages/pay-pix";
 import RegisterPending from "../pages/register-pending";
 
 export function AppRoutes() {
@@ -29,6 +31,8 @@ export function AppRoutes() {
                 <Route path="/room/:id" element={<Room />} />
                 <Route path="/end-stay" element={<EndStay />} />
                 <Route path="/checkout" element={<Checkout />} />
+                <Route path="/checkout/card" element={<PayCard />} />
+                <Route path="/checkout/pix" element={<PayPix />} />
                 <Route path="/register-pending" element={<RegisterPending />} />
             </Routes>
         </BrowserRouter>

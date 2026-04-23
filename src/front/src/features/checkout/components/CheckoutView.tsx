@@ -1,8 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import Card from '../../../components/Card';
 import checkoutData from '../data/checkoutData.json';
 
 const CheckoutView: React.FC = () => {
+  const navigate = useNavigate();
   const formatCurrency = (value: number) => {
     return `R$${value.toFixed(2).replace('.', ',')}`;
   };
@@ -66,7 +68,10 @@ const CheckoutView: React.FC = () => {
           
           <div className="flex flex-col gap-3">
             {/* Cartão Button */}
-            <button className="w-full bg-white border-2 border-stone-100 hover:border-[#C67E51] transition-all transform hover:-translate-y-1 shadow-sm hover:shadow-md rounded-xl flex items-center justify-between p-4 group">
+            <button 
+              onClick={() => navigate('/checkout/card')}
+              className="w-full bg-white border-2 border-stone-100 hover:border-[#C67E51] transition-all transform hover:-translate-y-1 shadow-sm hover:shadow-md rounded-xl flex items-center justify-between p-4 group"
+            >
               <span className="text-stone-700 font-bold group-hover:text-[#C67E51] transition-colors">Pague com Cartão</span>
               <div className="flex items-center gap-1.5 hidden sm:flex">
                 <div className="bg-stone-50 border border-stone-200 px-2 py-1 rounded-[6px] flex items-center justify-center h-8">
@@ -80,7 +85,10 @@ const CheckoutView: React.FC = () => {
             </button>
 
             {/* Pix Button */}
-            <button className="w-full bg-[#32BCA4] hover:bg-[#2A9D89] transition-all transform hover:-translate-y-1 shadow-md hover:shadow-lg rounded-xl flex items-center justify-between p-4 group">
+            <button 
+              onClick={() => navigate('/checkout/pix')}
+              className="w-full bg-[#32BCA4] hover:bg-[#2A9D89] transition-all transform hover:-translate-y-1 shadow-md hover:shadow-lg rounded-xl flex items-center justify-between p-4 group"
+            >
               <span className="text-white font-bold text-lg">Pague com Pix</span>
               <div className="flex items-center justify-center bg-white/20 p-2 rounded-lg">
                 <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
