@@ -67,7 +67,6 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---              | ---            | ---               |
 | cliente              | Caixa de Texto   | ---            | ---               |
 | descreva a pendência | Área de Texto   | ---             | ---               |
-| serviços contratados | Caixa de Texto   | ---            | ---               |
 | valor adicional      | Número           | valor em real  | ---               |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
@@ -86,6 +85,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | valor da estadia     | Número           | valor em real  | ---               |
 | taxa extra           | Número           | valor em real  | ---               |
 | serviços contratados | Caixa de Texto   | ---            | ---               |
+| valor do serviço     | Número           | ---            | ---               |
 | total a pagar        | Número           | valor em real  | ---               |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
