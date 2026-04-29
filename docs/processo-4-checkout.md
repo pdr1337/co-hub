@@ -1,6 +1,6 @@
 ### 3.3.4 Processo 4 – CHECKOUT
 
-O processo quatro se refere ao Checkout do cliente: encerrar sua estadia, finalizar o pagamento e a verificação do estado da sala, com eventual cobrança de taxa extra, se necessário. Entre as oportunidades de melhoria para esse processo estão: a possibilidade de salvar formas de pagamento para compras futuras, mplementar um aviso no dashboard do Dono do Coworking assim que o cliente encerrar sua estadia, agilizando a ida até a sala para a verificação, e ao registrar pendência tornar obrigatório o envio de foto para comprovar eventuais danos à sala.
+O processo quatro se refere ao Checkout do cliente: encerrar sua estadia, finalizar o pagamento e a verificação do estado da sala, com eventual cobrança de taxa extra, se necessário. Entre as oportunidades de melhoria para esse processo estão: a possibilidade de salvar formas de pagamento para compras futuras, implementar um aviso no dashboard do Dono do Coworking assim que o cliente encerrar sua estadia, agilizando a ida até a sala para a verificação, e ao registrar pendência tornar obrigatório o envio de foto para comprovar eventuais danos à sala.
 
 ![Modelo BPMN do PROCESSO 4](images/bpmn-processo4.png "Modelo BPMN do Processo 4.")
 
@@ -9,7 +9,7 @@ O processo quatro se refere ao Checkout do cliente: encerrar sua estadia, finali
 
 * **Solicitar encerramento da estadia:** O cliente informa na plataforma que sua estadia encerrou, seja porque ele saiu mais cedo, ou o seu tempo de aluguel terminou.
 * **Desocupar a sala:** O cliente retira seus pertences e desocupa a sala.
-* * **Verificar o estado da sala:** O Dono do Coworking ou seus funcionários, faz uma vistoria da sala após a estadia do cliente, verificando se há prejuízos ou pertences esquecidos.
+* **Verificar o estado da sala:** O Dono do Coworking ou seus funcionários, faz uma vistoria da sala após a estadia do cliente, verificando se há prejuízos ou pertences esquecidos.
 * **Registrar pendência:** Caso haja alguma pendência, o Dono do Coworking informa a situação para o cliente através da plataforma.
 * **Finalizar pagamento:** O cliente, através da plataforma, verifica o valor final de sua estadia e finaliza o pagamento.
 * **Pagar com Cartão:** Através da interface, o cliente insere as informações de cartão e finaliza o pagamento.

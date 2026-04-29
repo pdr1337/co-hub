@@ -52,6 +52,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | pesquisa        | caixa de texto   | opicional      | ---               |
 | nome da sala    | caixa de texto   | ---            | ---               |
 | tipo            | caixa de texto   | ---            | ---               |
+| lista de salas  | tabela           | ---            |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---      |
