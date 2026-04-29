@@ -1,2 +1,6 @@
 # Local planning artifacts
 docs/backend-auth-implementation-plan.md
+
+# Local environment files
+src/back/cohubapi/.env.local
+src/back/cohubapi/src/main/resources/application-local.properties
