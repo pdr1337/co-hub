@@ -1,0 +1,21 @@
+services:
+  mariadb:
+    image: mariadb:11.7
+    container_name: cohub-mariadb
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-cohub}
+      MARIADB_USER: ${DB_USER:-cohub_user}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-cohub_pass}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mariadb_data:
