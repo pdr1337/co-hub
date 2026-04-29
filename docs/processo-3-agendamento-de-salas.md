@@ -94,7 +94,6 @@ Os tipos de dados a serem utilizados são:
 
 | Campo                    | Tipo            | Restrições                          | Valor default             |
 |--------------------------|-----------------|-------------------------------------|---------------------------|
-| mensagem                 | Área de texto   | somente leitura                     | Confirmar Agendamento     |
 | recurso selecionado      | Seleção única   | opcional                            | valor selecionado         |
 
 | Comandos                 | Destino            | Tipo    |
