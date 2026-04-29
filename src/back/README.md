@@ -23,6 +23,48 @@ JWT_SECRET=01234567890123456789012345678901
 JWT_EXPIRATION=3600000
 ```
 
+## Arquivos de configuracao Spring
+
+O backend usa arquivos `application*.properties` do Spring Boot.
+
+Arquivos atuais:
+
+- `src/back/cohubapi/src/main/resources/application.properties`
+  - arquivo base do projeto
+  - versionado no Git
+  - define configuracoes comuns a todos os ambientes
+  - por padrao ativa o profile `local`
+- `src/back/cohubapi/src/main/resources/application-dev.properties`
+  - configuracao de desenvolvimento baseada em variaveis de ambiente
+  - versionado no Git
+  - util quando alguem quiser rodar com `SPRING_PROFILES_ACTIVE=dev`
+- `src/back/cohubapi/src/main/resources/application-prod.properties`
+  - configuracao para ambiente produtivo/homologacao
+  - versionado no Git
+  - espera credenciais por variaveis de ambiente
+- `src/back/cohubapi/src/main/resources/application-local.properties`
+  - configuracao local de cada desenvolvedor
+  - nao versionado
+  - deve conter credenciais e segredo JWT da maquina local
+- `src/back/cohubapi/src/main/resources/application-local.example.properties`
+  - modelo versionado
+  - serve apenas como exemplo para criar o arquivo local real
+
+## Como o Spring escolhe configuracao
+
+Fluxo atual:
+
+1. Spring sempre carrega `application.properties`
+2. esse arquivo ativa `local` por padrao
+3. com isso, Spring tambem carrega `application-local.properties`
+4. se voce definir `SPRING_PROFILES_ACTIVE=dev` ou `prod`, Spring passa a carregar o profile informado no lugar de `local`
+
+Resumo pratico:
+
+- desenvolvimento local comum: usa `application.properties` + `application-local.properties`
+- desenvolvimento com variaveis de ambiente: usa `application.properties` + `application-dev.properties`
+- producao/homologacao: usa `application.properties` + `application-prod.properties`
+
 ## Configuracao local sem script
 
 Para desenvolvimento local, o projeto usa por padrao o perfil `local`.
@@ -42,6 +84,43 @@ Fluxo sugerido:
 1. copiar `application-local.example.properties`
 2. criar `application-local.properties`
 3. ajustar segredo JWT e credenciais locais
+
+Exemplo:
+
+```bash
+cp src/back/cohubapi/src/main/resources/application-local.example.properties \
+   src/back/cohubapi/src/main/resources/application-local.properties
+```
+
+Depois, edite `application-local.properties` com os valores da sua maquina.
+
+## Quando usar cada arquivo
+
+Use `application.properties`:
+- para defaults globais do projeto
+- para configuracoes que valem em qualquer ambiente
+
+Use `application-local.properties`:
+- para desenvolvimento local
+- para credenciais locais
+- para segredos que nao devem entrar no Git
+
+Use `application-local.example.properties`:
+- como molde para novos devs
+- como documentacao do formato esperado
+
+Use `application-dev.properties`:
+- quando quiser rodar o backend usando variaveis de ambiente em vez de arquivo local
+- exemplo:
+
+```bash
+SPRING_PROFILES_ACTIVE=dev mvn spring-boot:run
+```
+
+Use `application-prod.properties`:
+- em deploy
+- com variaveis de ambiente reais do servidor
+- nunca com segredo hardcoded em repositorio
 
 ## Subir banco local
 
