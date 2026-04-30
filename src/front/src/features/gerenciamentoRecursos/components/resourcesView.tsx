@@ -3,8 +3,10 @@ import { Button, Card, Avatar } from "../../../components"
 import { Search, Pencil, Trash2 } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import testRooms from "../data/testResources.json"
+import { useAuth } from "../../../contexts/AuthContext"
 
 const ResourcesView = () => {
+    const { user } = useAuth()
     const navigate = useNavigate()
     const [searchTerm, setSearchTerm] = useState("")
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -39,6 +41,8 @@ const ResourcesView = () => {
         room.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
         room.tipo.toLowerCase().includes(searchTerm.toLowerCase())
     )
+
+    const canManageRooms = user?.tipo === "Dono"
 
     return (
         <div className="w-full">
@@ -83,14 +87,25 @@ const ResourcesView = () => {
                                                 {room.tipo}
                                             </td>
                                             <td className="py-4 px-4">
-                                                <div className="flex justify-center items-center gap-5 text-black">
-                                                    <button onClick={() => handleEdit(room.id)} className="hover:opacity-70 transition-opacity" title="Editar">
-                                                        <Pencil size={24} strokeWidth={2.5} />
-                                                    </button>
-                                                    <button onClick={() => handleDelete(room.id, room.nome)} className="hover:opacity-70 transition-opacity" title="Excluir">
-                                                        <Trash2 size={24} strokeWidth={2.5} />
-                                                    </button>
-                                                </div>
+                                                {canManageRooms ? (
+                                                    <div className="flex justify-center items-center gap-5 text-black">
+                                                        <button onClick={() => handleEdit(room.id)} className="hover:opacity-70 transition-opacity" title="Editar">
+                                                            <Pencil size={24} strokeWidth={2.5} />
+                                                        </button>
+                                                        <button onClick={() => handleDelete(room.id, room.nome)} className="hover:opacity-70 transition-opacity" title="Excluir">
+                                                            <Trash2 size={24} strokeWidth={2.5} />
+                                                        </button>
+                                                    </div>
+                                                ) : (
+                                                    <div className="flex justify-center">
+                                                        <button
+                                                            onClick={() => navigate(`/room/${room.id}`)}
+                                                            className="rounded-full border border-[#D38E6B] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#8c583d] transition hover:bg-[#fff8f4]"
+                                                        >
+                                                            Ver sala
+                                                        </button>
+                                                    </div>
+                                                )}
                                             </td>
                                         </tr>
                                     ))}
@@ -107,13 +122,15 @@ const ResourcesView = () => {
                     </div>
                 </div>
 
-                <div className="mt-2 flex justify-center w-full">
-                    <Button
-                        text={"Cadastrar Nova Sala"}
-                        className="bg-[#C88B6E] hover:bg-[#b0785c] text-black font-bold py-3 px-10 rounded-full shadow-md text-sm md:text-base"
-                        onClick={handleCreateRoom}
-                    />
-                </div>
+                {canManageRooms && (
+                    <div className="mt-2 flex justify-center w-full">
+                        <Button
+                            text={"Cadastrar Nova Sala"}
+                            className="bg-[#C88B6E] hover:bg-[#b0785c] text-black font-bold py-3 px-10 rounded-full shadow-md text-sm md:text-base"
+                            onClick={handleCreateRoom}
+                        />
+                    </div>
+                )}
             </Card>
             {isDeleteModalOpen && roomToDelete && (
                 <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 px-4">

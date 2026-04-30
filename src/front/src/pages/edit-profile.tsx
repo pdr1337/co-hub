@@ -2,7 +2,7 @@ import EditUserForm from "../features/gerenciamentoUsuarios/components/editUserF
 
 const EditProfile = () => {
     return (
-        <div className="flex items-center justify-center min-h-screen my-8">
+        <div className="flex items-start justify-center">
             <EditUserForm />
         </div>
     )

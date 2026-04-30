@@ -2,7 +2,7 @@ import EditRoomView from "../features/gerenciamentoRecursos/components/editRoomV
 
 const EditRoom = () => {
     return (
-        <div className="flex items-center justify-center min-h-screen my-8 w-full px-4 overflow-x-hidden">
+        <div className="flex items-start justify-center w-full px-4 overflow-x-hidden">
             <EditRoomView />
         </div>
     )

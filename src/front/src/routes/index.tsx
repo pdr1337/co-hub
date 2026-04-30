@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Login from "../pages/login";
 import Register from "../pages/register";
 import Profile from "../pages/profile";
@@ -14,26 +14,43 @@ import Checkout from "../pages/checkout";
 import PayCard from "../pages/pay-card";
 import PayPix from "../pages/pay-pix";
 import RegisterPending from "../pages/register-pending";
+import Home from "../pages/home";
+import { OwnerRoute, ProtectedRoute, PublicRoute } from "./guards";
+import AppShell from "../components/AppShell";
 
 export function AppRoutes() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/profile/edit" element={<EditProfile />} />
-                <Route path="/profile/delete" element={<DeleteProfile />} />
-                <Route path="/resources" element={<Resources />} />
-                <Route path="/resources/edit/:id" element={<EditRoom />} />
-                <Route path="/create-room" element={<CreateRoom />} />
-                <Route path="/select-room" element={<SelectRoom />} />
-                <Route path="/room/:id" element={<Room />} />
-                <Route path="/end-stay" element={<EndStay />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="/checkout/card" element={<PayCard />} />
-                <Route path="/checkout/pix" element={<PayPix />} />
-                <Route path="/register-pending" element={<RegisterPending />} />
+                <Route element={<PublicRoute />}>
+                    <Route path="/" element={<Navigate to="/login" replace />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                </Route>
+
+                <Route element={<ProtectedRoute />}>
+                    <Route element={<AppShell />}>
+                        <Route path="/home" element={<Home />} />
+                        <Route path="/profile" element={<Profile />} />
+                        <Route path="/profile/edit" element={<EditProfile />} />
+                        <Route path="/profile/delete" element={<DeleteProfile />} />
+                        <Route path="/resources" element={<Resources />} />
+                        <Route path="/select-room" element={<SelectRoom />} />
+                        <Route path="/room/:id" element={<Room />} />
+                        <Route path="/end-stay" element={<EndStay />} />
+                        <Route path="/checkout" element={<Checkout />} />
+                        <Route path="/checkout/card" element={<PayCard />} />
+                        <Route path="/checkout/pix" element={<PayPix />} />
+                        <Route path="/register-pending" element={<RegisterPending />} />
+                    </Route>
+                </Route>
+
+                <Route element={<OwnerRoute />}>
+                    <Route element={<AppShell />}>
+                        <Route path="/resources/edit/:id" element={<EditRoom />} />
+                        <Route path="/create-room" element={<CreateRoom />} />
+                    </Route>
+                </Route>
             </Routes>
         </BrowserRouter>
     )

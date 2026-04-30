@@ -2,7 +2,7 @@ import RoomSelectionView from "../features/agendamentoDeSalas/components/roomSel
 
 const SelectRoom = () => {
     return (
-        <div className="flex items-center justify-center min-h-screen my-8 w-full px-4 overflow-x-hidden">
+        <div className="flex items-start justify-center w-full px-4 overflow-x-hidden">
             <RoomSelectionView />
         </div>
     );

@@ -2,7 +2,7 @@ import DeleteUserProfile from "../features/gerenciamentoUsuarios/components/dele
 
 const DeleteProfile = () => {
     return (
-        <div className="flex items-center justify-center min-h-screen my-8 px-4">
+        <div className="flex items-start justify-center px-4">
             <DeleteUserProfile />
         </div>
     )
