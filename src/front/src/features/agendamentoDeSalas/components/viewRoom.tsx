@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Card, Button } from "../../../components";
 import mockData from "../data/mockAvailability.json";
 import {
@@ -14,16 +14,13 @@ import {
     addDays
 } from "date-fns";
 import { enUS } from "date-fns/locale";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff, MapPin } from "lucide-react";
 import SelectResourcesModal from "./SelectResourcesModal";
+import { resolveRoomMediaUrl } from "../../../services/rooms";
+import type { Room } from "../../../types/room";
 
 interface ViewRoomProps {
-    room: {
-        id?: number;
-        nome: string;
-        endereco: string;
-        valor: string;
-    }
+    room: Room;
 }
 
 export default function ViewRoom({ room }: ViewRoomProps) {
@@ -32,13 +29,46 @@ export default function ViewRoom({ room }: ViewRoomProps) {
     const [isCalendarVisible, setIsCalendarVisible] = useState(true);
     const [isUnavailableModalOpen, setIsUnavailableModalOpen] = useState(false);
     const [isResourceModalOpen, setIsResourceModalOpen] = useState(false);
+    const [hasImageError, setHasImageError] = useState(false);
 
-    const mockResources = [
-        { id: '1', nome: 'Sessão de Café Premium', valor: 'R$ 25,00', unidade: 'pessoa' },
-        { id: '2', nome: 'Projetor 4K', valor: 'R$ 60,00', unidade: 'uso' },
-        { id: '3', nome: 'Kit Escrita (Quadro)', valor: 'R$ 10,00', unidade: 'un' },
-        { id: '4', nome: 'Ar Condicionado Extra', valor: 'R$ 15,00', unidade: 'hora' }
-    ];
+    const endereco = `${room.ruaComplemento} - ${room.bairro}, ${room.cidade}`;
+    const roomPrice = useMemo(
+        () => room.valorHora.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+        [room.valorHora]
+    );
+    const imageUrl = hasImageError ? "" : resolveRoomMediaUrl(room.imagemSalaUrl);
+    const mapEmbedUrl = useMemo(() => {
+        if (!room.mapaUrl) {
+            return null;
+        }
+
+        if (room.mapaUrl.includes("output=embed") || room.mapaUrl.includes("/maps/embed")) {
+            return room.mapaUrl;
+        }
+
+        try {
+            const parsed = new URL(room.mapaUrl);
+            const isGoogleMaps = parsed.hostname.includes("google.com") || parsed.hostname.includes("maps.google.com");
+            if (!isGoogleMaps) {
+                return null;
+            }
+
+            const query = parsed.searchParams.get("q");
+            if (query) {
+                return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+            }
+        } catch {
+            return null;
+        }
+
+        return null;
+    }, [room.mapaUrl]);
+    const modalResources = useMemo(() => room.recursos.map((resource) => ({
+        id: resource.id,
+        nome: resource.nome,
+        valor: resource.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+        unidade: `${resource.quantidade} disponivel${resource.quantidade > 1 ? "is" : ""}`
+    })), [room.recursos]);
 
     const isDateAvailable = (date: Date) => {
         return mockData.availableDays.includes(date.getDate());
@@ -58,7 +88,9 @@ export default function ViewRoom({ room }: ViewRoomProps) {
             setSelectedDates(selectedDates.filter(selectedDay => !isSameDay(selectedDay, day)));
         } else {
             setSelectedDates([...selectedDates, day]);
-            setIsResourceModalOpen(true); 
+            if (room.recursos.length > 0) {
+                setIsResourceModalOpen(true);
+            }
         }
     };
 
@@ -107,7 +139,7 @@ export default function ViewRoom({ room }: ViewRoomProps) {
 
     const renderDaysOfWeek = () => {
         const days = [];
-        let startDate = startOfWeek(currentDate);
+        const startDate = startOfWeek(currentDate);
         for (let i = 0; i < 7; i++) {
             days.push(
                 <div key={i} className="text-center text-xs font-medium text-gray-400 py-2">
@@ -180,10 +212,10 @@ export default function ViewRoom({ room }: ViewRoomProps) {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-600 text-lg font-medium">
                         <div className="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
                             <MapPin className="w-5 h-5 text-gray-400" />
-                            <span>{room.endereco}</span>
+                            <span>{endereco}</span>
                         </div>
                         <div className="flex items-center gap-2 px-5 py-2 bg-green-50 rounded-full text-green-700 shadow-sm border border-green-100">
-                            <span className="text-2xl font-bold">{room.valor.startsWith('R$') ? room.valor : `$${room.valor}`}</span>
+                            <span className="text-2xl font-bold">{roomPrice}</span>
                             <span className="text-sm font-semibold opacity-80">/ hora</span>
                         </div>
                     </div>
@@ -191,22 +223,84 @@ export default function ViewRoom({ room }: ViewRoomProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12 w-full max-w-4xl">
                     <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gray-200 relative shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100">
-                        <iframe 
-                            src={`https://maps.google.com/maps?q=${encodeURIComponent(room.endereco)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-                            className="absolute top-0 left-0 w-full h-full border-0 grayscale opacity-90 mix-blend-multiply" 
-                            allowFullScreen 
-                            loading="lazy"
-                            title={`Mapa para ${room.endereco}`}
-                        ></iframe>
+                        {mapEmbedUrl ? (
+                            <iframe 
+                                src={mapEmbedUrl}
+                                className="absolute top-0 left-0 w-full h-full border-0 grayscale opacity-90 mix-blend-multiply" 
+                                allowFullScreen 
+                                loading="lazy"
+                                title={`Mapa para ${endereco}`}
+                            ></iframe>
+                        ) : room.mapaUrl ? (
+                            <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center text-[#5C5148]">
+                                <p className="text-base font-semibold">Mapa disponivel via link externo.</p>
+                                <a
+                                    href={room.mapaUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-full bg-[#D38E6B] px-5 py-3 text-sm font-semibold text-white"
+                                >
+                                    Abrir mapa
+                                </a>
+                            </div>
+                        ) : (
+                            <div className="flex h-full items-center justify-center px-8 text-center text-[#5C5148]">
+                                Mapa nao informado para esta sala.
+                            </div>
+                        )}
                     </div>
                     <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100 relative group">
-                        <img
-                            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800&h=600"
-                            alt="Room View"
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
-                        />
-                        <div className="absolute inset-0 bg-black/opacity-0 group-hover:bg-black/10 transition-colors duration-500"></div>
+                        {imageUrl ? (
+                            <>
+                                <img
+                                    src={imageUrl}
+                                    alt={`Imagem da ${room.nome}`}
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+                                    onError={() => setHasImageError(true)}
+                                />
+                                <div className="absolute inset-0 bg-black/opacity-0 group-hover:bg-black/10 transition-colors duration-500"></div>
+                            </>
+                        ) : (
+                            <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#F5F2EA] text-[#8D847B]">
+                                <ImageOff className="h-10 w-10" />
+                                <span className="text-sm font-medium">Imagem da sala indisponivel.</span>
+                            </div>
+                        )}
                     </div>
+                </div>
+
+                <div className="mb-12 grid w-full max-w-4xl grid-cols-1 gap-6 rounded-[2rem] border border-[#EAE5D9] bg-[#FCFBF8] p-6 shadow-sm">
+                    <div className="flex items-center justify-between gap-4">
+                        <div>
+                            <h2 className="text-2xl font-bold text-[#333333]">Recursos disponiveis</h2>
+                            <p className="text-sm text-[#6F6257]">Lista exibida pela API. Selecao continua apenas visual nesta entrega.</p>
+                        </div>
+                        <div className="rounded-full bg-[#F1E5DD] px-4 py-2 text-sm font-semibold text-[#8F5E45]">
+                            {room.recursos.length} item(ns)
+                        </div>
+                    </div>
+
+                    {room.recursos.length > 0 ? (
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                            {room.recursos.map((resource) => (
+                                <div key={resource.id} className="rounded-[1.5rem] border border-[#EAE5D9] bg-white p-5">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <div>
+                                            <h3 className="text-lg font-bold text-[#333333]">{resource.nome}</h3>
+                                            <p className="text-sm text-[#6F6257]">{resource.quantidade} disponivel(is)</p>
+                                        </div>
+                                        <span className="rounded-full bg-[#F4EEE4] px-3 py-1 text-sm font-semibold text-[#8F5E45]">
+                                            {resource.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                                        </span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="rounded-[1.5rem] border border-dashed border-[#EAE5D9] bg-white px-6 py-8 text-center text-[#6F6257]">
+                            Nenhum recurso adicional cadastrado para esta sala.
+                        </div>
+                    )}
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-8 w-full max-w-4xl bg-[#eff1f1] p-8 sm:p-10 rounded-[2rem] border border-gray-200 shadow-inner">
@@ -249,9 +343,9 @@ export default function ViewRoom({ room }: ViewRoomProps) {
             <SelectResourcesModal
                 isOpen={isResourceModalOpen}
                 onClose={() => setIsResourceModalOpen(false)}
-                resources={mockResources}
+                resources={modalResources}
                 roomName={room.nome}
-                roomPrice={room.valor}
+                roomPrice={roomPrice}
                 onConfirm={(selected) => {
                     console.log("Recursos selecionados para a reserva:", selected);
                     setIsResourceModalOpen(false);

@@ -1,12 +1,19 @@
 package com.cohub.cohubapi.room.entity;
 
+import com.cohub.cohubapi.user.entity.Usuario;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -19,6 +26,10 @@ public class Sala {
 
     @Column(name = "nome", nullable = false, length = 100)
     private String nome;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "dono_id", nullable = false)
+    private Usuario dono;
 
     @Column(name = "capacidade", nullable = false)
     private Integer capacidade;
@@ -37,6 +48,15 @@ public class Sala {
 
     @Column(name = "valor_hora", nullable = false, precision = 10, scale = 2)
     private BigDecimal valorHora;
+
+    @Column(name = "imagem_sala_url", nullable = false, length = 255)
+    private String imagemSalaUrl;
+
+    @Column(name = "mapa_url", length = 500)
+    private String mapaUrl;
+
+    @OneToMany(mappedBy = "sala", cascade = jakarta.persistence.CascadeType.ALL, orphanRemoval = true)
+    private List<Recurso> recursos = new ArrayList<>();
 
     @PrePersist
     void assignId() {
@@ -59,6 +79,14 @@ public class Sala {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public Usuario getDono() {
+        return dono;
+    }
+
+    public void setDono(Usuario dono) {
+        this.dono = dono;
     }
 
     public Integer getCapacidade() {
@@ -107,5 +135,38 @@ public class Sala {
 
     public void setValorHora(BigDecimal valorHora) {
         this.valorHora = valorHora;
+    }
+
+    public String getImagemSalaUrl() {
+        return imagemSalaUrl;
+    }
+
+    public void setImagemSalaUrl(String imagemSalaUrl) {
+        this.imagemSalaUrl = imagemSalaUrl;
+    }
+
+    public String getMapaUrl() {
+        return mapaUrl;
+    }
+
+    public void setMapaUrl(String mapaUrl) {
+        this.mapaUrl = mapaUrl;
+    }
+
+    public List<Recurso> getRecursos() {
+        return recursos;
+    }
+
+    public void setRecursos(List<Recurso> recursos) {
+        this.recursos.clear();
+        if (recursos == null) {
+            return;
+        }
+        recursos.forEach(this::addRecurso);
+    }
+
+    public void addRecurso(Recurso recurso) {
+        recurso.setSala(this);
+        this.recursos.add(recurso);
     }
 }

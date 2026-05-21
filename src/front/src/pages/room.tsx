@@ -1,20 +1,30 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ViewRoom from "../features/agendamentoDeSalas/components/viewRoom";
-import { listRoomsRequest } from "../services/rooms";
+import { getApiErrorMessage } from "../services/auth";
+import { getRoomByIdRequest } from "../services/rooms";
 import type { Room as RoomData } from "../types/room";
 
 export default function Room() {
     const { id } = useParams<{ id: string }>();
     const [room, setRoom] = useState<RoomData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [errorMessage, setErrorMessage] = useState("");
 
     useEffect(() => {
         const loadRoom = async () => {
             try {
-                const rooms = await listRoomsRequest();
-                const foundRoom = rooms.find((item) => item.id === id) ?? null;
-                setRoom(foundRoom);
+                if (!id) {
+                    setRoom(null);
+                    return;
+                }
+
+                const response = await getRoomByIdRequest(id);
+                setRoom(response);
+                setErrorMessage("");
+            } catch (error) {
+                setRoom(null);
+                setErrorMessage(getApiErrorMessage(error, "Nao foi possivel carregar a sala."));
             } finally {
                 setIsLoading(false);
             }
@@ -36,20 +46,14 @@ export default function Room() {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
                 <h2 className="text-3xl font-bold text-gray-800 mb-4">Sala nao encontrada</h2>
-                <p className="text-gray-500">A sala que voce buscou nao existe ou foi removida.</p>
+                <p className="text-gray-500">{errorMessage || "A sala que voce buscou nao existe ou foi removida."}</p>
             </div>
         );
     }
 
-    const roomViewData = {
-        nome: room.nome,
-        endereco: `${room.rua} - ${room.bairro}, ${room.cidade}`,
-        valor: `R$ ${room.valorHora.toFixed(2).replace(".", ",")}`
-    };
-
     return (
         <div className="w-full">
-            <ViewRoom room={roomViewData} />
+            <ViewRoom room={room} />
         </div>
     );
 }

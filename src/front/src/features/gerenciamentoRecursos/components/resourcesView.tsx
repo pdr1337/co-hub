@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Button, Card, Avatar } from "../../../components"
 import { Search, Pencil, Trash2 } from "lucide-react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../contexts/AuthContext"
 import { getApiErrorMessage } from "../../../services/auth"
 import { deleteRoomRequest, listRoomsRequest } from "../../../services/rooms"
@@ -9,11 +9,15 @@ import type { Room } from "../../../types/room"
 
 const ResourcesView = () => {
     const { user } = useAuth()
+    const location = useLocation()
     const navigate = useNavigate()
     const [searchTerm, setSearchTerm] = useState("")
     const [rooms, setRooms] = useState<Room[]>([])
     const [isLoading, setIsLoading] = useState(true)
-    const [feedbackMessage, setFeedbackMessage] = useState("")
+    const [feedbackMessage, setFeedbackMessage] = useState<string>(() => {
+        const state = location.state as { feedbackMessage?: string } | null
+        return state?.feedbackMessage ?? ""
+    })
     const [errorMessage, setErrorMessage] = useState("")
     const [isDeleting, setIsDeleting] = useState(false)
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -74,12 +78,25 @@ const ResourcesView = () => {
         setRoomToDelete(null)
     }
 
-    const filteredRooms = rooms.filter(room =>
+    const canManageRooms = user?.tipo === "Dono"
+
+    const visibleRooms = useMemo(() => {
+        if (canManageRooms && user) {
+            return rooms.filter((room) => room.donoId === user.id)
+        }
+
+        return rooms
+    }, [canManageRooms, rooms, user])
+
+    const filteredRooms = visibleRooms.filter(room =>
         room.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        room.tipo.toLowerCase().includes(searchTerm.toLowerCase())
+        room.tipo.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        room.cidade.toLowerCase().includes(searchTerm.toLowerCase())
     )
 
-    const canManageRooms = user?.tipo === "Dono"
+    const emptyMessage = canManageRooms
+        ? "Voce ainda nao cadastrou salas."
+        : "Nenhuma sala encontrada."
 
     return (
         <div className="w-full">
@@ -168,7 +185,7 @@ const ResourcesView = () => {
                                     {!isLoading && filteredRooms.length === 0 && (
                                         <tr>
                                             <td colSpan={3} className="py-8 text-center text-gray-500">
-                                                Nenhuma sala encontrada.
+                                                {emptyMessage}
                                             </td>
                                         </tr>
                                     )}

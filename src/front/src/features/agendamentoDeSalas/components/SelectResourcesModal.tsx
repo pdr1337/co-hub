@@ -29,6 +29,7 @@ const SelectResourcesModal: React.FC<SelectResourcesModalProps> = ({
     const [step, setStep] = useState(1);
     const [hours, setHours] = useState(1);
     const [selectedQuantities, setSelectedQuantities] = useState<Record<string, number>>({});
+    const [receiptCode] = useState(() => `#S2-TI2-${Math.floor(Math.random() * 10000)}`);
 
     if (!isOpen) return null;
 
@@ -153,7 +154,7 @@ const SelectResourcesModal: React.FC<SelectResourcesModalProps> = ({
                         <div className="bg-white p-6 rounded-[30px] border-2 border-[#EAE5D9] flex flex-col gap-4 shadow-sm relative">
                             <h3 className="text-lg font-black text-[#333333] border-b border-[#EAE5D9] pb-3 mb-2 flex items-center justify-between">
                                 Recibo da Reserva
-                                <span className="text-[10px] text-gray-300 font-medium tracking-widest uppercase">#S2-TI2-{Math.floor(Math.random() * 10000)}</span>
+                                <span className="text-[10px] text-gray-300 font-medium tracking-widest uppercase">{receiptCode}</span>
                             </h3>
 
                             <div className="flex flex-col gap-3">
