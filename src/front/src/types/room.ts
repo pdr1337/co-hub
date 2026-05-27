@@ -39,3 +39,16 @@ export interface CreateRoomPayload {
   recursos: CreateRoomResourcePayload[];
   imagemSala: File;
 }
+
+export interface UpdateRoomPayload {
+  nome: string;
+  capacidade: number;
+  tipo: string;
+  ruaComplemento: string;
+  bairro: string;
+  cidade: string;
+  valorHora: number;
+  mapaUrl: string;
+  recursos: CreateRoomResourcePayload[];
+  imagemSala?: File | null;
+}

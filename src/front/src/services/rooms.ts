@@ -1,5 +1,5 @@
 import { api } from "./api";
-import type { CreateRoomPayload, Room } from "../types/room";
+import type { CreateRoomPayload, Room, UpdateRoomPayload } from "../types/room";
 
 export async function listRoomsRequest() {
     const response = await api.get<Room[]>("/api/rooms");
@@ -27,6 +27,23 @@ export async function createRoomRequest(payload: CreateRoomPayload) {
 
 export async function deleteRoomRequest(id: string) {
     const response = await api.delete<{ message: string }>(`/api/rooms/${id}`);
+    return response.data;
+}
+
+export async function updateRoomRequest(id: string, payload: UpdateRoomPayload) {
+    const formData = new FormData();
+    const { imagemSala, ...roomPayload } = payload;
+
+    formData.append(
+        "payload",
+        new Blob([JSON.stringify(roomPayload)], { type: "application/json" })
+    );
+    
+    if (imagemSala) {
+        formData.append("imagemSala", imagemSala);
+    }
+
+    const response = await api.put<Room>(`/api/rooms/${id}`, formData);
     return response.data;
 }
 

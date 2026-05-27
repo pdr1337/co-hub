@@ -80,6 +80,41 @@ public class RoomService {
     }
 
     @Transactional
+    public RoomResponse update(UUID id, RoomCreateRequest request, MultipartFile imagemSala, String email) {
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario nao encontrado."));
+
+        if (usuario.getTipo() != TipoUsuario.DONO) {
+            throw new ForbiddenException("Apenas donos podem editar salas.");
+        }
+
+        Sala sala = salaRepository.findByIdWithDetails(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Sala nao encontrada."));
+
+        if (!sala.getDono().getId().equals(usuario.getId())) {
+            throw new ForbiddenException("Voce nao pode editar uma sala de outro dono.");
+        }
+
+        sala.setNome(request.nome().trim());
+        sala.setCapacidade(request.capacidade());
+        sala.setTipo(request.tipo().trim());
+        sala.setRua(request.ruaComplemento().trim());
+        sala.setBairro(request.bairro().trim());
+        sala.setCidade(request.cidade().trim());
+        sala.setValorHora(request.valorHora());
+        sala.setMapaUrl(trimToNull(request.mapaUrl()));
+
+        if (imagemSala != null && !imagemSala.isEmpty()) {
+            sala.setImagemSalaUrl(roomImageStorageService.store(imagemSala));
+        }
+
+        sala.setRecursos(request.recursos().stream().map(this::toEntity).toList());
+
+        Sala saved = salaRepository.save(sala);
+        return RoomMapper.toDetailedResponse(saved);
+    }
+
+    @Transactional
     public ApiMessageResponse deleteById(UUID id, String email) {
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuario nao encontrado."));
