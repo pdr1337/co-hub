@@ -5,6 +5,7 @@ import Input from '../../../components/Input';
 import Select from '../../../components/Select';
 import Button from '../../../components/Button';
 import checkoutData from '../data/checkoutData.json';
+import stayData from '../data/stayData.json';
 import { createPagamentoRequest } from '../../../services/pagamento';
 
 const PayCardView: React.FC = () => {
@@ -63,12 +64,18 @@ const PayCardView: React.FC = () => {
     setLoading(true);
 
     try {
-      await createPagamentoRequest({
+      const resultado = await createPagamentoRequest({
         metodo: 'CARTAO',
         valor: checkoutData.total,
         reservaId: null,
       });
-      navigate('/home');
+      navigate('/cupom-fiscal', {
+        state: {
+          pagamento: resultado,
+          checkout: checkoutData,
+          estadia: stayData,
+        },
+      });
     } catch {
       setErro('Erro ao processar pagamento. Tente novamente.');
     } finally {
