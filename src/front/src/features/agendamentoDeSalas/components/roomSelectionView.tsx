@@ -3,17 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { Search, Menu, Image as ImageIcon } from "lucide-react";
 import { Card } from "../../../components";
 
-const mockRooms = [
-    { id: 1, name: "Sala Compartilhada", price: "R$40,00/HR" },
-    { id: 2, name: "Sala de Reunião", price: "R$70,00/HR" },
-    { id: 3, name: "Sala Individual", price: "R$60,00/HR" },
-];
+import testResources from "../../gerenciamentoRecursos/data/testResources.json";
 
 const RoomSelectionView = () => {
     const navigate = useNavigate();
     const [searchTerm, setSearchTerm] = useState("");
 
-    const filteredRooms = mockRooms.filter(r => r.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    const filteredRooms = testResources.filter(r => r.nome.toLowerCase().includes(searchTerm.toLowerCase()));
 
     return (
         <div className="w-full flex justify-center items-center">
@@ -46,8 +42,8 @@ const RoomSelectionView = () => {
                                 </div>
                             </div>
                             <div className="flex flex-col p-4 bg-white gap-2 mt-1">
-                                <h3 className="text-black text-[15px]">{room.name}</h3>
-                                <p className="text-black font-bold text-[15px]">{room.price}</p>
+                                <h3 className="text-black text-[15px]">{room.nome}</h3>
+                                <p className="text-black font-bold text-[15px]">{room.valor}</p>
                             </div>
                         </div>
                     ))}
