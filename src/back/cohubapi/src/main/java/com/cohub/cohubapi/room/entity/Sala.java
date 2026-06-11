@@ -55,6 +55,9 @@ public class Sala {
     @Column(name = "mapa_url", length = 500)
     private String mapaUrl;
 
+    @Column(name = "ativo", nullable = false)
+    private boolean ativo = true;
+
     @OneToMany(mappedBy = "sala", cascade = jakarta.persistence.CascadeType.ALL, orphanRemoval = true)
     private List<Recurso> recursos = new ArrayList<>();
 
@@ -151,6 +154,14 @@ public class Sala {
 
     public void setMapaUrl(String mapaUrl) {
         this.mapaUrl = mapaUrl;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 
     public List<Recurso> getRecursos() {

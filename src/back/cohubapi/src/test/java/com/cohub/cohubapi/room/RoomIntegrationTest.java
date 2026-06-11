@@ -3,6 +3,7 @@ package com.cohub.cohubapi.room;
 import com.cohub.cohubapi.room.entity.Sala;
 import com.cohub.cohubapi.room.entity.Recurso;
 import com.cohub.cohubapi.room.repository.SalaRepository;
+import com.cohub.cohubapi.reserva.repository.ReservaRepository;
 import com.cohub.cohubapi.user.entity.TipoUsuario;
 import com.cohub.cohubapi.user.entity.Usuario;
 import com.cohub.cohubapi.user.repository.UsuarioRepository;
@@ -49,10 +50,14 @@ class RoomIntegrationTest {
     private SalaRepository salaRepository;
 
     @Autowired
+    private ReservaRepository reservaRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     void resetData() {
+        reservaRepository.deleteAll();
         salaRepository.deleteAll();
         usuarioRepository.deleteAll();
 
