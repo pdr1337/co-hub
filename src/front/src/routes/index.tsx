@@ -16,6 +16,7 @@ import PayPix from "../pages/pay-pix";
 import RegisterPending from "../pages/register-pending";
 import CupomFiscal from "../pages/cupom-fiscal";
 import Home from "../pages/home";
+import MyReservations from "../pages/my-reservations";
 import { OwnerRoute, ProtectedRoute, PublicRoute } from "./guards";
 import AppShell from "../components/AppShell";
 
@@ -38,6 +39,7 @@ export function AppRoutes() {
                         <Route path="/resources" element={<Resources />} />
                         <Route path="/select-room" element={<SelectRoom />} />
                         <Route path="/room/:id" element={<Room />} />
+                        <Route path="/minhas-reservas" element={<MyReservations />} />
                         <Route path="/end-stay" element={<EndStay />} />
                         <Route path="/checkout" element={<Checkout />} />
                         <Route path="/checkout/card" element={<PayCard />} />

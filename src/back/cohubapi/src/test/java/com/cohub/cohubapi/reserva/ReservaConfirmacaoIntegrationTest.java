@@ -24,7 +24,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -129,6 +131,22 @@ class ReservaConfirmacaoIntegrationTest {
                         .content(request))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message", is("Inicio da reserva deve ser anterior ao fim da reserva.")));
+    }
+
+    @Test
+    void shouldListReservationsForLoggedClient() throws Exception {
+        Usuario cliente = saveClient();
+        Sala sala = saveRoom();
+        saveReservation(cliente, sala, LocalDateTime.of(2026, 6, 1, 10, 0), LocalDateTime.of(2026, 6, 1, 12, 0));
+        String token = loginAndGetToken(cliente.getEmail(), "Senha@123");
+
+        mockMvc.perform(get("/api/reservas/minhas")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].clienteId", is(cliente.getId().toString())))
+                .andExpect(jsonPath("$[0].salaNome", is("Sala Teste")))
+                .andExpect(jsonPath("$[0].status", is("CONFIRMADA")));
     }
 
     private Usuario saveClient() {

@@ -11,9 +11,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -41,6 +44,9 @@ public class Reserva {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
     private ReservaStatus status;
+
+    @OneToMany(mappedBy = "reserva", cascade = jakarta.persistence.CascadeType.ALL, orphanRemoval = true)
+    private List<ReservaRecurso> recursosSelecionados = new ArrayList<>();
 
     @PrePersist
     void assignId() {
@@ -96,5 +102,21 @@ public class Reserva {
     public void setStatus(ReservaStatus status) {
         this.status = status;
     }
-}
 
+    public List<ReservaRecurso> getRecursosSelecionados() {
+        return recursosSelecionados;
+    }
+
+    public void setRecursosSelecionados(List<ReservaRecurso> recursosSelecionados) {
+        this.recursosSelecionados.clear();
+        if (recursosSelecionados == null) {
+            return;
+        }
+        recursosSelecionados.forEach(this::addRecursoSelecionado);
+    }
+
+    public void addRecursoSelecionado(ReservaRecurso reservaRecurso) {
+        reservaRecurso.setReserva(this);
+        this.recursosSelecionados.add(reservaRecurso);
+    }
+}

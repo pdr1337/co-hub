@@ -6,7 +6,7 @@ import { getApiErrorMessage } from "../../../services/auth";
 import { listRoomsRequest, resolveRoomMediaUrl } from "../../../services/rooms";
 import type { Room } from "../../../types/room";
 
-const formatPrice = (value: number) => `R$ ${value.toFixed(2).replace(".", ",")}/HR`;
+const formatPrice = (value: number) => `R$ ${value.toFixed(2).replace(".", ",")} por hora`;
 
 const RoomSelectionView = () => {
     const navigate = useNavigate();
@@ -46,12 +46,24 @@ const RoomSelectionView = () => {
     return (
         <div className="w-full flex justify-center items-center">
             <Card className="flex flex-col gap-10 p-8 md:p-12 w-full max-w-5xl shadow-md rounded-[20px] bg-[#FCFBF8] min-h-[650px]">
+                <div className="flex flex-col gap-3 text-center">
+                    <p className="text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-[var(--accent-deep)]">
+                        Salas disponíveis
+                    </p>
+                    <h1 className="font-[var(--font-display)] text-3xl leading-none text-[var(--ink-strong)] md:text-4xl">
+                        Escolha uma sala para reservar
+                    </h1>
+                    <p className="mx-auto max-w-2xl text-sm leading-7 text-[var(--muted)] md:text-base">
+                        Veja as salas abertas para uso, filtre pelo que precisa e avance para escolher dia, horário e itens da reserva.
+                    </p>
+                </div>
+
                 <div className="flex justify-center w-full mt-2">
                     <div className="relative w-full max-w-2xl flex items-center bg-[#EDE8F5] rounded-[30px] py-3.5 px-6 shadow-sm">
                         <Menu className="text-[#333] mr-4" size={24} />
                         <input
                             type="text"
-                            placeholder="Pesquise uma sala"
+                            placeholder="Procure por nome, tipo ou cidade"
                             className="bg-transparent w-full text-black focus:outline-none placeholder-gray-600 font-medium text-[15px]"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
@@ -96,13 +108,16 @@ const RoomSelectionView = () => {
                                 <h3 className="text-black text-[15px]">{room.nome}</h3>
                                 <p className="text-[#6A5A4B] text-[13px]">{room.tipo} • {room.cidade}</p>
                                 <p className="text-black font-bold text-[15px]">{formatPrice(room.valorHora)}</p>
+                                <p className="text-[12px] text-[#6A5A4B]">
+                                    {room.capacidade} pessoas • {room.recursos.length} item(ns) disponíveis
+                                </p>
                             </div>
                         </div>
                     ))}
 
                     {!isLoading && filteredRooms.length === 0 && (
                         <div className="col-span-1 sm:col-span-2 md:col-span-3 text-center py-10 text-gray-500">
-                            Nenhuma sala encontrada para essa pesquisa.
+                            Nenhuma sala encontrada com esse filtro.
                         </div>
                     )}
                 </div>

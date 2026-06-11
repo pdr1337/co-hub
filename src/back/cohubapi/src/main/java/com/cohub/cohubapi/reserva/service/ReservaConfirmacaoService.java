@@ -5,16 +5,22 @@ import com.cohub.cohubapi.common.exception.ConflictException;
 import com.cohub.cohubapi.common.exception.ResourceNotFoundException;
 import com.cohub.cohubapi.reserva.dto.ConfirmarReservaRequest;
 import com.cohub.cohubapi.reserva.dto.ReservaResponse;
+import com.cohub.cohubapi.reserva.entity.ReservaRecurso;
 import com.cohub.cohubapi.reserva.entity.Reserva;
 import com.cohub.cohubapi.reserva.entity.ReservaStatus;
 import com.cohub.cohubapi.reserva.mapper.ReservaMapper;
 import com.cohub.cohubapi.reserva.repository.ReservaRepository;
+import com.cohub.cohubapi.room.entity.Recurso;
 import com.cohub.cohubapi.room.entity.Sala;
 import com.cohub.cohubapi.room.repository.SalaRepository;
 import com.cohub.cohubapi.user.entity.Usuario;
 import com.cohub.cohubapi.user.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
 
 @Service
 public class ReservaConfirmacaoService {
@@ -60,9 +66,35 @@ public class ReservaConfirmacaoService {
         reserva.setInicioAt(request.inicioAt());
         reserva.setFimAt(request.fimAt());
         reserva.setStatus(ReservaStatus.CONFIRMADA);
+        reserva.setRecursosSelecionados(buildReservaRecursos(sala, request.recursoIds()));
 
         Reserva saved = reservaRepository.save(reserva);
         return ReservaMapper.toResponse(saved);
     }
-}
 
+    private List<ReservaRecurso> buildReservaRecursos(Sala sala, List<java.util.UUID> recursoIds) {
+        if (recursoIds == null || recursoIds.isEmpty()) {
+            return List.of();
+        }
+
+        LinkedHashSet<java.util.UUID> idsUnicos = new LinkedHashSet<>(recursoIds);
+        List<ReservaRecurso> reservaRecursos = new ArrayList<>();
+
+        for (java.util.UUID recursoId : idsUnicos) {
+            Recurso recurso = sala.getRecursos()
+                    .stream()
+                    .filter(item -> item.getId().equals(recursoId))
+                    .findFirst()
+                    .orElseThrow(() -> new ConflictException("Recurso selecionado nao pertence a sala informada."));
+
+            ReservaRecurso reservaRecurso = new ReservaRecurso();
+            reservaRecurso.setRecurso(recurso);
+            reservaRecurso.setNome(recurso.getNome());
+            reservaRecurso.setQuantidade(recurso.getQuantidade());
+            reservaRecurso.setValor(recurso.getValor());
+            reservaRecursos.add(reservaRecurso);
+        }
+
+        return reservaRecursos;
+    }
+}

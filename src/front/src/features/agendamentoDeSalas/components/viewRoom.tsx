@@ -59,10 +59,10 @@ export default function ViewRoom({ room }: ViewRoomProps) {
         <section className="rounded-[2rem] border border-[var(--line)] bg-white p-6 shadow-[0_18px_50px_rgba(64,42,23,0.06)] md:p-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-[var(--line-strong)] bg-[rgba(211,142,107,0.12)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-[var(--accent-deep)]">
-              Sala selecionada
+              Sala escolhida
             </span>
             <span className="rounded-full border border-[rgba(108,139,120,0.22)] bg-[rgba(108,139,120,0.08)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#496156]">
-              Reserva ativa
+              Pronta para reserva
             </span>
           </div>
 
@@ -72,7 +72,7 @@ export default function ViewRoom({ room }: ViewRoomProps) {
                 {room.nome}
               </h1>
               <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--muted)] md:text-lg">
-                Escolha período, consulte disponibilidade e confirme a reserva sem sair desta página.
+                Veja os detalhes da sala, escolha o horário e finalize sua reserva aqui mesmo.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
@@ -97,23 +97,23 @@ export default function ViewRoom({ room }: ViewRoomProps) {
                   <CalendarRange size={18} />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[var(--ink-strong)]">Fluxo de reserva</p>
-                  <p className="text-xs text-[var(--muted)]">Consulta e confirmação com validação real.</p>
+                  <p className="text-sm font-semibold text-[var(--ink-strong)]">Como reservar</p>
+                  <p className="text-xs text-[var(--muted)]">Escolha a melhor data, confira e finalize.</p>
                 </div>
               </div>
 
               <ul className="mt-4 space-y-3 text-sm leading-6 text-[var(--muted)]">
                 <li className="flex gap-2">
                   <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#4E7268]" />
-                  Sala existe e está ativa no backend.
+                  A sala está disponível para uso.
                 </li>
                 <li className="flex gap-2">
                   <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#4E7268]" />
-                  Intervalo sem sobreposição com outra reserva confirmada.
+                  O horário não pode bater com outra reserva.
                 </li>
                 <li className="flex gap-2">
                   <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#4E7268]" />
-                  Reserva confirmada com rechecagem transacional.
+                  Antes de salvar, a sala é conferida de novo.
                 </li>
               </ul>
 
@@ -145,7 +145,7 @@ export default function ViewRoom({ room }: ViewRoomProps) {
               ) : room.mapaUrl ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center text-[var(--muted)]">
                   <Info size={20} />
-                  <p className="text-sm font-medium">Mapa disponível via link externo.</p>
+                  <p className="text-sm font-medium">Mapa disponível em outro link.</p>
                   <a
                     href={room.mapaUrl}
                     target="_blank"
@@ -179,7 +179,7 @@ export default function ViewRoom({ room }: ViewRoomProps) {
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center text-[#8D847B]">
                   <ImageOff className="h-10 w-10" />
-                  <span className="text-sm font-medium">Imagem da sala indisponível.</span>
+                  <span className="text-sm font-medium">Imagem não disponível.</span>
                 </div>
               )}
             </div>
@@ -194,9 +194,9 @@ export default function ViewRoom({ room }: ViewRoomProps) {
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 className="font-[var(--font-display)] text-3xl text-[var(--ink-strong)]">Recursos cadastrados</h2>
+                <h2 className="font-[var(--font-display)] text-3xl text-[var(--ink-strong)]">O que esta sala oferece</h2>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                  Lista vinda da API. Sem mock, sem seleção artificial.
+                  Veja os itens da sala e, na hora da reserva, escolha os que quiser usar.
                 </p>
               </div>
               <span className="rounded-full border border-[var(--line)] bg-[rgba(108,139,120,0.08)] px-4 py-2 text-sm font-semibold text-[#35504B]">
@@ -237,7 +237,7 @@ export default function ViewRoom({ room }: ViewRoomProps) {
           >
             <h2 className="font-[var(--font-display)] text-3xl text-[var(--ink-strong)]">Próximo passo</h2>
             <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-              Abra o fluxo, informe início e fim, consulte disponibilidade e finalize a reserva com segurança.
+              Confira o horário, marque os itens que precisa e finalize a reserva.
             </p>
 
             <div className="mt-6 grid gap-3 rounded-[1.5rem] border border-[var(--line)] bg-white p-4">

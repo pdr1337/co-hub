@@ -17,6 +17,14 @@ export interface ConfirmarReservaRequest {
   salaId: string;
   inicioAt: string;
   fimAt: string;
+  recursoIds?: string[];
+}
+
+export interface ReservaResource {
+  recursoId: string;
+  nome: string;
+  quantidade: number;
+  valor: number;
 }
 
 export interface ReservaResponse {
@@ -25,8 +33,14 @@ export interface ReservaResponse {
   clienteNome: string;
   salaId: string;
   salaNome: string;
+  rua: string;
+  bairro: string;
+  cidade: string;
+  valorHora: number;
   inicioAt: string;
   fimAt: string;
   status: "CONFIRMADA" | "CANCELADA";
+  recursosSelecionados: ReservaResource[];
 }
 
+export type MinhasReservasResponse = ReservaResponse;

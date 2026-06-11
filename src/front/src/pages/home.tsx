@@ -58,8 +58,8 @@ export default function Home() {
       },
       {
         title: "Minhas reservas",
-        text: "2 reservas recentes aguardando confirmação e acompanhamento.",
-        href: "/select-room",
+        text: "Veja suas reservas já feitas e acompanhe cada horário.",
+        href: "/minhas-reservas",
         cta: "Ver reservas",
         icon: CalendarClock,
       },

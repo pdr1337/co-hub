@@ -20,6 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -74,7 +75,8 @@ class ReservaConfirmacaoServiceTest {
                 clienteId,
                 salaId,
                 LocalDateTime.of(2026, 6, 1, 10, 0),
-                LocalDateTime.of(2026, 6, 1, 12, 0)
+                LocalDateTime.of(2026, 6, 1, 12, 0),
+                List.of()
         ));
 
         ArgumentCaptor<Reserva> captor = ArgumentCaptor.forClass(Reserva.class);
@@ -111,7 +113,8 @@ class ReservaConfirmacaoServiceTest {
                 clienteId,
                 salaId,
                 LocalDateTime.of(2026, 6, 1, 10, 0),
-                LocalDateTime.of(2026, 6, 1, 12, 0)
+                LocalDateTime.of(2026, 6, 1, 12, 0),
+                List.of()
         )));
     }
 
@@ -126,7 +129,8 @@ class ReservaConfirmacaoServiceTest {
                 clienteId,
                 salaId,
                 LocalDateTime.of(2026, 6, 1, 10, 0),
-                LocalDateTime.of(2026, 6, 1, 12, 0)
+                LocalDateTime.of(2026, 6, 1, 12, 0),
+                List.of()
         )));
     }
 }

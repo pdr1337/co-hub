@@ -15,6 +15,17 @@ public interface ReservaRepository extends JpaRepository<Reserva, UUID> {
     List<Reserva> findBySalaId(UUID salaId);
 
     @Query("""
+            select distinct r
+            from Reserva r
+            join fetch r.cliente
+            join fetch r.sala
+            left join fetch r.recursosSelecionados
+            where r.cliente.id = :clienteId
+            order by r.inicioAt desc
+            """)
+    List<Reserva> findByClienteIdOrderByInicioAtDesc(@Param("clienteId") UUID clienteId);
+
+    @Query("""
             select case when count(r) > 0 then true else false end
             from Reserva r
             where r.sala.id = :salaId

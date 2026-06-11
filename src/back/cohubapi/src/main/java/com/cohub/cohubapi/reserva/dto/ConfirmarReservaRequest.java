@@ -3,6 +3,7 @@ package com.cohub.cohubapi.reserva.dto;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 public record ConfirmarReservaRequest(
@@ -16,7 +17,8 @@ public record ConfirmarReservaRequest(
         LocalDateTime inicioAt,
 
         @NotNull(message = "Fim da reserva e obrigatorio.")
-        LocalDateTime fimAt
+        LocalDateTime fimAt,
+
+        List<UUID> recursoIds
 ) {
 }
-

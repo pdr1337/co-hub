@@ -8,6 +8,9 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Date;
@@ -21,7 +24,7 @@ public class JwtService {
 
     public JwtService(JwtProperties jwtProperties) {
         this.jwtProperties = jwtProperties;
-        this.secretKey = Keys.hmacShaKeyFor(jwtProperties.secret().getBytes(StandardCharsets.UTF_8));
+        this.secretKey = Keys.hmacShaKeyFor(resolveKeyBytes(jwtProperties.secret()));
     }
 
     public String generateToken(Usuario usuario) {
@@ -61,5 +64,36 @@ public class JwtService {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+    }
+
+    private byte[] resolveKeyBytes(String secret) {
+        byte[] rawBytes = secret.getBytes(StandardCharsets.UTF_8);
+
+        if (rawBytes.length >= 32) {
+            return rawBytes;
+        }
+
+        byte[] decodedBytes = tryDecodeBase64(secret);
+        if (decodedBytes != null && decodedBytes.length >= 32) {
+            return decodedBytes;
+        }
+
+        return sha256(rawBytes);
+    }
+
+    private byte[] tryDecodeBase64(String secret) {
+        try {
+            return Base64.getDecoder().decode(secret);
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
+    }
+
+    private byte[] sha256(byte[] value) {
+        try {
+            return MessageDigest.getInstance("SHA-256").digest(value);
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException("Nao foi possivel derivar chave JWT segura.", ex);
+        }
     }
 }

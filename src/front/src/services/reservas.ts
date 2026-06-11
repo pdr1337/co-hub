@@ -3,6 +3,7 @@ import type {
   ConfirmarReservaRequest,
   DisponibilidadeReservaRequest,
   DisponibilidadeReservaResponse,
+  MinhasReservasResponse,
   ReservaResponse,
 } from "../types/reserva";
 
@@ -16,3 +17,7 @@ export async function confirmRoomReservationRequest(payload: ConfirmarReservaReq
   return response.data;
 }
 
+export async function listMyReservationsRequest() {
+  const response = await api.get<MinhasReservasResponse[]>("/api/reservas/minhas");
+  return response.data;
+}
