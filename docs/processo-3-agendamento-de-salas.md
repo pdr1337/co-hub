@@ -94,7 +94,11 @@ Os tipos de dados a serem utilizados são:
 
 | Campo                    | Tipo            | Restrições                          | Valor default             |
 |--------------------------|-----------------|-------------------------------------|---------------------------|
-| recurso selecionado      | Seleção única   | opcional                            | valor selecionado         |
+| nome da sala    | Seleção única   | opcional                            | valor selecionado         |
+| endereço | Caixa de Texto |  |  |
+| periódo da reserva| Caixa de Texto |  |  |
+| valor da reserva |  Caixa de Texto |  |  |
+| status da reserva | Caixa de texto | confirmada ou cancelada |  |
 
 | Comandos                 | Destino            | Tipo    |
 |--------------------------|--------------------|---------|
