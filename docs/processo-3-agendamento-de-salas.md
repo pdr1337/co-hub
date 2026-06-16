@@ -80,12 +80,17 @@ Os tipos de dados a serem utilizados são:
 
 | Campo                | Tipo            | Restrições                                      | Valor default |
 |----------------------|-----------------|-------------------------------------------------|---------------|
+| nome da sala | Caixa de Texto | |  |
+| capacidade   | Caixa de Texto | |  |
+| valor | Caixa de texto |  |  |
+| data inicio | data |  |  |
+| data fim | data | | |
 | recurso adicional    | Seleção única   | opcional; escolher apenas uma opção             | vazio         |
 
 | Comandos             | Destino            | Tipo    |
 |----------------------|--------------------|---------|
-| confirmar            | Confirmar reserva  | default |
-| verificar disponibilidade             | Confirmar reserva  |   |
+| confirmar reserva           | Confirmar reserva  | default |
+| verificar disponibilidade             |   |   |
 
 ![Exemplo de um Modelo BPMN do PROCESSO 2](images/wireframe-selecionar-adicionais-processo03.png "Wireframe selecionar recursos adicionais.")
 
