@@ -1,34 +1,76 @@
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Button, Card, Avatar } from "../../../components"
 import { Search, Pencil, Trash2 } from "lucide-react"
-import { useNavigate } from "react-router-dom"
-import testRooms from "../data/testResources.json"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../contexts/AuthContext"
+import { getApiErrorMessage } from "../../../services/auth"
+import { deleteRoomRequest, listRoomsRequest } from "../../../services/rooms"
+import type { Room } from "../../../types/room"
 
 const ResourcesView = () => {
     const { user } = useAuth()
+    const location = useLocation()
     const navigate = useNavigate()
     const [searchTerm, setSearchTerm] = useState("")
+    const [rooms, setRooms] = useState<Room[]>([])
+    const [isLoading, setIsLoading] = useState(true)
+    const [feedbackMessage, setFeedbackMessage] = useState<string>(() => {
+        const state = location.state as { feedbackMessage?: string } | null
+        return state?.feedbackMessage ?? ""
+    })
+    const [errorMessage, setErrorMessage] = useState("")
+    const [isDeleting, setIsDeleting] = useState(false)
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
-    const [roomToDelete, setRoomToDelete] = useState<{id: number, nome: string} | null>(null)
+    const [roomToDelete, setRoomToDelete] = useState<{ id: string, nome: string } | null>(null)
+
+    useEffect(() => {
+        const loadRooms = async () => {
+            try {
+                const response = await listRoomsRequest()
+                setRooms(response)
+            } catch (error) {
+                setErrorMessage(getApiErrorMessage(error, "Nao foi possivel carregar as salas."))
+            } finally {
+                setIsLoading(false)
+            }
+        }
+
+        void loadRooms()
+    }, [])
 
     const handleCreateRoom = () => {
         navigate("/create-room")
     }
 
-    const handleEdit = (id: number) => {
+    const handleEdit = (id: string) => {
         navigate(`/resources/edit/${id}`)
     }
 
-    const handleDelete = (id: number, nome: string) => {
+    const handleDelete = (id: string, nome: string) => {
+        setFeedbackMessage("")
+        setErrorMessage("")
         setRoomToDelete({ id, nome })
         setIsDeleteModalOpen(true)
     }
 
-    const confirmDelete = () => {
-        // Implementação real da exclusão iria aqui
-        setIsDeleteModalOpen(false)
-        setRoomToDelete(null)
+    const confirmDelete = async () => {
+        if (!roomToDelete) {
+            return
+        }
+
+        setIsDeleting(true)
+
+        try {
+            const response = await deleteRoomRequest(roomToDelete.id)
+            setRooms((currentRooms) => currentRooms.filter((room) => room.id !== roomToDelete.id))
+            setFeedbackMessage(response.message)
+            setIsDeleteModalOpen(false)
+            setRoomToDelete(null)
+        } catch (error) {
+            setErrorMessage(getApiErrorMessage(error, "Nao foi possivel excluir a sala."))
+        } finally {
+            setIsDeleting(false)
+        }
     }
 
     const cancelDelete = () => {
@@ -36,13 +78,25 @@ const ResourcesView = () => {
         setRoomToDelete(null)
     }
 
+    const canManageRooms = user?.tipo === "Dono"
 
-    const filteredRooms = testRooms.filter(room =>
+    const visibleRooms = useMemo(() => {
+        if (canManageRooms && user) {
+            return rooms.filter((room) => room.donoId === user.id)
+        }
+
+        return rooms
+    }, [canManageRooms, rooms, user])
+
+    const filteredRooms = visibleRooms.filter(room =>
         room.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        room.tipo.toLowerCase().includes(searchTerm.toLowerCase())
+        room.tipo.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        room.cidade.toLowerCase().includes(searchTerm.toLowerCase())
     )
 
-    const canManageRooms = user?.tipo === "Dono"
+    const emptyMessage = canManageRooms
+        ? "Voce ainda nao cadastrou salas."
+        : "Nenhuma sala encontrada."
 
     return (
         <div className="w-full">
@@ -53,6 +107,18 @@ const ResourcesView = () => {
                     </div>
 
                     <div className="flex flex-col w-full gap-6 flex-1">
+                        {feedbackMessage && (
+                            <div className="rounded-[1.2rem] border border-[#a9c7aa] bg-[#eef8ef] px-4 py-3 text-sm text-[#355b37]">
+                                {feedbackMessage}
+                            </div>
+                        )}
+
+                        {errorMessage && (
+                            <div className="rounded-[1.2rem] border border-[#d08a7a] bg-[#fff0eb] px-4 py-3 text-sm text-[#8f452f]">
+                                {errorMessage}
+                            </div>
+                        )}
+
                         <div className="flex justify-end w-full">
                             <div className="relative w-full">
                                 <input
@@ -74,10 +140,17 @@ const ResourcesView = () => {
                                     <tr className="border-b border-gray-300">
                                         <th className="py-3 px-4 text-left font-bold text-sm text-black border-r border-gray-300 w-1/3">Nome</th>
                                         <th className="py-3 px-4 text-center font-bold text-sm text-black border-r border-gray-300 w-1/3">Tipo</th>
-                                        <th className="py-3 px-4 text-center font-bold text-sm text-black w-1/3">Ações</th>
+                                        <th className="py-3 px-4 text-center font-bold text-sm text-black w-1/3">Acoes</th>
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    {isLoading && (
+                                        <tr>
+                                            <td colSpan={3} className="py-8 text-center text-gray-500">
+                                                Carregando salas...
+                                            </td>
+                                        </tr>
+                                    )}
                                     {filteredRooms.map((room) => (
                                         <tr key={room.id} className="border-b border-gray-300 last:border-0 hover:bg-[#e8e8e8] transition-colors">
                                             <td className="py-4 px-4 text-sm text-black border-r border-gray-300">
@@ -109,10 +182,10 @@ const ResourcesView = () => {
                                             </td>
                                         </tr>
                                     ))}
-                                    {filteredRooms.length === 0 && (
+                                    {!isLoading && filteredRooms.length === 0 && (
                                         <tr>
                                             <td colSpan={3} className="py-8 text-center text-gray-500">
-                                                Nenhuma sala encontrada.
+                                                {emptyMessage}
                                             </td>
                                         </tr>
                                     )}
@@ -135,13 +208,13 @@ const ResourcesView = () => {
             {isDeleteModalOpen && roomToDelete && (
                 <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 px-4">
                     <Card className="flex flex-col gap-6 p-10 w-full max-w-[500px]" bgColor="bg-[#EAEAEA]" shadow="shadow-2xl">
-                        <h2 className="text-[26px] font-bold text-center text-black">Confirmação de Exclusão</h2>
+                        <h2 className="text-[26px] font-bold text-center text-black">Confirmacao de Exclusao</h2>
                         <p className="text-black text-center mt-2 px-2 text-[15px]">
-                            Você tem certeza de que deseja excluir a {roomToDelete.nome}?<br/>Essa ação é irreversível.
+                            Voce tem certeza de que deseja excluir a {roomToDelete.nome}?<br />Essa acao e irreversivel.
                         </p>
                         <div className="flex justify-center gap-6 mt-4">
-                            <Button text="Confirmar" width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#D38E6B]" onClick={confirmDelete} />
-                            <Button text="Cancelar" width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#C17A5D]" onClick={cancelDelete} />
+                            <Button text={isDeleting ? "Excluindo..." : "Confirmar"} width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#D38E6B]" onClick={() => void confirmDelete()} disabled={isDeleting} />
+                            <Button text="Cancelar" width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#C17A5D]" onClick={cancelDelete} disabled={isDeleting} />
                         </div>
                     </Card>
                 </div>

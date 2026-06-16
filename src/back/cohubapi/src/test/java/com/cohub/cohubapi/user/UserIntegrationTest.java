@@ -1,5 +1,6 @@
 package com.cohub.cohubapi.user;
 
+import com.cohub.cohubapi.room.repository.SalaRepository;
 import com.cohub.cohubapi.user.entity.TipoUsuario;
 import com.cohub.cohubapi.user.entity.Usuario;
 import com.cohub.cohubapi.user.repository.UsuarioRepository;
@@ -35,10 +36,14 @@ class UserIntegrationTest {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
+    private SalaRepository salaRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     void cleanDatabase() {
+        salaRepository.deleteAll();
         usuarioRepository.deleteAll();
     }
 

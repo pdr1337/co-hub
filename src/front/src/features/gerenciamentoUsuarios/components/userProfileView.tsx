@@ -1,9 +1,11 @@
-import { Card, Avatar } from "../../../components"
+import { Card, Avatar, Button } from "../../../components"
 import { BadgeCheck, Fingerprint, Mail, Phone } from "lucide-react"
 import { useAuth } from "../../../contexts/AuthContext"
+import { useNavigate } from "react-router-dom"
 
 const UserProfileView = () => {
     const { user } = useAuth()
+    const navigate = useNavigate()
 
     if (!user) {
         return null
@@ -68,6 +70,19 @@ const UserProfileView = () => {
                     <p className="mt-3 text-sm leading-7 text-[rgba(255,243,232,0.78)]">
                         Use esta área para revisar seus dados e manter sua presença na plataforma sempre organizada.
                     </p>
+                </div>
+
+                <div className="mt-6 flex flex-col gap-4 sm:flex-row">
+                    <Button
+                        text="Editar Perfil"
+                        className="flex-1 text-center justify-center bg-[var(--accent-deep)] hover:bg-[var(--accent)] text-white"
+                        onClick={() => navigate("/profile/edit")}
+                    />
+                    <Button
+                        text="Excluir Conta"
+                        className="flex-1 text-center justify-center bg-red-800 hover:bg-red-900 text-white"
+                        onClick={() => navigate("/profile/delete")}
+                    />
                 </div>
             </Card>
         </div>

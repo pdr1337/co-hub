@@ -4,9 +4,15 @@ import Card from '../../../components/Card';
 import Input from '../../../components/Input';
 import Select from '../../../components/Select';
 import Button from '../../../components/Button';
+import checkoutData from '../data/checkoutData.json';
+import stayData from '../data/stayData.json';
+import { createPagamentoRequest } from '../../../services/pagamento';
 
 const PayCardView: React.FC = () => {
   const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -31,12 +37,50 @@ const PayCardView: React.FC = () => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Proceed with payment mock logic, then go to somewhere or show success
-    console.log('Payment data:', formData);
-    alert('Pagamento processado com sucesso!');
-    navigate('/dashboard'); // or wherever user should go
+
+    // Campos obrigatorios conforme a documentacao do Processo 4 (o complemento
+    // nao e exigido). Se algum estiver vazio, mostra erro na tela e interrompe.
+    const camposObrigatorios = [
+      formData.nome,
+      formData.numeroCartao,
+      formData.validade,
+      formData.cvv,
+      formData.pais,
+      formData.endereco,
+      formData.cidade,
+      formData.estado,
+      formData.cep,
+      formData.email,
+    ];
+
+    if (camposObrigatorios.some((campo) => campo.trim() === '')) {
+      setErro('Preencha todos os campos obrigatórios.');
+      return;
+    }
+
+    setErro(null);
+    setLoading(true);
+
+    try {
+      const resultado = await createPagamentoRequest({
+        metodo: 'CARTAO',
+        valor: checkoutData.total,
+        reservaId: null,
+      });
+      navigate('/cupom-fiscal', {
+        state: {
+          pagamento: resultado,
+          checkout: checkoutData,
+          estadia: stayData,
+        },
+      });
+    } catch {
+      setErro('Erro ao processar pagamento. Tente novamente.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const countryOptions = [
@@ -177,9 +221,13 @@ const PayCardView: React.FC = () => {
           </div>
 
           <div className="w-full mt-6 pt-4 border-t border-stone-200">
-            <Button 
+            {erro && (
+              <p className="text-red-500 text-sm text-center mb-4">{erro}</p>
+            )}
+            <Button
               type="submit"
-              text="Pagar agora" 
+              text={loading ? 'Processando...' : 'Pagar agora'}
+              disabled={loading}
               bgColor="bg-[#C88A68] hover:bg-[#B57C5D]"
               textColor="text-white"
               className="text-xl font-bold py-4 shadow-lg hover:shadow-xl transition-all duration-300 w-full rounded-[40px] transform hover:-translate-y-1"

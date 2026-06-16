@@ -1,10 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Card, Input } from "../../../components";
-import { maskCurrency } from "../../../utils/masks";
+import { clearMask, maskCurrency } from "../../../utils/masks";
+import { createPendenciaRequest } from "../../../services/pendencia";
 
 const RegisterPendingView = () => {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
   const [pendingData, setPendingData] = useState({
     cliente: "",
     descricao: "",
@@ -16,10 +19,32 @@ const RegisterPendingView = () => {
     setPendingData((prev) => ({ ...prev, ...newData }));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    console.log("Pendência registrada:", pendingData);
-    navigate("/");
+
+    setErro(null);
+    setLoading(true);
+
+    // O campo usa mascara de moeda ("R$ 230,00"). Removemos a formatacao e
+    // dividimos por 100 para recuperar o valor numerico em reais. Se o campo
+    // estiver vazio, enviamos null.
+    const digitos = clearMask(pendingData.valorAdicional);
+    const valorAdicional = digitos ? parseFloat(digitos) / 100 : null;
+
+    try {
+      await createPendenciaRequest({
+        cliente: pendingData.cliente,
+        descricao: pendingData.descricao,
+        servicosContratados: pendingData.servicosContratados || null,
+        valorAdicional,
+        reservaId: null,
+      });
+      navigate("/home");
+    } catch {
+      setErro("Erro ao registrar pendência. Tente novamente.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -98,9 +123,14 @@ const RegisterPendingView = () => {
             bgColor="bg-[#F9F8F3]"
           />
 
+          {erro && (
+            <p className="text-red-500 text-sm text-center">{erro}</p>
+          )}
+
           <Button
             type="submit"
-            text="Registrar pendência"
+            text={loading ? "Registrando..." : "Registrar pendência"}
+            disabled={loading}
             bgColor="bg-[#C88A68] hover:bg-[#B57C5D]"
             textColor="text-white"
             className="mt-3 text-xl font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
