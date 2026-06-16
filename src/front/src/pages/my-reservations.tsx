@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, Clock3, MapPin, Sparkles, X } from "lucide-react";
 import { Card } from "../components";
 import { getApiErrorMessage } from "../services/auth";
-import { listMyReservationsRequest } from "../services/reservas";
+import { listMyReservationsRequest, cancelReservationRequest } from "../services/reservas";
 import type { ReservaResponse } from "../types/reserva";
 import { Link } from "react-router-dom";
 
@@ -37,21 +37,40 @@ export default function MyReservations() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedReservation, setSelectedReservation] = useState<ReservaResponse | null>(null);
+  const [isCancelling, setIsCancelling] = useState(false);
+
+  const loadReservations = async () => {
+    try {
+      setIsLoading(true);
+      const response = await listMyReservationsRequest();
+      setReservations(response);
+    } catch (error) {
+      setErrorMessage(getApiErrorMessage(error, "Nao foi possivel carregar suas reservas."));
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const loadReservations = async () => {
-      try {
-        const response = await listMyReservationsRequest();
-        setReservations(response);
-      } catch (error) {
-        setErrorMessage(getApiErrorMessage(error, "Nao foi possivel carregar suas reservas."));
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
     void loadReservations();
   }, []);
+
+  const handleCancelReservation = async (id: string) => {
+    if (!window.confirm("Tem certeza que deseja cancelar esta reserva?")) {
+      return;
+    }
+    
+    try {
+      setIsCancelling(true);
+      await cancelReservationRequest(id);
+      setSelectedReservation(null);
+      await loadReservations();
+    } catch (error) {
+      alert(getApiErrorMessage(error, "Não foi possível cancelar a reserva."));
+    } finally {
+      setIsCancelling(false);
+    }
+  };
 
   const hasReservations = useMemo(() => reservations.length > 0, [reservations]);
 
@@ -230,6 +249,19 @@ export default function MyReservations() {
                 </div>
               )}
             </div>
+
+            {selectedReservation.status === "CONFIRMADA" && (
+              <div className="mt-8 flex justify-end border-t border-[var(--line)] pt-6">
+                <button
+                  type="button"
+                  onClick={() => handleCancelReservation(selectedReservation.id)}
+                  disabled={isCancelling}
+                  className="rounded-full bg-red-500 px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-red-600 disabled:opacity-50"
+                >
+                  {isCancelling ? "Cancelando..." : "Cancelar reserva"}
+                </button>
+              </div>
+            )}
           </Card>
         </div>
       )}

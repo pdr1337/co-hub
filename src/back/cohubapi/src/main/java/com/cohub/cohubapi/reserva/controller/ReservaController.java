@@ -7,6 +7,7 @@ import com.cohub.cohubapi.reserva.dto.ReservaResponse;
 import com.cohub.cohubapi.reserva.service.ReservaConsultaService;
 import com.cohub.cohubapi.reserva.service.ReservaConfirmacaoService;
 import com.cohub.cohubapi.reserva.service.ReservaDisponibilidadeService;
+import com.cohub.cohubapi.reserva.service.ReservaCancelamentoService;
 import com.cohub.cohubapi.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,15 +31,18 @@ public class ReservaController {
     private final ReservaDisponibilidadeService reservaDisponibilidadeService;
     private final ReservaConfirmacaoService reservaConfirmacaoService;
     private final ReservaConsultaService reservaConsultaService;
+    private final ReservaCancelamentoService reservaCancelamentoService;
 
     public ReservaController(
             ReservaDisponibilidadeService reservaDisponibilidadeService,
             ReservaConfirmacaoService reservaConfirmacaoService,
-            ReservaConsultaService reservaConsultaService
+            ReservaConsultaService reservaConsultaService,
+            ReservaCancelamentoService reservaCancelamentoService
     ) {
         this.reservaDisponibilidadeService = reservaDisponibilidadeService;
         this.reservaConfirmacaoService = reservaConfirmacaoService;
         this.reservaConsultaService = reservaConsultaService;
+        this.reservaCancelamentoService = reservaCancelamentoService;
     }
 
     @PostMapping("/disponibilidade")
@@ -57,5 +63,14 @@ public class ReservaController {
     ) {
         UUID clienteId = usuario.getId();
         return ResponseEntity.ok(reservaConsultaService.listarPorCliente(clienteId));
+    }
+
+    @PutMapping("/{id}/cancelar")
+    public ResponseEntity<Void> cancelarReserva(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal AuthenticatedUser usuario
+    ) {
+        reservaCancelamentoService.cancelar(id, usuario.getId());
+        return ResponseEntity.noContent().build();
     }
 }

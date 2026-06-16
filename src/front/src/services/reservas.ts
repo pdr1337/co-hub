@@ -21,3 +21,8 @@ export async function listMyReservationsRequest() {
   const response = await api.get<MinhasReservasResponse[]>("/api/reservas/minhas");
   return response.data;
 }
+
+export async function cancelReservationRequest(reservaId: string) {
+  const response = await api.put(`/api/reservas/${reservaId}/cancelar`);
+  return response.data;
+}
