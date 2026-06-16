@@ -2,22 +2,46 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Menu, Image as ImageIcon } from "lucide-react";
 import { Card } from "../../../components";
+import { getApiErrorMessage } from "../../../services/auth";
+import { listRoomsRequest, resolveRoomMediaUrl } from "../../../services/rooms";
+import type { Room } from "../../../types/room";
 
-<<<<<<< HEAD
-const mockRooms = [
-    { id: 1, name: "Sala Compartilhada", price: "R$40,00/HR" },
-    { id: 2, name: "Sala de Reunião", price: "R$70,00/HR" },
-    { id: 3, name: "Sala Individual", price: "R$60,00/HR" },
-];
-=======
 const formatPrice = (value: number) => `R$ ${value.toFixed(2).replace(".", ",")} por hora`;
->>>>>>> 6254ae509cc88539b577f6facbfa3defd580ad62
 
 const RoomSelectionView = () => {
     const navigate = useNavigate();
     const [searchTerm, setSearchTerm] = useState("");
+    const [rooms, setRooms] = useState<Room[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [errorMessage, setErrorMessage] = useState("");
 
-    const filteredRooms = mockRooms.filter(r => r.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    useEffect(() => {
+        const loadRooms = async () => {
+            try {
+                const response = await listRoomsRequest();
+                setRooms(response);
+            } catch (error) {
+                setErrorMessage(getApiErrorMessage(error, "Nao foi possivel carregar as salas."));
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        void loadRooms();
+    }, []);
+
+    const filteredRooms = useMemo(() => {
+        const search = searchTerm.trim().toLowerCase();
+        if (!search) {
+            return rooms;
+        }
+
+        return rooms.filter((room) =>
+            room.nome.toLowerCase().includes(search) ||
+            room.tipo.toLowerCase().includes(search) ||
+            room.cidade.toLowerCase().includes(search)
+        );
+    }, [rooms, searchTerm]);
 
     return (
         <div className="w-full flex justify-center items-center">
@@ -81,17 +105,12 @@ const RoomSelectionView = () => {
                                 </div>
                             </div>
                             <div className="flex flex-col p-4 bg-white gap-2 mt-1">
-<<<<<<< HEAD
-                                <h3 className="text-black text-[15px]">{room.name}</h3>
-                                <p className="text-black font-bold text-[15px]">{room.price}</p>
-=======
                                 <h3 className="text-black text-[15px]">{room.nome}</h3>
                                 <p className="text-[#6A5A4B] text-[13px]">{room.tipo} • {room.cidade}</p>
                                 <p className="text-black font-bold text-[15px]">{formatPrice(room.valorHora)}</p>
                                 <p className="text-[12px] text-[#6A5A4B]">
                                     {room.capacidade} pessoas • {room.recursos.length} item(ns) disponíveis
                                 </p>
->>>>>>> 6254ae509cc88539b577f6facbfa3defd580ad62
                             </div>
                         </div>
                     ))}
