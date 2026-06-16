@@ -85,7 +85,7 @@ Os tipos de dados a serem utilizados são:
 | Comandos             | Destino            | Tipo    |
 |----------------------|--------------------|---------|
 | confirmar            | Confirmar reserva  | default |
-| cancelar             | Confirmar reserva  | cancel  |
+| verificar disponibilidade             | Confirmar reserva  |   |
 
 ![Exemplo de um Modelo BPMN do PROCESSO 2](images/wireframe-selecionar-adicionais-processo03.png "Wireframe selecionar recursos adicionais.")
 
@@ -94,11 +94,11 @@ Os tipos de dados a serem utilizados são:
 
 | Campo                    | Tipo            | Restrições                          | Valor default             |
 |--------------------------|-----------------|-------------------------------------|---------------------------|
-| recurso selecionado      | Seleção única   | opcional                            | valor selecionado         |
+| nome da sala    | Seleção única   | opcional                            | valor selecionado         |
+| endereço | Caixa de Texto |  |  |
+| periódo da reserva| Caixa de Texto |  |  |
+| valor da reserva |  Caixa de Texto |  |  |
+| status da reserva | Caixa de texto | confirmada ou cancelada |  |
 
-| Comandos                 | Destino            | Tipo    |
-|--------------------------|--------------------|---------|
-| confirmar                | Fim do Processo 3  | default |
-| cancelar                 | Consultar disponibilidade da sala | cancel  |
 
 ![Exemplo de um Modelo BPMN do PROCESSO 2](images/wireframe-confirmar-reserva-processo03.png "Wireframe confirmar reserva.")
