@@ -1,4 +1,4 @@
-import { LayoutDashboard, LogOut, UserRound, CalendarDays, DoorOpen } from "lucide-react";
+import { LayoutDashboard, LogOut, UserRound, CalendarDays, DoorOpen, ClipboardList } from "lucide-react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
@@ -6,7 +6,8 @@ const navItems = [
   { to: "/home", label: "Home", icon: LayoutDashboard },
   { to: "/profile", label: "Perfil", icon: UserRound },
   { to: "/resources", label: "Salas", icon: DoorOpen },
-  { to: "/select-room", label: "Reservas", icon: CalendarDays },
+  { to: "/select-room", label: "Reservar", icon: CalendarDays },
+  { to: "/minhas-reservas", label: "Minhas reservas", icon: ClipboardList },
 ];
 
 function initials(name: string) {
