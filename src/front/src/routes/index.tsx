@@ -17,6 +17,7 @@ import RegisterPending from "../pages/register-pending";
 import CupomFiscal from "../pages/cupom-fiscal";
 import Home from "../pages/home";
 import MyReservations from "../pages/my-reservations";
+import ServicosPrestados from "../pages/servicos-prestados";
 import { OwnerRoute, ProtectedRoute, PublicRoute } from "./guards";
 import AppShell from "../components/AppShell";
 
@@ -53,6 +54,7 @@ export function AppRoutes() {
                     <Route element={<AppShell />}>
                         <Route path="/resources/edit/:id" element={<EditRoom />} />
                         <Route path="/create-room" element={<CreateRoom />} />
+                        <Route path="/servicos-prestados" element={<ServicosPrestados />} />
                     </Route>
                 </Route>
             </Routes>

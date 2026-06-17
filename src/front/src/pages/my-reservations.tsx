@@ -52,14 +52,18 @@ export default function MyReservations() {
       name: `${r.quantidade}x ${r.nome}`,
       price: r.valor * r.quantidade
     }));
-    const extraFee = 0;
     const servicesTotal = services.reduce((acc, s) => acc + s.price, 0);
+
+    const extraFee = reserva.pendencias?.reduce((acc, p) => acc + (p.valorAdicional || 0), 0) || 0;
+    const pendenciaReasons = reserva.pendencias?.map(p => p.descricao) || [];
+
     const total = stayValue + servicesTotal + extraFee;
 
     const checkoutData = {
       duration: `${diffHours} hora${diffHours > 1 ? 's' : ''}`,
       stayValue,
       extraFee,
+      pendenciaReasons,
       services,
       total
     };

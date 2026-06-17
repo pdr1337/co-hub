@@ -8,6 +8,7 @@ interface CheckoutResumo {
   duration: string;
   stayValue: number;
   extraFee: number;
+  pendenciaReasons?: string[];
   services: { name: string; price: number }[];
   total: number;
 }
@@ -122,6 +123,15 @@ const CupomFiscalView: React.FC = () => {
             <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Taxa extra</span>
             <span className="font-semibold text-stone-800">{formatCurrency(checkout.extraFee)}</span>
           </div>
+          {checkout.pendenciaReasons && checkout.pendenciaReasons.length > 0 && (
+            <div className="flex flex-col gap-1 pl-4 mt-[-8px]">
+              {checkout.pendenciaReasons.map((reason, idx) => (
+                <span key={idx} className="text-stone-400 text-xs italic">
+                  Motivo: {reason}
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="pt-1">
             <span className="text-stone-400 text-xs font-bold uppercase tracking-widest">Serviços contratados</span>

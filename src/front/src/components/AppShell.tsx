@@ -7,7 +7,6 @@ const navItems = [
   { to: "/profile", label: "Perfil", icon: UserRound },
   { to: "/resources", label: "Salas", icon: DoorOpen },
   { to: "/select-room", label: "Reservar", icon: CalendarDays },
-  { to: "/minhas-reservas", label: "Minhas reservas", icon: ClipboardList },
 ];
 
 function initials(name: string) {
@@ -21,7 +20,19 @@ function initials(name: string) {
 export default function AppShell() {
   const { user, logout } = useAuth();
   const location = useLocation();
-  const visibleNavItems = navItems.filter((item) => user?.tipo === "Dono" || item.to !== "/resources");
+
+  const getVisibleNavItems = () => {
+    let items = [...navItems];
+    if (user?.tipo === "Dono") {
+      items.push({ to: "/servicos-prestados", label: "Serviços prestados", icon: ClipboardList });
+    } else {
+      items.push({ to: "/minhas-reservas", label: "Minhas reservas", icon: ClipboardList });
+      items = items.filter((item) => item.to !== "/resources"); // only Owner sees Salas
+    }
+    return items;
+  };
+
+  const visibleNavItems = getVisibleNavItems();
 
   return (
     <div className="h-screen overflow-hidden bg-[var(--bg)] text-[var(--ink)]">

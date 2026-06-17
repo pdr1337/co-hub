@@ -65,6 +65,14 @@ public class ReservaController {
         return ResponseEntity.ok(reservaConsultaService.listarPorCliente(clienteId));
     }
 
+    @GetMapping("/prestados")
+    public ResponseEntity<List<ReservaResponse>> servicosPrestados(
+            @AuthenticationPrincipal AuthenticatedUser usuario
+    ) {
+        UUID donoId = usuario.getId();
+        return ResponseEntity.ok(reservaConsultaService.listarPorDono(donoId));
+    }
+
     @PutMapping("/{id}/cancelar")
     public ResponseEntity<Void> cancelarReserva(
             @PathVariable UUID id,

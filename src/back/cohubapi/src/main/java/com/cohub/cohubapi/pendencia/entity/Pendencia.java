@@ -17,10 +17,9 @@ public class Pendencia {
     @Column(name = "id", nullable = false, updatable = false, columnDefinition = "char(36)")
     private UUID id;
 
-    // reserva_id ainda nao referencia uma entidade JPA: o modulo de reservas
-    // nao existe no backend. Por isso e um Long simples e nullable.
-    @Column(name = "reserva_id")
-    private Long reservaId;
+    // Agora utilizando String para armazenar o UUID da reserva
+    @Column(name = "reserva_id", columnDefinition = "char(36)")
+    private String reservaId;
 
     @Column(name = "cliente", nullable = false, length = 100)
     private String cliente;
@@ -49,11 +48,11 @@ public class Pendencia {
         this.id = id;
     }
 
-    public Long getReservaId() {
+    public String getReservaId() {
         return reservaId;
     }
 
-    public void setReservaId(Long reservaId) {
+    public void setReservaId(String reservaId) {
         this.reservaId = reservaId;
     }
 

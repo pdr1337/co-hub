@@ -17,6 +17,6 @@ public record PendenciaCreateRequest(
         BigDecimal valorAdicional,
 
         // reservaId e opcional: a integracao com reservas sera feita em outra tarefa.
-        Long reservaId
+        String reservaId
 ) {
 }

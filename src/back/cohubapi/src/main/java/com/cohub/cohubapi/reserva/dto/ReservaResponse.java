@@ -2,8 +2,10 @@ package com.cohub.cohubapi.reserva.dto;
 
 import com.cohub.cohubapi.reserva.entity.ReservaStatus;
 
-import java.time.LocalDateTime;
+import com.cohub.cohubapi.pendencia.dto.PendenciaResponse;
+
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -20,6 +22,7 @@ public record ReservaResponse(
         LocalDateTime inicioAt,
         LocalDateTime fimAt,
         ReservaStatus status,
-        List<ReservaRecursoResponse> recursosSelecionados
+        List<ReservaRecursoResponse> recursosSelecionados,
+        List<PendenciaResponse> pendencias
 ) {
 }

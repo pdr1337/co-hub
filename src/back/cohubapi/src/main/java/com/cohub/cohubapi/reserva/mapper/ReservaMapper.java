@@ -1,9 +1,12 @@
 package com.cohub.cohubapi.reserva.mapper;
 
+import com.cohub.cohubapi.pendencia.dto.PendenciaResponse;
 import com.cohub.cohubapi.reserva.dto.ReservaResponse;
 import com.cohub.cohubapi.reserva.dto.ReservaRecursoResponse;
 import com.cohub.cohubapi.reserva.entity.Reserva;
 import com.cohub.cohubapi.reserva.entity.ReservaRecurso;
+
+import java.util.List;
 
 public final class ReservaMapper {
 
@@ -11,6 +14,10 @@ public final class ReservaMapper {
     }
 
     public static ReservaResponse toResponse(Reserva reserva) {
+        return toResponse(reserva, List.of());
+    }
+
+    public static ReservaResponse toResponse(Reserva reserva, List<PendenciaResponse> pendencias) {
         return new ReservaResponse(
                 reserva.getId(),
                 reserva.getCliente().getId(),
@@ -27,7 +34,8 @@ public final class ReservaMapper {
                 reserva.getRecursosSelecionados()
                         .stream()
                         .map(ReservaMapper::toResourceResponse)
-                        .toList()
+                        .toList(),
+                pendencias
         );
     }
 
