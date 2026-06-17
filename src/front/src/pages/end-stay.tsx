@@ -1,9 +1,21 @@
 import React from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Card from '../components/Card';
 import Button from '../components/Button';
-import stayData from '../features/checkout/data/stayData.json';
+import stayDataFallback from '../features/checkout/data/stayData.json';
+import { Receipt } from 'lucide-react';
 
 const EndStay: React.FC = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const stayData = location.state?.stayData || stayDataFallback;
+  const checkoutData = location.state?.checkoutData;
+  const reservaId = location.state?.reservaId;
+
+  const handleGenerateReceipt = () => {
+    navigate('/checkout', { state: { checkoutData, stayData, reservaId } });
+  };
+
   return (
     <div className="min-h-screen bg-stone-100 flex items-center justify-center p-6">
       <Card 
@@ -16,8 +28,8 @@ const EndStay: React.FC = () => {
         <div className="absolute top-0 w-full h-2 bg-[#C88A68]" />
 
         <div className="flex flex-col items-center mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-stone-800 text-center">
-            Minha Reserva
+          <h1 className="text-3xl font-bold tracking-widest text-[#1A1A1A] text-center">
+            ENCERRAR ESTADIA
           </h1>
         </div>
 
@@ -40,13 +52,13 @@ const EndStay: React.FC = () => {
         </div>
 
         <div className="w-full mt-10">
-          <Button 
-            text="Solicitar encerramento" 
-            bgColor="bg-[#C88A68] hover:bg-[#B57C5D]"
-            textColor="text-white"
-            className="text-xl font-bold py-4 shadow-lg hover:shadow-xl transition-all duration-300 w-full rounded-2xl transform hover:-translate-y-1"
-            onClick={() => console.log('Encerramento solicitado')}
-          />
+          <button 
+            onClick={handleGenerateReceipt}
+            className="w-full flex items-center justify-center gap-2 bg-[#B96A39] hover:bg-[#A3592D] text-white transition-all shadow-md hover:shadow-lg rounded-xl py-4 font-bold text-lg uppercase tracking-widest transform hover:-translate-y-1"
+          >
+            <Receipt size={20} />
+            GERAR CUPOM FISCAL
+          </button>
         </div>
       </Card>
     </div>

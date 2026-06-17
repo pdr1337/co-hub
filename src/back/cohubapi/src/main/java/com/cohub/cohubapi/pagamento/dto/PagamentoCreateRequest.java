@@ -15,6 +15,6 @@ public record PagamentoCreateRequest(
         BigDecimal valor,
 
         // reservaId e opcional: a integracao com reservas sera feita em outra tarefa.
-        Long reservaId
+        String reservaId
 ) {
 }

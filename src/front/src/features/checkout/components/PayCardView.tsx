@@ -72,7 +72,7 @@ const PayCardView: React.FC = () => {
       const resultado = await createPagamentoRequest({
         metodo: 'CARTAO',
         valor: checkoutData.total,
-        reservaId: null, // Backend espera Long, mas temos UUID. Mantido nulo temporariamente.
+        reservaId: reservaId,
       });
       navigate('/cupom-fiscal', {
         state: {

@@ -22,7 +22,7 @@ public class Pagamento {
     // reserva_id ainda nao referencia uma entidade JPA: o modulo de reservas
     // nao existe no backend. Por isso e um Long simples e nullable.
     @Column(name = "reserva_id")
-    private Long reservaId;
+    private String reservaId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "metodo", nullable = false, length = 20)
@@ -52,11 +52,11 @@ public class Pagamento {
         this.id = id;
     }
 
-    public Long getReservaId() {
+    public String getReservaId() {
         return reservaId;
     }
 
-    public void setReservaId(Long reservaId) {
+    public void setReservaId(String reservaId) {
         this.reservaId = reservaId;
     }
 

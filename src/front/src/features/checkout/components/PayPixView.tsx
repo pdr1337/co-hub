@@ -32,7 +32,7 @@ const PayPixView: React.FC = () => {
       const resultado = await createPagamentoRequest({
         metodo: 'PIX',
         valor: checkoutData.total,
-        reservaId: null, // Backend espera Long, mas temos UUID. Mantido nulo temporariamente.
+        reservaId: reservaId,
       });
       navigate('/cupom-fiscal', {
         state: {

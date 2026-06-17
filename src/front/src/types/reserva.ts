@@ -39,7 +39,7 @@ export interface ReservaResponse {
   valorHora: number;
   inicioAt: string;
   fimAt: string;
-  status: "CONFIRMADA" | "CANCELADA";
+  status: "CONFIRMADA" | "CANCELADA" | "ENCERRADA";
   recursosSelecionados: ReservaResource[];
 }
 

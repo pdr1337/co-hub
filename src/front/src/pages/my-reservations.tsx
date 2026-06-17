@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, Clock3, MapPin, Sparkles, X, Receipt } from "lucide-react";
+import { CalendarDays, Clock3, MapPin, Sparkles, X, LogOut } from "lucide-react";
 import { Card } from "../components";
 import { getApiErrorMessage } from "../services/auth";
 import { listMyReservationsRequest, cancelReservationRequest } from "../services/reservas";
@@ -23,13 +23,15 @@ function formatCurrency(value: number) {
 }
 
 function formatStatus(status: string) {
-  return status === "CONFIRMADA" ? "Confirmada" : "Cancelada";
+  if (status === "CONFIRMADA") return "Confirmada";
+  if (status === "ENCERRADA") return "Encerrada";
+  return "Cancelada";
 }
 
 function statusStyle(status: string) {
-  return status === "CONFIRMADA"
-    ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-    : "border-amber-200 bg-amber-50 text-amber-900";
+  if (status === "CONFIRMADA") return "border-emerald-200 bg-emerald-50 text-emerald-900";
+  if (status === "ENCERRADA") return "border-blue-200 bg-blue-50 text-blue-900";
+  return "border-amber-200 bg-amber-50 text-amber-900";
 }
 
 export default function MyReservations() {
@@ -67,7 +69,7 @@ export default function MyReservations() {
       reservationTime: `${formatDateTime(reserva.inicioAt)} até ${formatDateTime(reserva.fimAt)}`
     };
 
-    navigate('/checkout', { state: { checkoutData, stayData, reservaId: reserva.id } });
+    navigate('/end-stay', { state: { checkoutData, stayData, reservaId: reserva.id } });
   };
 
   const loadReservations = async () => {
@@ -296,8 +298,8 @@ export default function MyReservations() {
                   onClick={() => handleGenerateReceipt(selectedReservation)}
                   className="flex items-center gap-2 rounded-full bg-[var(--ink-strong)] px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[var(--accent-deep)]"
                 >
-                  <Receipt size={16} />
-                  Gerar cupom fiscal
+                  <LogOut size={16} />
+                  Encerrar estadia
                 </button>
               </div>
             )}
