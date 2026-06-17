@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, Clock3, MapPin, Sparkles, X } from "lucide-react";
+import { CalendarDays, Clock3, MapPin, Sparkles, X, Receipt } from "lucide-react";
 import { Card } from "../components";
 import { getApiErrorMessage } from "../services/auth";
 import { listMyReservationsRequest, cancelReservationRequest } from "../services/reservas";
 import type { ReservaResponse } from "../types/reserva";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function formatDateTime(value: string) {
   const date = new Date(value);
@@ -38,6 +38,37 @@ export default function MyReservations() {
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedReservation, setSelectedReservation] = useState<ReservaResponse | null>(null);
   const [isCancelling, setIsCancelling] = useState(false);
+  const navigate = useNavigate();
+
+  const handleGenerateReceipt = (reserva: ReservaResponse) => {
+    const start = new Date(reserva.inicioAt);
+    const end = new Date(reserva.fimAt);
+    const diffHours = Math.max(1, Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60)));
+    
+    const stayValue = diffHours * reserva.valorHora;
+    const services = reserva.recursosSelecionados.map(r => ({
+      name: `${r.quantidade}x ${r.nome}`,
+      price: r.valor * r.quantidade
+    }));
+    const extraFee = 0;
+    const servicesTotal = services.reduce((acc, s) => acc + s.price, 0);
+    const total = stayValue + servicesTotal + extraFee;
+
+    const checkoutData = {
+      duration: `${diffHours} hora${diffHours > 1 ? 's' : ''}`,
+      stayValue,
+      extraFee,
+      services,
+      total
+    };
+
+    const stayData = {
+      roomName: reserva.salaNome,
+      reservationTime: `${formatDateTime(reserva.inicioAt)} até ${formatDateTime(reserva.fimAt)}`
+    };
+
+    navigate('/checkout', { state: { checkoutData, stayData, reservaId: reserva.id } });
+  };
 
   const loadReservations = async () => {
     try {
@@ -251,7 +282,7 @@ export default function MyReservations() {
             </div>
 
             {selectedReservation.status === "CONFIRMADA" && (
-              <div className="mt-8 flex justify-end border-t border-[var(--line)] pt-6">
+              <div className="mt-8 flex justify-end gap-3 border-t border-[var(--line)] pt-6">
                 <button
                   type="button"
                   onClick={() => handleCancelReservation(selectedReservation.id)}
@@ -259,6 +290,14 @@ export default function MyReservations() {
                   className="rounded-full bg-red-500 px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-red-600 disabled:opacity-50"
                 >
                   {isCancelling ? "Cancelando..." : "Cancelar reserva"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleGenerateReceipt(selectedReservation)}
+                  className="flex items-center gap-2 rounded-full bg-[var(--ink-strong)] px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[var(--accent-deep)]"
+                >
+                  <Receipt size={16} />
+                  Gerar cupom fiscal
                 </button>
               </div>
             )}

@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Card from '../../../components/Card';
 import Input from '../../../components/Input';
 import Select from '../../../components/Select';
 import Button from '../../../components/Button';
-import checkoutData from '../data/checkoutData.json';
-import stayData from '../data/stayData.json';
+import checkoutDataFallback from '../data/checkoutData.json';
+import stayDataFallback from '../data/stayData.json';
 import { createPagamentoRequest } from '../../../services/pagamento';
 
 const PayCardView: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  const checkoutData = location.state?.checkoutData || checkoutDataFallback;
+  const stayData = location.state?.stayData || stayDataFallback;
+  const reservaId = location.state?.reservaId || null;
 
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -67,7 +72,7 @@ const PayCardView: React.FC = () => {
       const resultado = await createPagamentoRequest({
         metodo: 'CARTAO',
         valor: checkoutData.total,
-        reservaId: null,
+        reservaId: null, // Backend espera Long, mas temos UUID. Mantido nulo temporariamente.
       });
       navigate('/cupom-fiscal', {
         state: {

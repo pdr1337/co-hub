@@ -1,10 +1,14 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Card from '../../../components/Card';
-import checkoutData from '../data/checkoutData.json';
+import checkoutDataFallback from '../data/checkoutData.json';
 
 const CheckoutView: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const checkoutData = location.state?.checkoutData || checkoutDataFallback;
+  const stayData = location.state?.stayData;
+  const reservaId = location.state?.reservaId;
   const formatCurrency = (value: number) => {
     return `R$${value.toFixed(2).replace('.', ',')}`;
   };
@@ -69,7 +73,7 @@ const CheckoutView: React.FC = () => {
           <div className="flex flex-col gap-3">
             {/* Cartão Button */}
             <button 
-              onClick={() => navigate('/checkout/card')}
+              onClick={() => navigate('/checkout/card', { state: { checkoutData, stayData, reservaId } })}
               className="w-full bg-white border-2 border-stone-100 hover:border-[#C67E51] transition-all transform hover:-translate-y-1 shadow-sm hover:shadow-md rounded-xl flex items-center justify-between p-4 group"
             >
               <span className="text-stone-700 font-bold group-hover:text-[#C67E51] transition-colors">Pague com Cartão</span>
@@ -86,7 +90,7 @@ const CheckoutView: React.FC = () => {
 
             {/* Pix Button */}
             <button 
-              onClick={() => navigate('/checkout/pix')}
+              onClick={() => navigate('/checkout/pix', { state: { checkoutData, stayData, reservaId } })}
               className="w-full bg-[#32BCA4] hover:bg-[#2A9D89] transition-all transform hover:-translate-y-1 shadow-md hover:shadow-lg rounded-xl flex items-center justify-between p-4 group"
             >
               <span className="text-white font-bold text-lg">Pague com Pix</span>

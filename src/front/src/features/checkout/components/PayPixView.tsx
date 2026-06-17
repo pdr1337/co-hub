@@ -1,11 +1,22 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Card from '../../../components/Card';
 import Input from '../../../components/Input';
 import Button from '../../../components/Button';
+import checkoutDataFallback from '../data/checkoutData.json';
+import stayDataFallback from '../data/stayData.json';
+import { createPagamentoRequest } from '../../../services/pagamento';
 
 const PayPixView: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  const checkoutData = location.state?.checkoutData || checkoutDataFallback;
+  const stayData = location.state?.stayData || stayDataFallback;
+  const reservaId = location.state?.reservaId || null;
+
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
   const pixCode = "00020126420014br.gov.bcb.pix0120exemplo@plf.com.br520400005303986540510.005802BR5915Plf Coworking BR6009SAO PAULO62140510D7R9Z5A9X26304ED2A";
 
   const handleCopy = () => {
@@ -13,9 +24,28 @@ const PayPixView: React.FC = () => {
     alert('Código Pix copiado para a área de transferência!');
   };
 
-  const handleFinish = () => {
-    alert('Aguardando confirmação do pagamento...');
-    navigate('/dashboard'); // mockup navigation
+  const handleFinish = async () => {
+    setErro(null);
+    setLoading(true);
+
+    try {
+      const resultado = await createPagamentoRequest({
+        metodo: 'PIX',
+        valor: checkoutData.total,
+        reservaId: null, // Backend espera Long, mas temos UUID. Mantido nulo temporariamente.
+      });
+      navigate('/cupom-fiscal', {
+        state: {
+          pagamento: resultado,
+          checkout: checkoutData,
+          estadia: stayData,
+        },
+      });
+    } catch {
+      setErro('Erro ao processar pagamento. Tente novamente.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -75,11 +105,13 @@ const PayPixView: React.FC = () => {
         </div>
 
         <div className="w-full">
+          {erro && <p className="text-red-500 text-sm text-center mb-4">{erro}</p>}
           <Button 
-            text="Já realizei o pagamento" 
+            text={loading ? 'Processando...' : 'Já realizei o pagamento'} 
             bgColor="bg-[#32BCA4] hover:bg-[#2A9D89]"
             textColor="text-white"
             onClick={handleFinish}
+            disabled={loading}
             className="text-lg font-bold py-4 shadow-lg hover:shadow-xl transition-all duration-300 w-full rounded-[40px] transform hover:-translate-y-1"
           />
         </div>
