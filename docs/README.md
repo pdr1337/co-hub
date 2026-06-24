@@ -25,8 +25,7 @@ _Instituto de Informática e Ciências Exatas – Pontifícia Universidade Cató
 
 ---
 
-_**Resumo**. Escrever aqui o resumo. O resumo deve contextualizar rapidamente o trabalho, descrever seu objetivo e, ao final, 
-mostrar algum resultado relevante do trabalho (até 10 linhas)._
+_**Resumo**. Com a aceleração e consolidação do modelo de trabalho híbrido no pós-pandemia, a busca por espaços flexíveis de coworking cresceu expressivamente. No entanto, muitos estabelecimentos ainda dependem de processos analógicos e manuais, como planilhas isoladas e confirmações por mensagens, o que frequentemente resulta em falhas operacionais, ociosidade de ambientes, dupla reserva e cobranças imprecisas. Visando solucionar esses desafios, o grupo desenvolveu o Co-Hub, uma plataforma web integrada e centralizada para a gestão inteligente desses espaços. A solução garante autonomia aos clientes, permitindo buscas detalhadas com filtros de localização e preço, além de agendamentos com validação de disponibilidade em tempo real. Para os gestores, fornece controle automatizado da oferta de salas, acompanhamento da lotação e gestão financeira. Como principal resultado, o sistema implementou um fluxo operacional 100% digitalizado, com um módulo de checkout que consolida o tempo de estadia e os serviços extras consumidos e permite o pagamento on-line. Essa automação mitigou erros de cobrança e reduziu consideravelmente a carga administrativa, promovendo a escalabilidade dos negócios e uma experiência altamente fluida para todos os usuários.
 
 ---
 
@@ -117,8 +116,7 @@ _A sessão a seguir apresenta a descrição do produto de software desenvolvido.
 [Documentação da interface do sistema](interface.md)
 
 ## 7. Conclusão
-
-_Apresente aqui a conclusão do seu trabalho. Deve ser apresentada aqui uma discussão dos resultados obtidos no trabalho, local em que se verifica as observações pessoais de cada aluno. Essa seção poderá também apresentar sugestões de novas linhas de estudo._
+O desenvolvimento do sistema Co-Hub demonstrou ser uma solução viável e altamente eficaz para os desafios enfrentados na gestão de espaços de coworking. Ao longo do projeto, foi possível automatizar tarefas cruciais, como a realização de reservas, a validação de disponibilidade e o processo de checkout digital. Os resultados obtidos evidenciam que a centralização dessas operações em uma plataforma integrada não apenas reduz erros humanos, mas também melhora expressivamente a experiência dos usuários, oferecendo mais autonomia e transparência na locação dos ambientes. 
 
 # REFERÊNCIAS
 
