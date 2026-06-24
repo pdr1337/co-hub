@@ -1,4 +1,4 @@
-import { LayoutDashboard, LogOut, UserRound, CalendarDays, DoorOpen, ClipboardList } from "lucide-react";
+import { LayoutDashboard, LogOut, UserRound, CalendarDays, DoorOpen, ClipboardList, TrendingUp } from "lucide-react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
@@ -25,6 +25,7 @@ export default function AppShell() {
     let items = [...navItems];
     if (user?.tipo === "Dono") {
       items.push({ to: "/servicos-prestados", label: "Serviços prestados", icon: ClipboardList });
+      items.push({ to: "/gestao", label: "Menu do Gestor", icon: TrendingUp });
     } else {
       items.push({ to: "/minhas-reservas", label: "Minhas reservas", icon: ClipboardList });
       items = items.filter((item) => item.to !== "/resources"); // only Owner sees Salas
@@ -80,10 +81,9 @@ export default function AppShell() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `group flex items-center justify-between rounded-[1.4rem] border px-4 py-3 transition-all ${
-                      isActive
-                        ? "border-[var(--accent-deep)] bg-[var(--ink-strong)] !text-white shadow-[0_18px_32px_rgba(51,39,27,0.16)]"
-                        : "border-transparent bg-[rgba(255,255,255,0.65)] text-[var(--ink)] hover:border-[var(--line-strong)] hover:bg-white"
+                    `group flex items-center justify-between rounded-[1.4rem] border px-4 py-3 transition-all ${isActive
+                      ? "border-[var(--accent-deep)] bg-[var(--ink-strong)] !text-white shadow-[0_18px_32px_rgba(51,39,27,0.16)]"
+                      : "border-transparent bg-[rgba(255,255,255,0.65)] text-[var(--ink)] hover:border-[var(--line-strong)] hover:bg-white"
                     }`
                   }
                 >

@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarClock, DoorOpen, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
+import { maskCPFCNPJ } from "../utils/masks";
 
 const actionCopy = {
   Cliente: {
@@ -125,7 +126,7 @@ export default function Home() {
             </div>
             <div className="rounded-[1.5rem] border border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.06)] p-4">
               <p className="text-[0.68rem] uppercase tracking-[0.3em] text-[rgba(255,243,232,0.6)]">Documento</p>
-              <p className="mt-2 text-base font-medium">{user?.documento}</p>
+              <p className="mt-2 text-base font-medium">{user?.documento ? maskCPFCNPJ(user.documento) : ""}</p>
             </div>
           </div>
         </div>

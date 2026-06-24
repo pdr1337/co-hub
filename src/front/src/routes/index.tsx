@@ -18,6 +18,7 @@ import CupomFiscal from "../pages/cupom-fiscal";
 import Home from "../pages/home";
 import MyReservations from "../pages/my-reservations";
 import ServicosPrestados from "../pages/servicos-prestados";
+import Gestao from "../pages/gestao";
 import { OwnerRoute, ProtectedRoute, PublicRoute } from "./guards";
 import AppShell from "../components/AppShell";
 
@@ -55,6 +56,7 @@ export function AppRoutes() {
                         <Route path="/resources/edit/:id" element={<EditRoom />} />
                         <Route path="/create-room" element={<CreateRoom />} />
                         <Route path="/servicos-prestados" element={<ServicosPrestados />} />
+                        <Route path="/gestao" element={<Gestao />} />
                     </Route>
                 </Route>
             </Routes>

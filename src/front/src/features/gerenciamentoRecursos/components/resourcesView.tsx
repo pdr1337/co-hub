@@ -99,124 +99,155 @@ const ResourcesView = () => {
         : "Nenhuma sala encontrada."
 
     return (
-        <div className="w-full">
-            <Card className="flex flex-col gap-10 p-10 items-center w-full max-w-5xl shadow-md rounded-[20px] mx-auto">
-                <div className="flex flex-col md:flex-row w-full items-start gap-8 md:gap-16">
-                    <div className="flex justify-center shrink-0 w-full md:w-auto md:pt-4">
-                        <Avatar size="w-32 h-32 md:w-48 md:h-48" />
-                    </div>
-
-                    <div className="flex flex-col w-full gap-6 flex-1">
-                        {feedbackMessage && (
-                            <div className="rounded-[1.2rem] border border-[#a9c7aa] bg-[#eef8ef] px-4 py-3 text-sm text-[#355b37]">
-                                {feedbackMessage}
-                            </div>
-                        )}
-
-                        {errorMessage && (
-                            <div className="rounded-[1.2rem] border border-[#d08a7a] bg-[#fff0eb] px-4 py-3 text-sm text-[#8f452f]">
-                                {errorMessage}
-                            </div>
-                        )}
-
-                        <div className="flex justify-end w-full">
-                            <div className="relative w-full">
-                                <input
-                                    type="text"
-                                    placeholder="Pesquisar Salas"
-                                    className="w-full bg-[#E5E5E5] text-gray-700 rounded-full py-2 px-6 pr-12 focus:outline-none placeholder-gray-500"
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                />
-                                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-black font-bold">
-                                    <Search size={20} strokeWidth={3} />
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="w-full overflow-hidden border border-gray-300 rounded-sm">
-                            <table className="w-full min-w-[400px] border-collapse bg-[#F3F3F3]">
-                                <thead>
-                                    <tr className="border-b border-gray-300">
-                                        <th className="py-3 px-4 text-left font-bold text-sm text-black border-r border-gray-300 w-1/3">Nome</th>
-                                        <th className="py-3 px-4 text-center font-bold text-sm text-black border-r border-gray-300 w-1/3">Tipo</th>
-                                        <th className="py-3 px-4 text-center font-bold text-sm text-black w-1/3">Acoes</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {isLoading && (
-                                        <tr>
-                                            <td colSpan={3} className="py-8 text-center text-gray-500">
-                                                Carregando salas...
-                                            </td>
-                                        </tr>
-                                    )}
-                                    {filteredRooms.map((room) => (
-                                        <tr key={room.id} className="border-b border-gray-300 last:border-0 hover:bg-[#e8e8e8] transition-colors">
-                                            <td className="py-4 px-4 text-sm text-black border-r border-gray-300">
-                                                {room.nome}
-                                            </td>
-                                            <td className="py-4 px-4 text-sm text-black text-center border-r border-gray-300">
-                                                {room.tipo}
-                                            </td>
-                                            <td className="py-4 px-4">
-                                                {canManageRooms ? (
-                                                    <div className="flex justify-center items-center gap-5 text-black">
-                                                        <button onClick={() => handleEdit(room.id)} className="hover:opacity-70 transition-opacity" title="Editar">
-                                                            <Pencil size={24} strokeWidth={2.5} />
-                                                        </button>
-                                                        <button onClick={() => handleDelete(room.id, room.nome)} className="hover:opacity-70 transition-opacity" title="Excluir">
-                                                            <Trash2 size={24} strokeWidth={2.5} />
-                                                        </button>
-                                                    </div>
-                                                ) : (
-                                                    <div className="flex justify-center">
-                                                        <button
-                                                            onClick={() => navigate(`/room/${room.id}`)}
-                                                            className="rounded-full border border-[#D38E6B] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#8c583d] transition hover:bg-[#fff8f4]"
-                                                        >
-                                                            Ver sala
-                                                        </button>
-                                                    </div>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                    {!isLoading && filteredRooms.length === 0 && (
-                                        <tr>
-                                            <td colSpan={3} className="py-8 text-center text-gray-500">
-                                                {emptyMessage}
-                                            </td>
-                                        </tr>
-                                    )}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+        <div className="w-full flex flex-col gap-6">
+            {/* Header: Title + Actions */}
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 className="text-2xl font-bold text-[var(--ink-strong)]">
+                        {canManageRooms ? "Salas cadastradas" : "Salas disponíveis"}
+                    </h2>
+                    <p className="text-sm text-[var(--muted)]">
+                        Gerencie e visualize as salas do portal Co-Hub.
+                    </p>
                 </div>
-
-                {canManageRooms && (
-                    <div className="mt-2 flex justify-center w-full">
-                        <Button
-                            text={"Cadastrar Nova Sala"}
-                            className="bg-[#C88B6E] hover:bg-[#b0785c] text-black font-bold py-3 px-10 rounded-full shadow-md text-sm md:text-base"
-                            onClick={handleCreateRoom}
+                
+                <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                    {/* Search Bar */}
+                    <div className="relative w-full sm:w-64">
+                        <input
+                            type="text"
+                            placeholder="Pesquisar Salas..."
+                            className="w-full bg-[var(--paper)] border border-[var(--line)] text-[var(--ink)] rounded-lg py-2.5 px-4 pr-10 focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all text-sm shadow-sm"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
                         />
-                    </div>
-                )}
-            </Card>
-            {isDeleteModalOpen && roomToDelete && (
-                <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 px-4">
-                    <Card className="flex flex-col gap-6 p-10 w-full max-w-[500px]" bgColor="bg-[#EAEAEA]" shadow="shadow-2xl">
-                        <h2 className="text-[26px] font-bold text-center text-black">Confirmacao de Exclusao</h2>
-                        <p className="text-black text-center mt-2 px-2 text-[15px]">
-                            Voce tem certeza de que deseja excluir a {roomToDelete.nome}?<br />Essa acao e irreversivel.
-                        </p>
-                        <div className="flex justify-center gap-6 mt-4">
-                            <Button text={isDeleting ? "Excluindo..." : "Confirmar"} width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#D38E6B]" onClick={() => void confirmDelete()} disabled={isDeleting} />
-                            <Button text="Cancelar" width="w-[150px]" className="text-base py-2 shadow-sm" bgColor="bg-[#C17A5D]" onClick={cancelDelete} disabled={isDeleting} />
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)]">
+                            <Search size={16} strokeWidth={2} />
                         </div>
-                    </Card>
+                    </div>
+                    {/* Primary Button */}
+                    {canManageRooms && (
+                        <button
+                            onClick={handleCreateRoom}
+                            className="bg-[var(--accent)] hover:bg-[var(--accent-deep)] text-white font-medium py-2.5 px-5 rounded-lg shadow-sm transition-colors text-sm whitespace-nowrap"
+                        >
+                            Cadastrar Nova Sala
+                        </button>
+                    )}
+                </div>
+            </div>
+
+            {/* Feedback Messages */}
+            {feedbackMessage && (
+                <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                    {feedbackMessage}
+                </div>
+            )}
+            {errorMessage && (
+                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {errorMessage}
+                </div>
+            )}
+
+            {/* Table Card */}
+            <div className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-xl shadow-sm overflow-hidden">
+                <div className="overflow-x-auto">
+                    <table className="w-full min-w-[600px] text-left border-collapse">
+                        <thead>
+                            <tr className="border-b border-[var(--line)] bg-[var(--bg)]">
+                                <th className="py-3 px-6 font-semibold text-xs uppercase tracking-wider text-[var(--muted)] w-2/5">Nome da Sala</th>
+                                <th className="py-3 px-6 font-semibold text-xs uppercase tracking-wider text-[var(--muted)] w-2/5 text-center">Tipo</th>
+                                <th className="py-3 px-6 font-semibold text-xs uppercase tracking-wider text-[var(--muted)] w-1/5 text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--line)]">
+                            {isLoading && (
+                                <tr>
+                                    <td colSpan={3} className="py-8 text-center text-sm text-[var(--muted)]">
+                                        Carregando salas...
+                                    </td>
+                                </tr>
+                            )}
+                            {filteredRooms.map((room) => (
+                                <tr key={room.id} className="hover:bg-[var(--bg)] transition-colors">
+                                    <td className="py-4 px-6 text-sm font-medium text-[var(--ink-strong)]">
+                                        {room.nome}
+                                    </td>
+                                    <td className="py-4 px-6 text-sm text-[var(--muted)] text-center">
+                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--line)] text-[var(--ink-strong)]">
+                                            {room.tipo}
+                                        </span>
+                                    </td>
+                                    <td className="py-4 px-6">
+                                        {canManageRooms ? (
+                                            <div className="flex justify-center items-center gap-2">
+                                                <button onClick={() => handleEdit(room.id)} className="p-1.5 text-[var(--muted)] hover:text-[var(--accent)] hover:bg-[var(--bg)] rounded-md transition-colors" title="Editar">
+                                                    <Pencil size={18} />
+                                                </button>
+                                                <button onClick={() => handleDelete(room.id, room.nome)} className="p-1.5 text-[var(--muted)] hover:text-red-600 hover:bg-red-50 rounded-md transition-colors" title="Excluir">
+                                                    <Trash2 size={18} />
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <div className="flex justify-center">
+                                                <button
+                                                    onClick={() => navigate(`/room/${room.id}`)}
+                                                    className="rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-1.5 text-xs font-medium text-[var(--ink-strong)] transition-colors hover:bg-[var(--bg)] shadow-sm"
+                                                >
+                                                    Ver sala
+                                                </button>
+                                            </div>
+                                        )}
+                                    </td>
+                                </tr>
+                            ))}
+                            {!isLoading && filteredRooms.length === 0 && (
+                                <tr>
+                                    <td colSpan={3} className="py-12 text-center text-[var(--muted)]">
+                                        <div className="flex flex-col items-center justify-center">
+                                            <div className="bg-[var(--bg)] p-3 rounded-full mb-3">
+                                                <Search size={24} className="text-[var(--muted)] opacity-50" />
+                                            </div>
+                                            <p>{emptyMessage}</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* Modal de Exclusão */}
+            {isDeleteModalOpen && roomToDelete && (
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50 px-4">
+                    <div className="bg-[var(--paper)] rounded-2xl shadow-xl border border-[var(--line)] flex flex-col gap-6 p-8 w-full max-w-md">
+                        <div className="text-center">
+                            <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                                <Trash2 className="h-6 w-6 text-red-600" />
+                            </div>
+                            <h2 className="text-xl font-bold text-[var(--ink-strong)]">Excluir Sala</h2>
+                            <p className="text-sm text-[var(--muted)] mt-2">
+                                Você tem certeza de que deseja excluir a sala <strong className="text-[var(--ink-strong)]">{roomToDelete.nome}</strong>?<br />Essa ação não poderá ser desfeita.
+                            </p>
+                        </div>
+                        <div className="flex justify-center gap-3 w-full">
+                            <button 
+                                onClick={cancelDelete} 
+                                disabled={isDeleting}
+                                className="flex-1 rounded-lg border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm font-medium text-[var(--ink-strong)] hover:bg-[var(--bg)] transition-colors"
+                            >
+                                Cancelar
+                            </button>
+                            <button 
+                                onClick={() => void confirmDelete()} 
+                                disabled={isDeleting}
+                                className="flex-1 rounded-lg border border-transparent bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors shadow-sm disabled:opacity-50"
+                            >
+                                {isDeleting ? "Excluindo..." : "Excluir"}
+                            </button>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
