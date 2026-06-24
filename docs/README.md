@@ -25,8 +25,7 @@ _Instituto de Informática e Ciências Exatas – Pontifícia Universidade Cató
 
 ---
 
-_**Resumo**. Escrever aqui o resumo. O resumo deve contextualizar rapidamente o trabalho, descrever seu objetivo e, ao final, 
-mostrar algum resultado relevante do trabalho (até 10 linhas)._
+_**Resumo**. Com a consolidação do trabalho híbrido, espaços de coworking tornaram-se fundamentais, mas sua gestão ainda sofre com processos manuais que geram overbooking e perdas financeiras. Este trabalho tem como objetivo desenvolver o Co-Hub, uma plataforma centralizada voltada para a gestão otimizada e autônoma desses ambientes. O sistema automatiza todo o ciclo de uso, desde a busca e o agendamento de salas até o acompanhamento de disponibilidade e controle financeiro. Como resultado, a aplicação entregou uma integração eficiente do fluxo operacional, contemplando validação de reservas em tempo real e checkout totalmente digital, reduzindo gargalos administrativos e aprimorando a experiência tanto de clientes quanto de gestores de espaço.
 
 ---
 
