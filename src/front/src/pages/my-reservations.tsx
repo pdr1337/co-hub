@@ -293,7 +293,7 @@ export default function MyReservations() {
                   type="button"
                   onClick={() => handleCancelReservation(selectedReservation.id)}
                   disabled={isCancelling}
-                  className="rounded-full bg-red-500 px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-red-600 disabled:opacity-50"
+                  className="rounded-full bg-[var(--accent-deep)] px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[var(--accent)] disabled:opacity-50"
                 >
                   {isCancelling ? "Cancelando..." : "Cancelar reserva"}
                 </button>
