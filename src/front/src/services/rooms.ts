@@ -47,9 +47,15 @@ export async function updateRoomRequest(id: string, payload: UpdateRoomPayload) 
     return response.data;
 }
 
-export function resolveRoomMediaUrl(url?: string | null) {
-    if (!url) {
-        return "";
+export function resolveRoomMediaUrl(url: string | null | undefined, roomId: string | number) {
+    const idStr = String(roomId);
+    const hash = idStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    // Use the 3 local images we generated
+    const imageNumber = (hash % 3) + 1;
+    const fallbackUrl = `/images/coworking${imageNumber}.png`;
+
+    if (!url || url.includes("dummy.jpg")) {
+        return fallbackUrl;
     }
 
     if (/^https?:\/\//i.test(url)) {

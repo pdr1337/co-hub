@@ -143,15 +143,15 @@ const RoomSelectionView = () => {
                         >
                             <div className="p-4 pb-0">
                                 <div className="w-full aspect-[4/3] bg-[rgba(211,142,107,0.1)] flex justify-center items-center rounded-[1.2rem] overflow-hidden">
-                                    {room.imagemSalaUrl ? (
                                         <img
-                                            src={resolveRoomMediaUrl(room.imagemSalaUrl)}
+                                            src={resolveRoomMediaUrl(room.imagemSalaUrl, room.id)}
                                             alt={room.nome}
                                             className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                                            onError={(e) => {
+                                                e.currentTarget.src = resolveRoomMediaUrl(null, room.id);
+                                                e.currentTarget.onerror = null;
+                                            }}
                                         />
-                                    ) : (
-                                        <ImageIcon size={60} className="text-[var(--accent-deep)] opacity-40" strokeWidth={1.5} />
-                                    )}
                                 </div>
                             </div>
                             <div className="flex flex-col p-6 gap-3 mt-1">

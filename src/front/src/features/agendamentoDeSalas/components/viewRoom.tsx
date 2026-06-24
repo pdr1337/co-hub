@@ -50,8 +50,12 @@ export default function ViewRoom({ room }: ViewRoomProps) {
 
   const address = useMemo(() => buildAddress(room), [room]);
   const roomPrice = useMemo(() => formatPrice(room.valorHora), [room.valorHora]);
-  const imageUrl = hasImageError ? "" : resolveRoomMediaUrl(room.imagemSalaUrl);
-  const mapEmbedUrl = useMemo(() => resolveMapEmbedUrl(room.mapaUrl), [room.mapaUrl]);
+  const imageUrl = resolveRoomMediaUrl(room.imagemSalaUrl, room.id);
+  const mapEmbedUrl = useMemo(() => {
+    const resolved = resolveMapEmbedUrl(room.mapaUrl);
+    if (resolved) return resolved;
+    return `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+  }, [room.mapaUrl, address]);
 
   return (
     <div className="min-h-screen bg-[var(--paper)] px-4 py-6 sm:px-6 lg:px-10">
@@ -169,19 +173,15 @@ export default function ViewRoom({ room }: ViewRoomProps) {
             shadow="shadow-none"
           >
             <div className="aspect-[4/3] bg-[#F5F2EA]">
-              {imageUrl ? (
                 <img
                   src={imageUrl}
                   alt={`Imagem da sala ${room.nome}`}
                   className="h-full w-full object-cover"
-                  onError={() => setHasImageError(true)}
+                  onError={(e) => {
+                      e.currentTarget.src = resolveRoomMediaUrl(null, room.id);
+                      e.currentTarget.onerror = null;
+                  }}
                 />
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center text-[#8D847B]">
-                  <ImageOff className="h-10 w-10" />
-                  <span className="text-sm font-medium">Imagem não disponível.</span>
-                </div>
-              )}
             </div>
           </Card>
         </section>
