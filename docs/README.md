@@ -116,8 +116,7 @@ _A sessão a seguir apresenta a descrição do produto de software desenvolvido.
 [Documentação da interface do sistema](interface.md)
 
 ## 7. Conclusão
-
-_Apresente aqui a conclusão do seu trabalho. Deve ser apresentada aqui uma discussão dos resultados obtidos no trabalho, local em que se verifica as observações pessoais de cada aluno. Essa seção poderá também apresentar sugestões de novas linhas de estudo._
+O desenvolvimento do sistema Co-Hub demonstrou ser uma solução viável e altamente eficaz para os desafios enfrentados na gestão de espaços de coworking. Ao longo do projeto, foi possível automatizar tarefas cruciais, como a realização de reservas, a validação de disponibilidade e o processo de checkout digital. Os resultados obtidos evidenciam que a centralização dessas operações em uma plataforma integrada não apenas reduz erros humanos, mas também melhora expressivamente a experiência dos usuários, oferecendo mais autonomia e transparência na locação dos ambientes. 
 
 # REFERÊNCIAS
 
