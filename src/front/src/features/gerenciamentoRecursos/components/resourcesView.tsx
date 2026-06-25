@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react"
-import { Button, Card, Avatar } from "../../../components"
 import { Search, Pencil, Trash2 } from "lucide-react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../contexts/AuthContext"

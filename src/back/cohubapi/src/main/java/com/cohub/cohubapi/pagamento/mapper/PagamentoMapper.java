@@ -11,10 +11,16 @@ public final class PagamentoMapper {
     public static PagamentoResponse toResponse(Pagamento pagamento) {
         return new PagamentoResponse(
                 pagamento.getId(),
+                pagamento.getMercadoPagoPaymentId(),
                 pagamento.getReservaId(),
                 pagamento.getMetodo().name(),
                 pagamento.getValor(),
-                pagamento.getStatus()
+                pagamento.getStatus(),
+                pagamento.getStatusDetail(),
+                pagamento.getPaymentMethodId(),
+                pagamento.getPaymentTypeId(),
+                pagamento.getPixQrCode(),
+                pagamento.getPixQrCodeBase64()
         );
     }
 }

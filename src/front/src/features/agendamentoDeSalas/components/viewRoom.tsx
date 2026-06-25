@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CalendarRange, CheckCircle2, ImageOff, Info, MapPin, Sparkles } from "lucide-react";
+import { CalendarRange, CheckCircle2, Info, MapPin, Sparkles } from "lucide-react";
 import { Button, Card } from "../../../components";
 import { resolveRoomMediaUrl } from "../../../services/rooms";
 import type { Room } from "../../../types/room";
@@ -46,8 +46,6 @@ function resolveMapEmbedUrl(mapUrl: string | null) {
 
 export default function ViewRoom({ room }: ViewRoomProps) {
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
-  const [hasImageError, setHasImageError] = useState(false);
-
   const address = useMemo(() => buildAddress(room), [room]);
   const roomPrice = useMemo(() => formatPrice(room.valorHora), [room.valorHora]);
   const imageUrl = resolveRoomMediaUrl(room.imagemSalaUrl, room.id);

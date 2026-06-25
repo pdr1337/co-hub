@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, Menu, Image as ImageIcon } from "lucide-react";
+import { Search, Menu } from "lucide-react";
 import { getApiErrorMessage } from "../../../services/auth";
 import { listRoomsRequest, resolveRoomMediaUrl } from "../../../services/rooms";
 import type { Room } from "../../../types/room";

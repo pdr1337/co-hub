@@ -27,16 +27,30 @@ interface CupomFiscalState {
 const formatCurrency = (value: number) =>
   `R$${value.toFixed(2).replace('.', ',')}`;
 
-const formatMetodo = (metodo: string) =>
-  metodo === 'CARTAO' ? 'Cartão de Crédito' : 'Pix';
+const formatMetodo = (metodo: string) => {
+  if (metodo === 'PIX') return 'Pix';
+  if (metodo === 'CARTAO') return 'Cartão';
+  return metodo;
+};
+
+const formatStatus = (status: string) => {
+  if (status === 'APPROVED') return 'Pagamento aprovado';
+  if (status === 'PENDING') return 'Pagamento pendente';
+  if (status === 'REJECTED') return 'Pagamento recusado';
+  return `Status ${status.toLowerCase()}`;
+};
+
+const statusStyles: Record<string, string> = {
+  APPROVED: 'bg-emerald-100 text-emerald-700 border border-emerald-200',
+  PENDING: 'bg-amber-100 text-amber-700 border border-amber-200',
+  REJECTED: 'bg-red-100 text-red-700 border border-red-200',
+};
 
 const CupomFiscalView: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const state = location.state as CupomFiscalState | null;
 
-  // Quando o usuario acessa /cupom-fiscal direto pela URL (sem passar pelo
-  // pagamento), nao ha dados no state. Mostra um aviso amigavel em vez de quebrar.
   if (!state) {
     return (
       <div className="min-h-screen bg-stone-100 flex items-center justify-center p-6">
@@ -66,27 +80,36 @@ const CupomFiscalView: React.FC = () => {
   }
 
   const { pagamento, checkout, estadia } = state;
-  const codigoConfirmacao = pagamento.id.substring(0, 8).toUpperCase();
+  const codigoConfirmacao = (pagamento.mercadoPagoPaymentId || pagamento.id).substring(0, 8).toUpperCase();
   const dataHora = new Date().toLocaleString('pt-BR');
+  const isPendingPix = pagamento.status === 'PENDING' && pagamento.metodo === 'PIX';
+  const statusClassName = statusStyles[pagamento.status] ?? 'bg-stone-100 text-stone-700 border border-stone-200';
+
+  const handleCopyPix = async () => {
+    if (!pagamento.pixQrCode) return;
+    await navigator.clipboard.writeText(pagamento.pixQrCode);
+  };
 
   return (
     <div className="min-h-screen bg-stone-100 flex items-center justify-center p-6 py-12">
       <Card
-        className="w-full max-w-lg p-8 sm:p-12 flex flex-col items-center border border-stone-200/60 relative overflow-hidden"
+        className="w-full max-w-2xl p-8 sm:p-12 flex flex-col items-center border border-stone-200/60 relative overflow-hidden"
         bgColor="bg-[#FDFCF8]"
         shadow="shadow-2xl"
         rounded="rounded-3xl"
       >
-        {/* Faixa decorativa no topo */}
-        <div className="absolute top-0 w-full h-2 bg-[#C88A68]" />
+        <div className={`absolute top-0 w-full h-2 ${pagamento.status === 'APPROVED' ? 'bg-[#32BCA4]' : 'bg-[#D9A441]'}`} />
 
         <div className="flex flex-col items-center mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-stone-800 text-center">
             Cupom Fiscal
           </h1>
           <p className="text-stone-500 mt-2 text-center text-sm">
-            Pagamento realizado com sucesso
+            {formatStatus(pagamento.status)}
           </p>
+          <span className={`mt-4 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider ${statusClassName}`}>
+            {pagamento.status}
+          </span>
           <span className="mt-4 text-xs font-semibold text-stone-400 uppercase tracking-wider">
             Código de confirmação
           </span>
@@ -95,9 +118,45 @@ const CupomFiscalView: React.FC = () => {
           </span>
         </div>
 
+        {isPendingPix && (
+          <div className="w-full mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <h2 className="text-lg font-bold text-amber-800">Pix aguardando pagamento</h2>
+            <p className="mt-2 text-sm text-amber-700">
+              Escaneie QR Code ou copie código Pix. Após pagamento, Mercado Pago confirma transação.
+            </p>
+
+            {pagamento.pixQrCodeBase64 && (
+              <div className="mt-5 flex justify-center">
+                <img
+                  src={pagamento.pixQrCodeBase64}
+                  alt="QR Code Pix"
+                  className="h-56 w-56 rounded-2xl border border-amber-200 bg-white p-3"
+                />
+              </div>
+            )}
+
+            {pagamento.pixQrCode && (
+              <div className="mt-5">
+                <label className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+                  Código Pix
+                </label>
+                <div className="mt-2 rounded-2xl border border-amber-200 bg-white p-4">
+                  <p className="break-all text-sm text-stone-700">{pagamento.pixQrCode}</p>
+                </div>
+                <Button
+                  text="Copiar código Pix"
+                  bgColor="bg-[#D9A441] hover:bg-[#C08D24]"
+                  textColor="text-white"
+                  className="mt-3 w-full rounded-2xl py-3 font-bold"
+                  onClick={() => void handleCopyPix()}
+                />
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="w-full h-px bg-stone-100 mb-8" />
 
-        {/* Dados da reserva */}
         <div className="w-full flex flex-col gap-4 mb-8">
           <div className="flex justify-between items-center">
             <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Espaço</span>
@@ -113,7 +172,6 @@ const CupomFiscalView: React.FC = () => {
           </div>
         </div>
 
-        {/* Detalhamento de valores */}
         <div className="w-full bg-white rounded-2xl p-6 shadow-sm border border-stone-100 mb-8 flex flex-col gap-4">
           <div className="flex justify-between items-center">
             <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Valor da estadia</span>
@@ -146,17 +204,25 @@ const CupomFiscalView: React.FC = () => {
           </div>
         </div>
 
-        {/* Total pago */}
         <div className="w-full bg-[#FAF0EA] rounded-2xl p-6 flex justify-between items-center mb-8 border border-[#E8D6CC]">
-          <span className="font-bold text-stone-600 uppercase tracking-widest text-sm">Total pago</span>
+          <span className="font-bold text-stone-600 uppercase tracking-widest text-sm">
+            {pagamento.status === 'APPROVED' ? 'Total pago' : 'Total da cobrança'}
+          </span>
           <span className="font-black text-3xl text-[#B96A39]">{formatCurrency(checkout.total)}</span>
         </div>
 
-        {/* Método e data/hora */}
         <div className="w-full flex flex-col gap-4 mb-8">
           <div className="flex justify-between items-center">
             <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Método de pagamento</span>
             <span className="font-semibold text-stone-800">{formatMetodo(pagamento.metodo)}</span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Detalhe do status</span>
+            <span className="font-semibold text-stone-800 text-right">{pagamento.statusDetail || '-'}</span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">ID Mercado Pago</span>
+            <span className="font-semibold text-stone-800 text-right">{pagamento.mercadoPagoPaymentId || '-'}</span>
           </div>
           <div className="flex justify-between items-center">
             <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Data e hora</span>

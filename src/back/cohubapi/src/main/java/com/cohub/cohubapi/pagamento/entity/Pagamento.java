@@ -34,6 +34,24 @@ public class Pagamento {
     @Column(name = "status", nullable = false, length = 30)
     private String status = "PENDENTE";
 
+    @Column(name = "status_detail", length = 120)
+    private String statusDetail;
+
+    @Column(name = "mercado_pago_payment_id", length = 40)
+    private String mercadoPagoPaymentId;
+
+    @Column(name = "payment_method_id", length = 50)
+    private String paymentMethodId;
+
+    @Column(name = "payment_type_id", length = 50)
+    private String paymentTypeId;
+
+    @Column(name = "pix_qr_code", columnDefinition = "TEXT")
+    private String pixQrCode;
+
+    @Column(name = "pix_qr_code_base64", columnDefinition = "LONGTEXT")
+    private String pixQrCodeBase64;
+
     @PrePersist
     void assignDefaults() {
         if (id == null) {
@@ -82,5 +100,53 @@ public class Pagamento {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getStatusDetail() {
+        return statusDetail;
+    }
+
+    public void setStatusDetail(String statusDetail) {
+        this.statusDetail = statusDetail;
+    }
+
+    public String getMercadoPagoPaymentId() {
+        return mercadoPagoPaymentId;
+    }
+
+    public void setMercadoPagoPaymentId(String mercadoPagoPaymentId) {
+        this.mercadoPagoPaymentId = mercadoPagoPaymentId;
+    }
+
+    public String getPaymentMethodId() {
+        return paymentMethodId;
+    }
+
+    public void setPaymentMethodId(String paymentMethodId) {
+        this.paymentMethodId = paymentMethodId;
+    }
+
+    public String getPaymentTypeId() {
+        return paymentTypeId;
+    }
+
+    public void setPaymentTypeId(String paymentTypeId) {
+        this.paymentTypeId = paymentTypeId;
+    }
+
+    public String getPixQrCode() {
+        return pixQrCode;
+    }
+
+    public void setPixQrCode(String pixQrCode) {
+        this.pixQrCode = pixQrCode;
+    }
+
+    public String getPixQrCodeBase64() {
+        return pixQrCodeBase64;
+    }
+
+    public void setPixQrCodeBase64(String pixQrCodeBase64) {
+        this.pixQrCodeBase64 = pixQrCodeBase64;
     }
 }

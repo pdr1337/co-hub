@@ -1,9 +1,5 @@
-import PayPixView from "../features/checkout/components/PayPixView";
+import { Navigate } from "react-router-dom";
 
 export default function PayPix() {
-    return (
-        <div className="w-full">
-            <PayPixView />
-        </div>
-    );
+    return <Navigate to="/checkout" replace />;
 }

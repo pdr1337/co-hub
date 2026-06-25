@@ -1,9 +1,5 @@
-import PayCardView from "../features/checkout/components/PayCardView";
+import { Navigate } from "react-router-dom";
 
 export default function PayCard() {
-    return (
-        <div className="w-full">
-            <PayCardView />
-        </div>
-    );
+    return <Navigate to="/checkout" replace />;
 }

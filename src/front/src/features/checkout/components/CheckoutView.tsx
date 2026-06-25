@@ -1,108 +1,222 @@
-import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
+import { Payment } from '@mercadopago/sdk-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Card from '../../../components/Card';
 import checkoutDataFallback from '../data/checkoutData.json';
+import stayDataFallback from '../data/stayData.json';
+import { createCheckoutBrickPagamentoRequest } from '../../../services/pagamento';
+import type { CheckoutBrickPagamentoPayload } from '../../../types/pagamento';
+
+type PaymentComponentProps = React.ComponentProps<typeof Payment>;
+type PaymentSubmitParam = Parameters<NonNullable<PaymentComponentProps['onSubmit']>>[0];
+type CheckoutData = typeof checkoutDataFallback;
+type CheckoutService = CheckoutData['services'][number];
+
+const BRICK_CUSTOMIZATION: PaymentComponentProps['customization'] = {
+  paymentMethods: {
+    creditCard: 'all',
+    debitCard: 'all',
+    bankTransfer: 'all',
+    prepaidCard: 'all',
+    types: {
+      excluded: ['wallet_purchase', 'onboarding_credits', 'ticket', 'atm'],
+    },
+  },
+  visual: {
+    hideRedirectionPanel: true,
+  },
+};
 
 const CheckoutView: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const checkoutData = location.state?.checkoutData || checkoutDataFallback;
-  const stayData = location.state?.stayData;
-  const reservaId = location.state?.reservaId;
-  const formatCurrency = (value: number) => {
-    return `R$${value.toFixed(2).replace('.', ',')}`;
+  const stayData = location.state?.stayData || stayDataFallback;
+  const reservaId = location.state?.reservaId ?? null;
+
+  const [brickReady, setBrickReady] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+
+  const mercadoPagoPublicKey = import.meta.env.VITE_MP_PUBLIC_KEY;
+
+  const initialization = useMemo<PaymentComponentProps['initialization']>(() => ({
+    amount: checkoutData.total,
+  }), [checkoutData.total]);
+
+  const formatCurrency = (value: number) => `R$${value.toFixed(2).replace('.', ',')}`;
+
+  const buildPayload = (paymentData: PaymentSubmitParam): CheckoutBrickPagamentoPayload => {
+    const { formData } = paymentData;
+
+    return {
+      token: formData.token ?? null,
+      paymentMethodId: formData.payment_method_id,
+      issuerId: formData.issuer_id ?? null,
+      installments: formData.installments ?? null,
+      transactionAmount: formData.transaction_amount,
+      description: `Reserva ${stayData.roomName}`,
+      reservaId,
+      payer: {
+        email: formData.payer.email,
+        firstName: 'first_name' in formData.payer ? formData.payer.first_name ?? null : null,
+        lastName: 'last_name' in formData.payer ? formData.payer.last_name ?? null : null,
+        address: 'address' in formData.payer && formData.payer.address ? {
+          zipCode: formData.payer.address.zip_code ?? null,
+          federalUnit: formData.payer.address.federal_unit ?? null,
+          city: formData.payer.address.city ?? null,
+          neighborhood: formData.payer.address.neighborhood ?? null,
+          streetName: formData.payer.address.street_name ?? null,
+          streetNumber: formData.payer.address.street_number ?? null,
+        } : null,
+        identification: {
+          type: formData.payer.identification.type,
+          number: formData.payer.identification.number,
+        },
+      },
+    };
   };
 
+  const handleSubmit: NonNullable<PaymentComponentProps['onSubmit']> = async (paymentData) => {
+    setErro(null);
+    setSubmitting(true);
+
+    try {
+      const pagamento = await createCheckoutBrickPagamentoRequest(buildPayload(paymentData));
+      navigate('/cupom-fiscal', {
+        state: {
+          pagamento,
+          checkout: checkoutData,
+          estadia: stayData,
+        },
+      });
+    } catch {
+      setErro('Falha ao processar pagamento com Mercado Pago. Verifique dados e tente novamente.');
+      throw new Error('payment-submit-failed');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (!mercadoPagoPublicKey) {
+    return (
+      <div className="min-h-screen bg-stone-100 flex items-center justify-center p-6">
+        <Card
+          className="w-full max-w-xl p-8 border border-red-200 shadow-xl"
+          bgColor="bg-[#FDFCF8]"
+          rounded="rounded-3xl"
+        >
+          <h1 className="text-2xl font-bold text-stone-800 mb-4">Checkout indisponível</h1>
+          <p className="text-stone-600">
+            Configure `VITE_MP_PUBLIC_KEY` para carregar Checkout Bricks do Mercado Pago.
+          </p>
+        </Card>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-stone-100 flex items-center justify-center p-6">
-      <Card 
-        className="w-full max-w-lg p-8 sm:p-12 flex flex-col items-center border border-stone-200/50 shadow-2xl relative overflow-hidden"
-        bgColor="bg-[#FDFCF8]" 
-        rounded="rounded-3xl"
-      >
-        <h1 className="text-3xl font-bold tracking-widest text-[#1A1A1A] text-center mb-8">
-          CHECKOUT
-        </h1>
+    <div className="min-h-screen bg-stone-100 p-6 py-10">
+      <div className="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
+        <Card
+          className="h-fit p-8 border border-stone-200/50 shadow-2xl"
+          bgColor="bg-[#FDFCF8]"
+          rounded="rounded-3xl"
+        >
+          <h1 className="text-3xl font-bold tracking-widest text-[#1A1A1A] mb-8">
+            CHECKOUT
+          </h1>
 
-        <div className="w-full bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-100 mb-8 flex flex-col gap-4">
-          <div className="flex justify-between items-center py-1">
-            <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Duração</span>
-            <span className="font-semibold text-stone-800">{checkoutData.duration}</span>
-          </div>
-          
-          <div className="flex justify-between items-center py-1">
-            <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Valor da estadia</span>
-            <span className="font-semibold text-stone-800">{formatCurrency(checkoutData.stayValue)}</span>
-          </div>
+          <div className="flex flex-col gap-4 rounded-2xl border border-stone-100 bg-white p-6 shadow-sm">
+            <div className="flex justify-between items-center py-1">
+              <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Espaço</span>
+              <span className="font-semibold text-stone-800">{stayData.roomName}</span>
+            </div>
 
-          <div className="flex justify-between items-center py-1">
-            <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Taxa Extra</span>
-            <span className="font-semibold text-stone-800">{formatCurrency(checkoutData.extraFee)}</span>
-          </div>
+            <div className="flex justify-between items-center py-1">
+              <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Horário</span>
+              <span className="font-semibold text-stone-800">{stayData.reservationTime}</span>
+            </div>
 
-          <div className="h-px w-full bg-stone-100 my-2" />
+            <div className="flex justify-between items-center py-1">
+              <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Duração</span>
+              <span className="font-semibold text-stone-800">{checkoutData.duration}</span>
+            </div>
 
-          <div className="pt-1 pb-1">
+            <div className="flex justify-between items-center py-1">
+              <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Valor da estadia</span>
+              <span className="font-semibold text-stone-800">{formatCurrency(checkoutData.stayValue)}</span>
+            </div>
+
+            <div className="flex justify-between items-center py-1">
+              <span className="text-stone-500 text-sm font-medium uppercase tracking-wider">Taxa extra</span>
+              <span className="font-semibold text-stone-800">{formatCurrency(checkoutData.extraFee)}</span>
+            </div>
+
+            <div className="h-px w-full bg-stone-100 my-2" />
+
             <span className="text-stone-400 text-xs font-bold uppercase tracking-widest">Serviços contratados</span>
-          </div>
-          
-          <div className="flex flex-col gap-2 pl-4 border-l-2 border-stone-200">
-            {checkoutData.services.map((service, idx) => (
-               <div key={idx} className="flex justify-between items-center">
-                <span className="text-stone-600 font-medium">{service.name}</span>
-                <span className="font-semibold text-stone-800">{formatCurrency(service.price)}</span>
-              </div>
-            ))}
-          </div>
-        </div>
 
-        {/* Total Highlight */}
-        <div className="w-full bg-[#FAF0EA] rounded-2xl p-6 flex justify-between items-center mb-8 border border-[#E8D6CC]">
-          <span className="font-bold text-stone-600 uppercase tracking-widest text-sm">Total a pagar</span>
-          <span className="font-black text-3xl text-[#B96A39]">{formatCurrency(checkoutData.total)}</span>
-        </div>
-
-        {/* Payment Methods */}
-        <div className="w-full flex flex-col gap-4 mt-2">
-          <div className="flex items-center gap-4 mb-2">
-            <div className="h-px flex-1 bg-stone-200" />
-            <span className="font-bold text-lg text-black">Método de pagamento</span>
-            <div className="h-px flex-1 bg-stone-200" />
-          </div>
-          
-          <div className="flex flex-col gap-3">
-            {/* Cartão Button */}
-            <button 
-              onClick={() => navigate('/checkout/card', { state: { checkoutData, stayData, reservaId } })}
-              className="w-full bg-white border-2 border-stone-100 hover:border-[#C67E51] transition-all transform hover:-translate-y-1 shadow-sm hover:shadow-md rounded-xl flex items-center justify-between p-4 group"
-            >
-              <span className="text-stone-700 font-bold group-hover:text-[#C67E51] transition-colors">Pague com Cartão</span>
-              <div className="flex items-center gap-1.5 hidden sm:flex">
-                <div className="bg-stone-50 border border-stone-200 px-2 py-1 rounded-[6px] flex items-center justify-center h-8">
-                  <span className="text-[#1A1F71] font-black italic text-[10px] leading-none">VISA</span>
+            <div className="flex flex-col gap-2 pl-4 border-l-2 border-stone-200">
+              {checkoutData.services.map((service: CheckoutService, idx: number) => (
+                <div key={idx} className="flex justify-between items-center">
+                  <span className="text-stone-600 font-medium">{service.name}</span>
+                  <span className="font-semibold text-stone-800">{formatCurrency(service.price)}</span>
                 </div>
-                <div className="bg-stone-50 border border-stone-200 px-2 py-1 rounded-[6px] flex items-center justify-center h-8 relative w-10">
-                  <div className="w-4 h-4 rounded-full bg-[#EB001B] absolute left-1.5 opacity-90 z-10 mix-blend-multiply"></div>
-                  <div className="w-4 h-4 rounded-full bg-[#F79E1B] absolute right-1.5 opacity-90 mix-blend-multiply"></div>
-                </div>
-              </div>
-            </button>
-
-            {/* Pix Button */}
-            <button 
-              onClick={() => navigate('/checkout/pix', { state: { checkoutData, stayData, reservaId } })}
-              className="w-full bg-[#32BCA4] hover:bg-[#2A9D89] transition-all transform hover:-translate-y-1 shadow-md hover:shadow-lg rounded-xl flex items-center justify-between p-4 group"
-            >
-              <span className="text-white font-bold text-lg">Pague com Pix</span>
-              <div className="flex items-center justify-center bg-white/20 p-2 rounded-lg">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/>
-                </svg>
-              </div>
-            </button>
+              ))}
+            </div>
           </div>
-        </div>
-      </Card>
+
+          <div className="mt-6 rounded-2xl border border-[#E8D6CC] bg-[#FAF0EA] p-6">
+            <span className="font-bold text-stone-600 uppercase tracking-widest text-sm">Total a pagar</span>
+            <div className="mt-2 text-3xl font-black text-[#B96A39]">{formatCurrency(checkoutData.total)}</div>
+          </div>
+
+          <p className="mt-6 text-sm text-stone-500">
+            Checkout oficial Mercado Pago. Cartão e Pix no mesmo fluxo.
+          </p>
+        </Card>
+
+        <Card
+          className="p-6 sm:p-8 border border-stone-200/50 shadow-2xl"
+          bgColor="bg-[#FDFCF8]"
+          rounded="rounded-3xl"
+        >
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold text-stone-800">Pagamento</h2>
+              <p className="text-sm text-stone-500">Finalize com Checkout Bricks do Mercado Pago.</p>
+            </div>
+            <div className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${brickReady ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+              {brickReady ? 'Pronto' : 'Carregando'}
+            </div>
+          </div>
+
+          {erro && (
+            <div className="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {erro}
+            </div>
+          )}
+
+          {submitting && (
+            <div className="mb-4 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-600">
+              Enviando pagamento para o Mercado Pago...
+            </div>
+          )}
+
+          <Payment
+            initialization={initialization}
+            customization={BRICK_CUSTOMIZATION}
+            onReady={() => setBrickReady(true)}
+            onError={(error) => {
+              console.error(error);
+              setErro('Erro ao carregar checkout do Mercado Pago.');
+            }}
+            onSubmit={handleSubmit}
+            locale="pt-BR"
+          />
+        </Card>
+      </div>
     </div>
   );
 };

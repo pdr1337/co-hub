@@ -1,5 +1,6 @@
 package com.cohub.cohubapi.pagamento.controller;
 
+import com.cohub.cohubapi.pagamento.dto.CheckoutBrickPagamentoRequest;
 import com.cohub.cohubapi.pagamento.dto.PagamentoCreateRequest;
 import com.cohub.cohubapi.pagamento.dto.PagamentoResponse;
 import com.cohub.cohubapi.pagamento.service.PagamentoService;
@@ -25,5 +26,13 @@ public class PagamentoController {
     public ResponseEntity<PagamentoResponse> create(@Valid @RequestBody PagamentoCreateRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(pagamentoService.registrar(request));
+    }
+
+    @PostMapping("/checkout-bricks")
+    public ResponseEntity<PagamentoResponse> createCheckoutBrick(
+            @Valid @RequestBody CheckoutBrickPagamentoRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(pagamentoService.registrarCheckoutBrick(request));
     }
 }

@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Card from '../components/Card';
-import Button from '../components/Button';
 import stayDataFallback from '../features/checkout/data/stayData.json';
 import { Receipt } from 'lucide-react';
 

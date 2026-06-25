@@ -5,7 +5,6 @@ import { getApiErrorMessage } from "../services/auth";
 import { listServicosPrestadosRequest } from "../services/reservas";
 import { createPendenciaRequest } from "../services/pendencias";
 import type { ReservaResponse } from "../types/reserva";
-import { Link } from "react-router-dom";
 
 function formatDateTime(value: string) {
   const date = new Date(value);
