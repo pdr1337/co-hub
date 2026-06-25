@@ -33,6 +33,8 @@ dados pessoais e seleciona o tipo de perfil (Cliente ou Dono).
 
 ![Tela de Cadastro](images/tela-cadastro.png "Tela de cadastro de usuário.")
 
+![Tela de Cadastro](images/tela-cadastro1.png "Tela de cadastro de usuário.")
+
 **Perfil do usuário:** exibe os dados cadastrados, permitindo ao usuário consultar suas
 informações.
 
