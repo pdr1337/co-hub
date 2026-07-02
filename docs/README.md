@@ -125,6 +125,7 @@ _Como um projeto de software não requer revisão bibliográfica, a inclusão da
 _Verifique no link abaixo como devem ser as referências no padrão ABNT:_
 
 http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
+
 **[1.0]** - _LUND, Susan et al. The future of work after COVID-19. McKinsey Global Institute, 2021. Disponível em: https://www.mckinsey.com/featured-insights/future-of-work/the-future-of-work-after-covid-19. Acesso em: 11 mar. 2026.
 
 **[1.1]** - WOBA. Censo Coworking Brasil 2023/2024: relatório de mercado sobre escritórios flexíveis. 2024. Disponível em: https://woba.com.br/censo-coworking-brasil. Acesso em: 11 mar. 2026.
@@ -139,6 +140,9 @@ http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
 **[1.6]** - _RUSSELL, Stuart J.; NORVIG, Peter. **Inteligência artificial**. Rio de Janeiro: Elsevier, c2013. xxi, 988 p. ISBN 9788535237016._
 
+**[1.7]** BODELIER, Hugo et al. The working environment of the future: The rise of coworking spaces. Em: Corporate Real Estate Journal, v. 4, n. 4, p. 326-340, 2015.
+
+**[1.8]** KANE, Gerald C. et al. Strategy, not technology, drives digital transformation. Em: MIT Sloan Management Review, v. 56, n. 4, p. 14, 2015.
 
 
 # APÊNDICES
