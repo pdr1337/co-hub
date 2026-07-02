@@ -13,7 +13,7 @@ _Descreva qual(is) tecnologias você vai usar para resolver o seu problema, ou s
 
 | **Dimensão** | **Tecnologia** |
 | :--- | :--- |
-| **SGBD** | MariaDB, SQL |
+| **SGBD** | MariaDB, Docker |
 | **Wireframes** | Figma |
 | **BPMN's** | Camunda |
 | **Front end** | HTML, CSS, TypeScript, React, Vite, <br> Redux Toolkit, React Router Dom, <br> Axios, TanStack React Query, <br> MUI, LucideReact, Tailwind CSS |
