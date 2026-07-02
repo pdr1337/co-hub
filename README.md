@@ -20,7 +20,29 @@ Além disso, a solução foi criada para proporcionar uma experiência autônoma
 
 ## Instruções de utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+### Pré-requisitos
+- **Java 17+**
+- **Node.js** (v18+ recomendado)
+- **Docker** e **Docker Compose**
+
+### 1. Banco de Dados (MariaDB)
+O projeto utiliza um banco de dados rodando via Docker.
+1. Abra o terminal e navegue até a pasta do backend: `cd src/back/cohubapi`
+2. Inicie os containers em segundo plano: `docker compose up -d`
+
+### 2. Backend (Spring Boot API)
+1. Com o banco de dados rodando, ainda na pasta `src/back/cohubapi`, inicie o servidor:
+   - No Windows: `.\mvnw.cmd spring-boot:run`
+   - No Linux/Mac: `./mvnw spring-boot:run`
+2. A API ficará disponível em `http://localhost:8080`
+
+### 3. Frontend (React + Vite)
+1. Em um novo terminal, navegue até a pasta do frontend: `cd src/front`
+2. Configure as variáveis de ambiente: copie o arquivo `.env.example` e renomeie para `.env`.
+   - Lembre-se de adicionar a sua `VITE_MP_PUBLIC_KEY` de testes do Mercado Pago no `.env` para que o checkout funcione.
+3. Instale as dependências: `npm install`
+4. Inicie a aplicação: `npm run dev`
+5. Acesse o sistema pelo navegador em `http://localhost:5173/`
 
 ## Histórico de versões
 
